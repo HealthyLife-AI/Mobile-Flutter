@@ -4055,10 +4055,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stateErrorTitle => 'تعذّر تحميل الصفحة';
 
   @override
-  String get mealAte => 'أكلتها';
+  String get mealAte => 'سجّل';
 
   @override
-  String get mealDetailsAndSwaps => 'التفاصيل والبدائل';
+  String get mealDetailsAndSwaps => 'بدّل';
+
+  @override
+  String mealLogSemantics(String meal) {
+    return 'سجّل $meal';
+  }
+
+  @override
+  String mealSwapSemantics(String meal) {
+    return 'بدّل أصناف $meal';
+  }
 
   @override
   String mealLoggedSnack(String meal) {
@@ -4145,12 +4155,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get todayPlanKcalToday => 'سعرة حرارية اليوم';
-
-  @override
-  String get todayPlanAltAvailable => 'بديل متاح';
-
-  @override
-  String get todayPlanLogMeal => 'سجّلت هذه الوجبة';
 
   @override
   String todayPlanLoggedAt(String time) {

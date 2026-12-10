@@ -4065,10 +4065,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stateErrorTitle => 'This page didn\'t load';
 
   @override
-  String get mealAte => 'I ate it';
+  String get mealAte => 'Log';
 
   @override
-  String get mealDetailsAndSwaps => 'Details & swaps';
+  String get mealDetailsAndSwaps => 'Swap';
+
+  @override
+  String mealLogSemantics(String meal) {
+    return 'Log $meal';
+  }
+
+  @override
+  String mealSwapSemantics(String meal) {
+    return 'Swap foods in $meal';
+  }
 
   @override
   String mealLoggedSnack(String meal) {
@@ -4156,12 +4166,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayPlanKcalToday => 'kcal today';
-
-  @override
-  String get todayPlanAltAvailable => 'Swap available';
-
-  @override
-  String get todayPlanLogMeal => 'I had this meal';
 
   @override
   String todayPlanLoggedAt(String time) {
