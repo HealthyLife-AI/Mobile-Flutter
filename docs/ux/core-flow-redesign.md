@@ -1,5 +1,7 @@
 # Patient app — core-flow UX audit and redesign (Phase 1: design only)
 
+**Status (2026-12-10 review):** direction approved (meal card, one meal sheet, one confirmation card). Review points 1–7 are applied below and in the previews; see §12 for what changed. Phase 2 has started with PRs 1–4.
+
 Scope: the logging loop of the patient app (home → today plan → + sheet → meal
 details → off-plan search → quantity → confirmation → progress → measurements).
 Base: `main` at `097a533`. **Nothing in `lib/` has changed.** This branch holds
@@ -77,27 +79,45 @@ Off-plan   ──search──qty(3 controls)┴─► Success   └─► Off-pl
 Plan meal confirm = snackbar | off-plan = full page    One confirmation for both
 ```
 
-Entry points mapped: home card → card; today plan → card; + sheet (opened from the shell, home, daily log, success, push and notifications) → sheet v2 using the same card; meal details (pushed from home, daily log, weekly plan, the sheet) → meal sheet; off-plan search/quantity → unchanged route, simplified UI.
+**Where "ماذا أكلت؟" opens from.** The centre **+ سجّل** button stays in the bottom bar on every tab: the one always-visible way to log (see `01_home`, `02_today_plan`, `08_progress`). Home also has the quiet `شيء آخر خارج الخطة` row. The other existing openers (daily log, push, notifications) keep working and open the same sheet.
+
+Entry points mapped: home card → card; today plan → card; + sheet (opened from the bottom-bar + on every tab, home, daily log, push and notifications) → sheet v2 using the same card; meal details (pushed from home, daily log, weekly plan, the sheet) → meal sheet; off-plan search/quantity → unchanged route, simplified UI.
 
 ## 4. Per-screen decisions
 
 | Screen | Change | Picture |
 |---|---|---|
-| Home | Greeting row: first name only (no truncation), date, bell. One compact day summary (kcal, bar, `1 من 4`) replaces the dark hero. **Next meal card is the single primary action**; later meals use the tonal state. `شيء آخر خارج الخطة` row. Weekly-plan link moves to the Plan tab. | `01_home` |
-| Today plan | Week strip kept. One row of four macro stats (no cards inside cards). Same meal card; logged meals collapse to a one-line state. `بديل متاح` chips replaced by the `بدّل` button. | `02_today_plan` |
+| Home | Greeting row: first name by the compound-name rule (§4.1), date, bell. One compact day summary (kcal, bar, `1 من 4`) replaces the dark hero. **Next meal card is the single primary action**; later meals use the tonal state. **Nutritionist row** under the next meal (§4.2). `شيء آخر خارج الخطة` row. Bottom bar keeps the centre **+ سجّل**. Weekly-plan link moves to the Plan tab. | `01_home` |
+| Today plan | Week strip kept. Day total plus three **labelled** macro pills (`بروتين 120 غ`), no cards inside cards. Same meal card; logged meals collapse to a one-line state. `بديل متاح` chips replaced by the `بدّل` button. | `02_today_plan` |
 | + sheet | Title **ماذا أكلت؟**; unlogged meals as the same card; `شيء آخر خارج الخطة`. No tabs, no checkboxes. | `03_log_sheet` |
-| Meal details | **Choice first**, then "served with". Radio rows; selection is instant. Differences shown as chips. **Sticky bottom bar**: live totals line + `سجّل الغداء`. Explainer card and big calorie card removed (see §7: first-run tip). | `04_meal_details` |
-| Off-plan search | One short hint instead of the reassurance banner; recent foods first; category chips; request-a-food link as a quiet footer row. | `05_offplan_search` |
+| Meal details | **Choice first**, then "served with". Radio rows; selection is instant. Each option shows its own labelled macros; alternatives show the difference in words (`بروتين أكثر بـ 41 غ`). **Sticky bottom bar**: live kcal + labelled macro pills + `سجّل الغداء`. Explainer card and big calorie card removed (see §7: first-run tip). | `04_meal_details` |
+| Off-plan search | One short hint (`اختر الطعام، ثم حدّد الكمية.`) instead of the reassurance banner; recent foods first; category chips. **Each row (and its `الكمية ›` button) opens the quantity screen; nothing is logged from the list** — no 100 g default log. Request-a-food link as a quiet footer row. | `05_offplan_search` |
 | Quantity | **One** control: large stepper (step 10 g, tap to type) plus quick chips 50/100/150/200. Live kcal and macros. Sticky `سجّل · 247 سعرة`. Slider and estimate-hint card removed. | `06_quantity` |
 | Confirmation | Compact card over the screen you came from: check, what was logged, `776 من 1,850 سعرة` with bar, `تراجع` / `تم`. Replaces both the snackbar and the full-screen page. | `07_success` |
-| Progress | One **weight hero** with a single primary `سجّل وزنك`, chart, two stat cards. The nutritionist header card goes. | `08_progress` |
-| Measurements | History only (grouped by month, delta per row). No entry point of its own. | `09_measurements` |
+| Progress | One **weight hero** with a single primary `سجّل وزنك`. The chart shows **max and min values** on its side and the **first and last dates** underneath. **`ملاحظات أخصائيك` stays** as an entry row (with an unread count), plus `الوزن ومحيط الجسم`. The old header card goes; the nutritionist's name/note/appointment live in the home row. | `08_progress` |
+| Measurements | **Keeps body circumferences** (waist, hip, thigh, arm: latest value, change, date) above the weight history. No weight-entry button of its own (entry is on Progress, and the entry screen keeps the circumference fields). | `09_measurements` |
+
+### 4.1 Greeting name rule (replaces "first word")
+`greetingName(fullName) → String?` — returns the name to greet with, or **null to greet without a name** when unsure.
+1. Collapse whitespace. Empty, or containing a digit or `@` → null.
+2. **Prefix + next word.** If the first word is a compound prefix — Arabic `عبد`, `أبو`/`ابو`/`ابي`/`أبي`, `أم`/`ام`; Latin `Abd`, `Abdul`, `Abdel`, `Abdul-`, `Abu`, `Abou`, `Umm`, `Um` (case-insensitive) — the name is the prefix plus the next word; if that next word is a standalone article (`ال`, `al`, `el`, `ul`, `ad`, `ar`, `as`, `an`), plus one more. If the words run out → null.
+3. **Word + suffix.** If the second word is a compound ending — `الدين`, `الله`, `الإسلام`/`الاسلام`; Latin `Allah`, `Ullah`, `ad-Din`, `al-Din`, `ud-Din`, `el-Din`, `Eddin`, `Eddine` — the name is both words (also `Nour El Din`: article + `Din`/`Deen`/`Islam`).
+4. Otherwise the first word.
+5. A result longer than 20 characters → null.
+
+Unit tests cover (generic patterns, no patient names): `عبد الرحمن …` → `عبد الرحمن`; `عبدالله …` → `عبدالله`; `أبو بكر …`, `ابو بكر …`; `أم كلثوم …`; `نور الدين …`; `جاد الله …`; `Abdul Rahman …`; `Abd al Rahman …` → `Abd al Rahman`; `Abu Bakr …`; `Nour El Din …`; `Sara Ali` → `Sara`; lone `عبد` → null; `Abu` → null; empty/whitespace → null; `user123` → null; extra spaces. They land with the greeting in PR 2.
+
+### 4.2 Nutritionist row (keeps the follow-up visible)
+One compact card on Home, under the next meal: the nutritionist's **name**, their **latest note** (one line), and the **next appointment**. Each line renders only when its data exists; with none of the three, the row is not shown. Tap → the notes screen. Data already in the app: `NutritionistCubit` (name), `ReviewsCubit` (latest note), `AppointmentsCubit` (next appointment). **No API change.** Progress keeps its own `ملاحظات أخصائيك` entry.
+
+### 4.3 Numbers and labels
+Every macro number carries its label right next to it, in one pill (`كربوهيدرات 49 غ`), never a bare number in a box whose label sits elsewhere: this is the fix for B2's misread "16". Signed values (`−0.6`, `+0.2`) are laid out as an LTR run inside Arabic text so the sign stays in front of the number (it flipped to `0.6−` in a draft).
 
 ### Weight entry: from 6 doors to 3
 Today: `progress_screen`, `measurements_screen`, `first_measurement_screen`, `measurement_schedule_card` (home), deep link (`push_navigation`), and `OnboardingMeasurementsScreen`. After: the **Progress hero button**, the **home due-reminder** (same screen), and **first-run**. History screen has none. The deep link opens the same entry screen.
 
 ### Onboarding: from 6 screens to ~3 (described, not drawn)
-Now: login → consent → measurements → health → notifications → home (+ first-measurement in Progress). Proposal: login → **consent (unchanged, legal)** → **one screen: weight + allergies/conditions** → home. The notification permission is requested **after the first logged meal** with a one-line reason. Needs your decision: it touches the consent flow and what is mandatory.
+**Decision: later, after the core loop ships.** The allergies step stays mandatory. For the record, the proposal: login → consent (unchanged) → one screen: weight + allergies/conditions (allergies mandatory) → home; notification permission after the first logged meal.
 
 ## 5. Visual system
 
@@ -133,6 +153,7 @@ Principles: short, plain Arabic; imperative on buttons (سجّل / بدّل); no
 | `mealDetailsAndSwaps` | التفاصيل والبدائل | بدّل | Details & swaps | Swap |
 | `homeAlternativeAvailable`, `todayPlanAltAvailable` | بديل متاح | removed (the `بدّل` button says it) | Swap available | removed |
 | `mealDetailOriginalItem` | الصنف المجدول الأصلي | من خطتك | Original scheduled item | Your plan |
+| new: alternative difference | — | {macro} أكثر بـ {n} غ / {macro} أقل بـ {n} غ | — | {Macro} +{n} g / {Macro} −{n} g |
 | `mealDetailSmartSwap` | مرونة الاستبدال الذكي | removed | Smart swap flexibility | removed |
 | `mealDetailSwapNote` | اختر البديل إذا لم يتوفر الصنف الأصلي، والبديل يستبدل الصنف ولا يُضاف إليه لتحقيق التوازن التغذوي الدقيق. | first-run tip only: البديل يحلّ محل الأصلي. | Choose an alternative if … for precise nutritional balance. | First-run tip only: An alternative replaces the original. |
 | `mealDetailChooseOne` | اختر صنفاً واحداً | removed (radios say it) | Choose one item | removed |
@@ -148,7 +169,9 @@ Principles: short, plain Arabic; imperative on buttons (سجّل / بدّل); no
 | `mealCardNextCurrent` | الوجبة القادمة / الحالية | التالي | Next / current meal | Up next |
 | `mealCardScheduledLater` | مجدولة لاحقاً | لاحقاً | Scheduled for later | Later |
 | `mealCardLogged` | تم تسجيل الوجبة | سُجّلت {time} | Meal logged | Logged {time} |
-| `homeGreeting` | مرحباً {name} 👋 | مساء الخير، {firstName} | Hello {name} 👋 | Good afternoon, {firstName} (time-of-day variants) |
+| `homeGreeting` | مرحباً {name} 👋 | مرحباً، {name} (name by §4.1; without a name: مرحباً) | Hello {name} 👋 | Hello, {name} / Hello |
+| new: nutritionist row | — | أخصائية التغذية / أخصائي التغذية · موعدك: {date} | — | Your nutritionist · Next: {date} |
+| new: bottom bar + | — | سجّل | — | Log |
 | `homeAdherenceToday` | الالتزام اليوم | {n} من {m} وجبات | Today's adherence | {n} of {m} meals |
 | `homeTodayMeals` | وجبات اليوم | removed (Up next / Later) | Today's meals | removed |
 | `homeWeeklyPlanLink` | الخطة الأسبوعية | moves to Plan tab | Weekly plan | moves to Plan tab |
@@ -175,6 +198,8 @@ Principles: short, plain Arabic; imperative on buttons (سجّل / بدّل); no
 | `foodSearchNoWorries` | لا داعي للقلق، نحن معك | removed | Don't worry, we're here | removed |
 | `foodSearchSafeFollowUp` | متابعة آمنة | removed | Safe follow-up | removed |
 | `foodSearchHonestLogging` | تسجيل كل ما تناولته بصدق يمكّن أخصائي التغذية… | removed | Logging everything you eat honestly helps… | removed |
+| new: search hint line | — | اختر الطعام، ثم حدّد الكمية. | — | Pick a food, then set the amount. |
+| new: row button | — | الكمية | — | Amount |
 | `foodSearchHint` | ابحث بالاسم العربي أو الإنجليزي | ابحث عن طعام | Search by Arabic or English name | Search foods |
 | `foodSearchResultsTitle` | النتائج | أكلتها مؤخراً (empty) / النتائج | Results | Recent / Results |
 | `foodSearchNotFound` | لم تجد ما تبحث عنه؟ | لم تجد الطعام؟ اطلب إضافته | Can't find what you're looking for? | Can't find it? Request it |
@@ -222,8 +247,10 @@ Principles: short, plain Arabic; imperative on buttons (سجّل / بدّل); no
 | `progressClinicVsHome` | مقارنة بين قياس العيادة والمنزل | العيادة والمنزل | Clinic vs. home measurements | Clinic vs home |
 | `progressVitalCircumference` | محيط القياسات الحيوية | قياسات الجسم | Body measurements | Body measurements |
 | `progressLatestReview` | آخر تقييم من أخصائي التغذية | آخر ملاحظة من أخصائيك | Latest review from your nutritionist | Latest note from your nutritionist |
+| `progressSpecialistNotes` | ملاحظات الأخصائي | ملاحظات أخصائيك (kept as an entry row) | Notes | Notes from your nutritionist |
+| new: since-start pill | — | نزلت {x} كغ منذ البداية / زدت {x} كغ منذ البداية | — | Down {x} kg since start / Up {x} kg since start |
 | `progressNextWeekGuidance` | توجيهات الأسبوع القادم | أسبوعك القادم | Next week's guidance | Next week |
-| `measurementsTitle` | الوزن ومحيط الجسم | سجل الوزن | Weight & body measurements | Weight history |
+| `measurementsTitle` | الوزن ومحيط الجسم | unchanged (circumferences stay) | Weight & body measurements | Weight & body |
 | `measurementsTrend` | مسار التغيير | التغيّر | Change over time | Change |
 | `measurementsSmoothStable` / `measurementsSteady` / `measurementsOngoingStep` | انسيابي ومستقر / ثابت ومستقر / خطوة مستمرة | removed (decorative) | Smooth and stable / Steady and stable / Steady progress | removed |
 | `measurementsSyncNote` | بياناتك متزامنة مع قياسات العيادة وسجلك الشخصي. | removed | Your data is synced with the clinic… | removed |
@@ -268,28 +295,47 @@ Principles: short, plain Arabic; imperative on buttons (سجّل / بدّل); no
 | 10 | Onboarding 6 → ~3 screens (decision needed) | **M–L** |
 | 11 | Real food illustrations | **L**, optional |
 
-## 9. Phase 2 plan (after your approval) — small PRs, core loop first
-Each PR: base `main`; ≤ ~200 lines; widget tests; updated goldens; offline queue, force-update and undo behaviour untouched (their tests keep running unchanged); `flutter analyze` clean; CI green.
+## 9. Phase 2 plan — small PRs, core loop first
+Each PR: base `main`; ≤ ~200 lines; failing test first; widget tests; updated goldens; offline queue, force-update and undo behaviour untouched (their tests keep running unchanged); `flutter analyze` clean; CI green.
 
-1. **PR 1 — Fix A** (S). Failing test first.
-2. PR 2 — tokens + `FoodTile`.
-3. PR 3 — `MealLogCard` on Home + Today plan, 1-tap log.
-4. PR 4 — Meal sheet (choice first, sticky bar, deltas).
-5. PR 5 — Confirmation card.
-6. PR 6 — + sheet v2.
-7. PR 7 — Off-plan search + quantity.
-8. PR 8 — Home header/summary.
-9. PR 9 — Progress/measurements + copy sweep.
-10. PR 10 — Onboarding (only if approved).
+1. **PR 1 — Fix A** (S). Instant selection, no escaping ring.
+2. **PR 2 — `FoodTile` + greeting name rule** (S–M). Category tiles in meal details; §4.1 with unit tests.
+3. **PR 3 — Meal card on Home + Today plan** (M). One card, 1-tap log, `بدّل` opens the meal sheet.
+4. **PR 4 — Meal sheet** (M). Choice first, sticky bar, labelled macros, differences.
+5. PR 5 — Confirmation card (undo stays 6 s).
+6. PR 6 — + sheet v2 (bottom-bar + stays).
+7. PR 7 — Off-plan search (row → quantity) + quantity (one control + chips).
+8. PR 8 — Home nutritionist row + day summary.
+9. PR 9 — Progress (chart frame, notes row) + measurements (circumferences kept) + copy sweep.
+10. Later: onboarding (after the core loop ships); household units (§13).
 
-Each PR body will carry the old → new strings it touches, the before/after goldens, and "needs a new app build: yes" (UI only; no backend deploy needed).
+Each PR body carries the strings it touches, before/after goldens, a production verification step, and "needs a new app build: yes" (UI only; no backend deploy).
 
-## 10. Decisions I need from you
-1. Approve the unified model (meal card + one meal sheet + one confirmation card)?
-2. Onboarding 6 → ~3: yes / no / later? (touches the consent flow's neighbours.)
-3. Confirmation card instead of the full-screen success page: OK? (The undo window stays 6 s.)
-4. Run the B2 production query and tell me the kabsa `carbs_g_per_100g`.
-5. First name only in the greeting: the app has the full name only; I would take the first word. Acceptable, or should the nutritionist's profile supply a display name?
+## 10. Decisions (2026-12-10 review)
+- Unified model: **approved**.
+- Onboarding 6 → 3: **later**, after the core loop ships. Allergies step stays mandatory.
+- Confirmation card: **approved**, undo stays 6 s.
+- Greeting: compound-name rule (§4.1), not the first word.
+- B2: **resolved.** Production has كبسة دجاج (id 4) at C18/P10/F6 per 100 g, so 270 g = 48.6 g carbs; the "16" was fat. Design consequence: §4.3.
 
 ## 11. Limits of these previews
-They are drawn with the real brand tokens and Cairo but are static widgets, not the app's screens: no interaction, demo data only (no patient names), and spacing may shift by a few pixels in the real build. English is a straight translation, not yet reviewed by a native editor. Nothing here is tested on a device.
+They are drawn with the real brand tokens and Cairo but are static widgets, not the app's screens: no interaction, demo data only (no patient names; the nutritionist is a placeholder), and spacing may shift by a few pixels in the real build. English is a straight translation, not yet reviewed by a native editor. Nothing here is tested on a device.
+
+## 12. What changed after the review
+1. Greeting: compound-name rule with tests (§4.1).
+2. Nutritionist row on Home; notes entry kept on Progress (§4.2, `01_home`, `08_progress`).
+3. Centre **+ سجّل** restored in the bottom bar on every tab (`01`, `02`, `08`).
+4. Measurements keeps circumferences (`09_measurements`).
+5. Weight chart shows max/min values and first/last dates (`08_progress`).
+6. Off-plan rows open the quantity screen, shown by a `الكمية ›` button and a hint line; nothing logs at 100 g (`05_offplan_search`).
+7. Household units: data report in §13.
+8. Labels next to every macro number, words instead of signs for alternative differences, signed values isolated LTR (§4.3).
+
+## 13. Household units (حبة، كوب، ملعقة) — what the food data supports (later item)
+**Today: nothing.** The `foods` table holds only per-100 g values (kcal, protein, carbs, fat, fiber, sodium, GI) plus tags; there is no portion, serving or unit-weight column, and the API food resource sends none. The app logs grams only; its quantity hint ("a medium apple ≈ … g") is hard-coded text.
+
+What exists to build on:
+- **~7,800 USDA SR Legacy foods** (`database/data/usda_sr_legacy_foods.csv`, keyed by `fdc_id`; 144 have Arabic names). USDA publishes household measures with gram weights for these (its `food_portion` data: "1 cup", "1 medium", "1 tbsp"…). They were not imported, but can be, keyed by `fdc_id`.
+- **58 curated Arabic dishes** (`ArabicFoodSeeder`, `seed_key`), the foods patients actually see most. They have no USDA twin, so their units (حبة، كوب، صحن، ملعقة) must be entered by the clinical team.
+
+Shape when we do it (additive only): a `food_units` table (`food_id`, `unit` key, `grams`, `label_ar`, `label_en`); the food resource gains an optional `units` array; the app shows unit chips next to grams and still logs grams, so old apps are unaffected. Cost: backend M, app M, data entry for the 58 dishes S–M (clinical review).

@@ -1,8 +1,7 @@
+// ignore_for_file: sort_child_properties_last
 // DESIGN PREVIEW ONLY — test-only widgets that draw the proposed core-flow
 // screens with the app's real theme tokens. Nothing here is wired into the
 // app; it exists so the founder can approve the look before Phase 2.
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:healthylife_ai/core/theme/app_colors.dart';
 import 'package:healthylife_ai/core/theme/app_text_styles.dart';
@@ -247,6 +246,61 @@ class MealLogCard extends StatelessWidget {
   }
 }
 
+/// Every macro number carries its label right next to it (B2: "16" was
+/// read as carbs when it was fat).
+Widget macroPills(L l, num p, num c, num f) {
+  final g = l.t('غ', 'g');
+  return Wrap(spacing: 6, runSpacing: 6, children: [
+    Pill(l.t('بروتين $p $g', 'Protein $p $g')),
+    Pill(l.t('كربوهيدرات $c $g', 'Carbs $c $g')),
+    Pill(l.t('دهون $f $g', 'Fat $f $g')),
+  ]);
+}
+
+/// The nutritionist stays visible: name, latest note, next appointment —
+/// each line only when it exists.
+Widget nutritionistRow(L l) => UxCard(
+      padding: 14,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          CircleAvatar(
+              radius: 20,
+              backgroundColor: AppColors.primaryTint,
+              child: Text(l.t('س', 'S'),
+                  style: _ts(16, FontWeight.w800, AppColors.primary))),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.t('د. سارة', 'Dr Sara'), style: _ts(16, FontWeight.w700)),
+              Text(l.t('أخصائية التغذية', 'Your nutritionist'), style: caption),
+            ]),
+          ),
+          Icon(l.ar ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              color: AppColors.iconMuted),
+        ]),
+        gap(10),
+        Row(children: [
+          const Icon(Icons.chat_bubble_outline_rounded,
+              size: 18, color: AppColors.primary),
+          const SizedBox(width: 8),
+          Expanded(
+              child: Text(
+                  l.t('أحسنت هذا الأسبوع. زِد الخضار في العشاء.',
+                      'Well done this week. Add more vegetables at dinner.'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: secondary)),
+        ]),
+        gap(6),
+        Row(children: [
+          const Icon(Icons.event_rounded, size: 18, color: AppColors.primary),
+          const SizedBox(width: 8),
+          Text(l.t('موعدك: الأحد 14 ديسمبر · 5:00 م', 'Next: Sun 14 Dec · 5:00 pm'),
+              style: secondary),
+        ]),
+      ]),
+    );
+
 // ---- chrome ----------------------------------------------------------------
 class BottomNav extends StatelessWidget {
   const BottomNav(this.l, this.index, {super.key});
@@ -267,7 +321,23 @@ class BottomNav extends StatelessWidget {
         boxShadow: [BoxShadow(color: Color(0x120B2E30), blurRadius: 16)],
       ),
       child: Row(children: [
-        for (var i = 0; i < items.length; i++)
+        for (var i = 0; i < items.length; i++) ...[
+          // The one always-visible way to log: opens "ماذا أكلت؟".
+          if (i == 2)
+            Expanded(
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: const BoxDecoration(
+                      color: AppColors.primary, shape: BoxShape.circle),
+                  child: const Icon(Icons.add_rounded,
+                      color: Colors.white, size: 30),
+                ),
+                Text(l.t('سجّل', 'Log'),
+                    style: _ts(12, FontWeight.w700, AppColors.primary)),
+              ]),
+            ),
           Expanded(
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(items[i].$1,
@@ -278,6 +348,7 @@ class BottomNav extends StatelessWidget {
                       i == index ? AppColors.primary : AppColors.textMuted)),
             ]),
           ),
+        ],
       ]),
     );
   }
@@ -405,6 +476,8 @@ Widget homeScreen(L l) => Column(children: [
               kind: FoodKind.protein,
               state: MealState.next,
               altCount: 2),
+          gap(16),
+          nutritionistRow(l),
           gap(24),
           Text(l.t('لاحقاً', 'Later'), style: section),
           gap(10),
@@ -451,13 +524,6 @@ Widget _weekStrip(L l) {
   ]);
 }
 
-Widget _macroStat(L l, String label, String v, Color c) => Expanded(
-      child: Column(children: [
-        Text(v, style: _ts(18, FontWeight.w800, c)),
-        Text(label, style: caption),
-      ]),
-    );
-
 Widget todayPlanScreen(L l) => Column(children: [
       Expanded(
         child: Page(
@@ -466,11 +532,10 @@ Widget todayPlanScreen(L l) => Column(children: [
             _weekStrip(l),
             gap(16),
             UxCard(
-              child: Row(children: [
-                _macroStat(l, l.t('سعرة', 'kcal'), '1,850', AppColors.textPrimary),
-                _macroStat(l, l.t('بروتين', 'Protein'), '120 g'.replaceAll('g', l.t('غ', 'g')), AppColors.primary),
-                _macroStat(l, l.t('كربوهيدرات', 'Carbs'), '210 ${l.t('غ', 'g')}', AppColors.accentOrange),
-                _macroStat(l, l.t('دهون', 'Fat'), '58 ${l.t('غ', 'g')}', AppColors.accentIndigo),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.t('1,850 سعرة', '1,850 kcal'), style: section),
+                gap(8),
+                macroPills(l, 120, 210, 58),
               ]),
             ),
             gap(16),
@@ -622,14 +687,14 @@ class _Choice extends StatelessWidget {
                 Wrap(spacing: 6, runSpacing: 6, children: [
                   for (final c in chips)
                     Pill(c,
-                        bg: c.startsWith('+')
+                        bg: (c.contains('+') || c.contains('أكثر'))
                             ? AppColors.successBg
-                            : c.startsWith('−') || c.startsWith('-')
+                            : (c.contains('−') || c.contains('أقل'))
                                 ? AppColors.warningBg
                                 : AppColors.panel,
-                        fg: c.startsWith('+')
+                        fg: (c.contains('+') || c.contains('أكثر'))
                             ? AppColors.success
-                            : c.startsWith('−') || c.startsWith('-')
+                            : (c.contains('−') || c.contains('أقل'))
                                 ? AppColors.warning
                                 : AppColors.textSecondary),
                 ]),
@@ -654,7 +719,11 @@ Widget mealDetailsScreen(L l) {
           name: l.t('كبسة دجاج', 'Chicken kabsa'),
           kind: FoodKind.grains,
           sub: l.t('270 $g · 446 سعرة', '270 $g · 446 kcal'),
-          chips: [],
+          chips: [
+            l.t('بروتين 27 $g', 'Protein 27 $g'),
+            l.t('كربوهيدرات 49 $g', 'Carbs 49 $g'),
+            l.t('دهون 16 $g', 'Fat 16 $g'),
+          ],
           selected: false,
           original: true),
       gap(10),
@@ -663,8 +732,8 @@ Widget mealDetailsScreen(L l) {
           kind: FoodKind.protein,
           sub: l.t('270 $g · 446 سعرة', '270 $g · 446 kcal'),
           chips: [
-            l.t('+41 $g بروتين', '+41 $g protein'),
-            l.t('−44 $g كربوهيدرات', '−44 $g carbs'),
+            l.t('بروتين أكثر بـ 41 $g', 'Protein +41 $g'),
+            l.t('كربوهيدرات أقل بـ 44 $g', 'Carbs −44 $g'),
           ],
           selected: true),
       gap(24),
@@ -686,11 +755,8 @@ Widget mealDetailsScreen(L l) {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Row(children: [
           Text(l.t('491 سعرة', '491 kcal'), style: _ts(18, FontWeight.w800)),
-          const Spacer(),
-          Text(
-              l.t('بروتين 95 · كربوهيدرات 12 · دهون 21',
-                  'P 95 · C 12 · F 21'),
-              style: caption),
+          const SizedBox(width: 10),
+          Expanded(child: macroPills(l, 70, 12, 17)),
         ]),
         gap(10),
         Btn(l.t('سجّل الغداء', 'Log lunch')),
@@ -714,8 +780,22 @@ Widget offPlanSearchScreen(L l) {
                   Text(n, style: _ts(16, FontWeight.w700)),
                   Text(sub, style: caption),
                 ])),
-            const Icon(Icons.add_circle_rounded,
-                color: AppColors.primary, size: 30),
+            Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 6, 6),
+              decoration: BoxDecoration(
+                  color: AppColors.primaryTint,
+                  borderRadius: BorderRadius.circular(999)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text(l.t('الكمية', 'Amount'),
+                    style: _ts(13, FontWeight.w700, AppColors.primaryInk)),
+                Icon(
+                    l.ar
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
+                    size: 20,
+                    color: AppColors.primaryInk),
+              ]),
+            ),
           ]),
         ),
       );
@@ -735,7 +815,10 @@ Widget offPlanSearchScreen(L l) {
               style: _ts(16, FontWeight.w400, AppColors.textMuted)),
         ]),
       ),
-      gap(12),
+      gap(6),
+      Text(l.t('اختر الطعام، ثم حدّد الكمية.', 'Pick a food, then set the amount.'),
+          style: caption),
+      gap(10),
       Wrap(spacing: 8, children: [
         Pill(l.t('الكل', 'All'), bg: AppColors.primary, fg: Colors.white),
         Pill(l.t('بروتين', 'Protein')),
@@ -801,11 +884,7 @@ Widget quantityScreen(L l) {
         ]),
       ),
       gap(16),
-      Center(
-        child: Text(
-            l.t('بروتين 8 · كربوهيدرات 41 · دهون 3', 'P 8 · C 41 · F 3'),
-            style: secondary),
-      ),
+      Center(child: macroPills(l, 8, 41, 3)),
     ],
     bottom: stickyBar(child: Btn(l.t('سجّل · 247 سعرة', 'Log · 247 kcal'))),
   );
@@ -877,7 +956,7 @@ class _Line extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     final pts = [82.0, 81.4, 81.0, 80.2, 79.6, 79.1, 78.4];
-    final lo = 78.0, hi = 82.5;
+    const lo = 78.0, hi = 82.5;
     final p = Path();
     for (var i = 0; i < pts.length; i++) {
       final x = s.width * i / (pts.length - 1);
@@ -895,13 +974,57 @@ class _Line extends CustomPainter {
     final last = Offset(s.width, s.height * (1 - (pts.last - lo) / (hi - lo)));
     c.drawCircle(last, 6, Paint()..color = AppColors.primary);
     c.drawCircle(last, 3, Paint()..color = Colors.white);
-    // keep math import honest for future axis maths
-    math.max(0, 0);
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter old) => false;
 }
+
+/// Weight chart with its frame of reference: max/min values on the side,
+/// first/last dates underneath. Time runs left → right in both languages,
+/// like the app's existing charts, so the frame is laid out LTR.
+Widget weightChart(L l) {
+  final kg = l.t('كغ', 'kg');
+  final dir = l.ar ? TextDirection.rtl : TextDirection.ltr;
+  return Directionality(
+    textDirection: TextDirection.ltr,
+    child: Column(children: [
+      SizedBox(
+        height: 120,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('82.0 $kg', style: caption, textDirection: dir),
+                Text('78.4 $kg', style: caption, textDirection: dir),
+              ]),
+          const SizedBox(width: 10),
+          Expanded(child: CustomPaint(painter: _Line())),
+        ]),
+      ),
+      gap(6),
+      Row(children: [
+        const SizedBox(width: 60),
+        Text(l.t('15 أكتوبر', '15 Oct'), style: caption, textDirection: dir),
+        const Spacer(),
+        Text(l.t('10 ديسمبر', '10 Dec'), style: caption, textDirection: dir),
+      ]),
+    ]),
+  );
+}
+
+Widget _linkRow(L l, IconData icon, String text, {String? trailing}) => UxCard(
+      padding: 14,
+      child: Row(children: [
+        Icon(icon, color: AppColors.primary),
+        const SizedBox(width: 12),
+        Expanded(child: Text(text, style: _ts(16, FontWeight.w700))),
+        if (trailing != null) Pill(trailing),
+        Icon(l.ar ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+            color: AppColors.iconMuted),
+      ]),
+    );
 
 Widget progressScreen(L l) {
   final kg = l.t('كغ', 'kg');
@@ -921,43 +1044,24 @@ Widget progressScreen(L l) {
                     padding: const EdgeInsets.only(bottom: 6),
                     child: Text(kg, style: section)),
                 const Spacer(),
-                Pill(l.t('−3.6 $kg منذ البداية', '−3.6 $kg since start'),
+                Pill(l.t('نزلت 3.6 $kg منذ البداية', 'Down 3.6 $kg since start'),
                     bg: AppColors.successBg, fg: AppColors.success),
               ]),
-              gap(16),
-              SizedBox(
-                  height: 120,
-                  width: double.infinity,
-                  child: CustomPaint(painter: _Line())),
+              gap(14),
+              weightChart(l),
               gap(16),
               Btn(l.t('سجّل وزنك', 'Log your weight'),
                   icon: Icons.add_rounded),
             ]),
           ),
-          gap(16),
-          Row(children: [
-            Expanded(
-              child: UxCard(
-                  padding: 14,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(l.t('الهدف', 'Goal'), style: caption),
-                    Text('72 $kg', style: _ts(20, FontWeight.w800)),
-                  ])),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: UxCard(
-                  padding: 14,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(l.t('هذا الأسبوع', 'This week'), style: caption),
-                    Text('−0.6 $kg', style: _ts(20, FontWeight.w800, AppColors.success)),
-                  ])),
-            ),
-          ]),
-          gap(16),
-          Center(
-              child: Text(l.t('عرض السجل الكامل', 'See full history'),
-                  style: _ts(15, FontWeight.w700, AppColors.primaryInk))),
+          gap(12),
+          // The nutritionist's notes keep their entry point on Progress.
+          _linkRow(l, Icons.chat_bubble_outline_rounded,
+              l.t('ملاحظات أخصائيك', 'Notes from your nutritionist'),
+              trailing: l.t('1 جديدة', '1 new')),
+          gap(10),
+          _linkRow(l, Icons.straighten_rounded,
+              l.t('الوزن ومحيط الجسم', 'Weight & body measurements')),
         ],
       ),
     ),
@@ -967,8 +1071,23 @@ Widget progressScreen(L l) {
 
 Widget measurementsScreen(L l) {
   final kg = l.t('كغ', 'kg');
+  final cm = l.t('سم', 'cm');
+  Widget circ(String label, String v, String delta) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        child: Row(children: [
+          Expanded(child: Text(label, style: _ts(15, FontWeight.w600))),
+          Text('$v $cm', style: _ts(16, FontWeight.w800)),
+          const SizedBox(width: 12),
+          SizedBox(
+              width: 56,
+              child: Text(delta,
+                  textAlign: TextAlign.end,
+                  textDirection: TextDirection.ltr,
+                  style: _ts(14, FontWeight.w700, AppColors.success))),
+        ]),
+      );
   Widget row(String d, String w, String delta, Color c) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.only(bottom: 8),
         child: UxCard(
           padding: 14,
           child: Row(children: [
@@ -976,22 +1095,36 @@ Widget measurementsScreen(L l) {
             Text('$w $kg', style: _ts(16, FontWeight.w800)),
             const SizedBox(width: 12),
             SizedBox(
-                width: 64,
+                width: 56,
                 child: Text(delta,
-                    textAlign: TextAlign.end, style: _ts(14, FontWeight.w700, c))),
+                    textAlign: TextAlign.end,
+                    textDirection: TextDirection.ltr,
+                    style: _ts(14, FontWeight.w700, c))),
           ]),
         ),
       );
   return Page(
-    appBar: topBar(l.t('سجل الوزن', 'Weight history')),
+    appBar: topBar(l.t('الوزن ومحيط الجسم', 'Weight & body')),
     children: [
-      Text(l.t('ديسمبر', 'December'), style: section),
-      gap(10),
+      Row(children: [
+        Expanded(child: Text(l.t('محيط الجسم', 'Body circumference'), style: section)),
+        Text(l.t('10 ديسمبر', '10 Dec'), style: caption),
+      ]),
+      gap(8),
+      UxCard(
+        padding: 14,
+        child: Column(children: [
+          circ(l.t('الخصر', 'Waist'), '92', '−2.0'),
+          circ(l.t('الورك', 'Hip'), '104', '−1.5'),
+          circ(l.t('الفخذ', 'Thigh'), '58', '−0.5'),
+          circ(l.t('الذراع', 'Arm'), '31', '−0.5'),
+        ]),
+      ),
+      gap(20),
+      Text(l.t('الوزن', 'Weight'), style: section),
+      gap(8),
       row(l.t('10 ديسمبر', '10 Dec'), '78.4', '−0.6', AppColors.success),
       row(l.t('3 ديسمبر', '3 Dec'), '79.0', '−0.5', AppColors.success),
-      gap(14),
-      Text(l.t('نوفمبر', 'November'), style: section),
-      gap(10),
       row(l.t('26 نوفمبر', '26 Nov'), '79.5', '−0.7', AppColors.success),
       row(l.t('19 نوفمبر', '19 Nov'), '80.2', '−0.8', AppColors.success),
       row(l.t('12 نوفمبر', '12 Nov'), '81.0', '+0.2', AppColors.warning),
