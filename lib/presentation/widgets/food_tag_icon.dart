@@ -1,33 +1,34 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
-IconData _categoryIcon(String category) {
+/// The picture for a food CATEGORY (the server's shopping section, mapped in
+/// `FoodDto`), never for the specific food: one icon per category so foods
+/// of different kinds don't all look the same.
+IconData foodCategoryIcon(String category) {
   switch (category) {
     case 'redFruit':
-      return Icons
-          .circle; // apple-like dot, kept simple/abstract per spec's "icon" not literal artwork
+      return Icons.circle;
     case 'greenFruit':
       return Icons.eco_rounded;
     case 'naturalSugar':
-      return Icons.grain_rounded;
+      return Icons.cookie_rounded;
     case 'dairy':
-      return Icons.circle_outlined;
+      return Icons.egg_alt_rounded;
     case 'cookedProtein':
-      return Icons.outdoor_grill_rounded;
+      return Icons.kebab_dining_rounded;
     case 'carb':
-      return Icons.public_rounded;
+      return Icons.rice_bowl_rounded;
     case 'nuts':
-      return Icons.eco_outlined;
+      return Icons.grain_rounded;
     default:
-      return Icons.circle_outlined;
+      return Icons.restaurant_rounded;
   }
 }
 
-/// FoodTagIcon (component 8, section 2.3) — colors a search-result's
-/// circular icon by nutritional CATEGORY, not the specific food name.
-/// Deliberately kept as its own file/widget so it is never confused with
-/// MealTypeIcon (2.2), even though both are visually "pastel circles"
-/// (section 8, point 6).
+/// FoodTagIcon (component 8, section 2.3) — the food tile: a rounded square
+/// tinted by nutritional CATEGORY, with that category's icon. The same tile
+/// in food search and meal details. Deliberately its own widget so it is
+/// never confused with MealTypeIcon (2.2) (section 8, point 6).
 class FoodTagIcon extends StatelessWidget {
   final String category;
   final double size;
@@ -39,9 +40,11 @@ class FoodTagIcon extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-          color: AppColors.foodTagBg(category), shape: BoxShape.circle),
-      child: Icon(_categoryIcon(category),
-          color: AppColors.foodTagIcon(category), size: size * 0.45),
+        color: AppColors.foodTagBg(category),
+        borderRadius: BorderRadius.circular(size * 0.3),
+      ),
+      child: Icon(foodCategoryIcon(category),
+          color: AppColors.foodTagIcon(category), size: size * 0.5),
     );
   }
 }

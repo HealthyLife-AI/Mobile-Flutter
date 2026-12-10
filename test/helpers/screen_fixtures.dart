@@ -158,9 +158,27 @@ Map<String, Object?> screenRoutes() {
     'GET foods/search': {
       'data': [
         for (final f in const [
-          [3, 'بيض مسلوق', 'Boiled egg', 155.0, 13.0, 1.1, 11.0],
-          [7, 'صدر دجاج مشوي', 'Grilled chicken breast', 165.0, 31.0, 0.0, 3.6],
-          [9, 'أرز أبيض مطبوخ', 'Cooked white rice', 130.0, 2.7, 28.0, 0.3],
+          [3, 'بيض مسلوق', 'Boiled egg', 155.0, 13.0, 1.1, 11.0, 'dairy_eggs'],
+          [
+            7,
+            'صدر دجاج مشوي',
+            'Grilled chicken breast',
+            165.0,
+            31.0,
+            0.0,
+            3.6,
+            'meat_poultry_fish'
+          ],
+          [
+            9,
+            'أرز أبيض مطبوخ',
+            'Cooked white rice',
+            130.0,
+            2.7,
+            28.0,
+            0.3,
+            'grains_starches'
+          ],
           [
             12,
             'سلطة خضراء بزيت الزيتون والليمون',
@@ -168,9 +186,19 @@ Map<String, Object?> screenRoutes() {
             60.0,
             1.5,
             6.0,
-            3.5
+            3.5,
+            'produce'
           ],
-          [15, 'لبن زبادي قليل الدسم', 'Low-fat yogurt', 63.0, 5.3, 7.0, 1.6],
+          [
+            15,
+            'لبن زبادي قليل الدسم',
+            'Low-fat yogurt',
+            63.0,
+            5.3,
+            7.0,
+            1.6,
+            'dairy_eggs'
+          ],
         ])
           {
             'id': f[0],
@@ -184,7 +212,7 @@ Map<String, Object?> screenRoutes() {
             'fat_g_per_100g': f[6],
             'fiber_g_per_100g': null,
             'allergens': <String>[],
-            'shopping_section': 'other',
+            'shopping_section': f[7],
             'cost_tier': 'economical',
             'prep_level': 'easy',
           },
