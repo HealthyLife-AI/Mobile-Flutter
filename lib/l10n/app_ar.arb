@@ -947,63 +947,9 @@
   "@logMealPrivacyNote": {
     "description": "UI text in presentation/screens/log_meal_intro_screen.dart"
   },
-  "mealDetailTitle": "تفاصيل الوجبة",
-  "@mealDetailTitle": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailIngredients": "مكونات الوجبة والبدائل",
-  "@mealDetailIngredients": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailItemsCount": "{count} أصناف غذائية",
-  "@mealDetailItemsCount": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart",
-    "placeholders": {
-      "count": {
-        "type": "Object"
-      }
-    }
-  },
-  "mealDetailUpdateNote": "سيتم تحديث سجل اليوم ونسبة التزامك فوراً",
-  "@mealDetailUpdateNote": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailCurrentMeal": "الوجبة الحالية • {time}",
-  "@mealDetailCurrentMeal": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart",
-    "placeholders": {
-      "time": {
-        "type": "Object"
-      }
-    }
-  },
-  "mealDetailSmartSwap": "مرونة الاستبدال الذكي",
-  "@mealDetailSmartSwap": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailSwapNote": "اختر البديل إذا لم يتوفر الصنف الأصلي، والبديل يستبدل الصنف ولا يُضاف إليه لتحقيق التوازن التغذوي الدقيق.",
-  "@mealDetailSwapNote": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailTotalCalories": "سعرات الوجبة",
-  "@mealDetailTotalCalories": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
   "commonCaloriesUnit": "سعرة حرارية",
   "@commonCaloriesUnit": {
     "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailApprovedBy": "{gender, select, male{وجبة ضمن خطة أخصائي التغذية {name}} female{وجبة ضمن خطة أخصائية التغذية {name}} unknown{وجبة ضمن خطة أخصائي التغذية} other{وجبة ضمن خطة {name}}}",
-  "@mealDetailApprovedBy": {
-    "description": "Meal detail: who approved the meal. gender: male | female | other | unknown.",
-    "placeholders": {
-      "gender": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "macroProtein": "البروتين",
   "@macroProtein": {
@@ -1030,6 +976,39 @@
   "@mealDetailNoAlternative": {
     "description": "UI text in presentation/screens/meal_detail_screen.dart"
   },
+  "mealDetailLogMeal": "سجّل {meal}",
+  "@mealDetailLogMeal": {
+    "description": "The log button under a meal's choices, e.g. «سجّل الغداء».",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "mealDetailMoreOf": "{macro} أكثر بـ {grams} غ",
+  "@mealDetailMoreOf": {
+    "description": "How an alternative differs from the planned food: more of a macro.",
+    "placeholders": {
+      "macro": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "mealDetailLessOf": "{macro} أقل بـ {grams} غ",
+  "@mealDetailLessOf": {
+    "description": "How an alternative differs from the planned food: less of a macro.",
+    "placeholders": {
+      "macro": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
   "mealDetailChooseOne": "اختر صنفاً واحداً",
   "@mealDetailChooseOne": {
     "description": "UI text in presentation/screens/meal_detail_screen.dart"
@@ -1046,10 +1025,6 @@
         "type": "Object"
       }
     }
-  },
-  "mealDetailLoggedNow": "سجّلت هذه الوجبة الآن",
-  "@mealDetailLoggedNow": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
   },
   "mealLoggedOffPlan": "وجبة خارج الخطة",
   "@mealLoggedOffPlan": {
@@ -3165,10 +3140,6 @@
   "weeklyPlanFromNutritionist": "خطتك كما وضعها أخصائي التغذية",
   "@weeklyPlanFromNutritionist": {
     "description": "Under the day totals on the weekly plan."
-  },
-  "mealDetailFromPlan": "من خطة أخصائي التغذية",
-  "@mealDetailFromPlan": {
-    "description": "Meal detail chip (the API has no meal times)."
   },
   "weeklyPlanDayOf": "خطة يوم {date}",
   "@weeklyPlanDayOf": {

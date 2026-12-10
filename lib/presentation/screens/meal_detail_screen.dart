@@ -4,14 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../core/di/app_dependencies.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../domain/entities/meal_entities.dart';
 import '../../domain/entities/meal_plan_entities.dart';
 import '../bloc/meal_log/meal_log_cubit.dart';
-import '../bloc/nutritionist/nutritionist_cubit.dart';
 import '../meal_plan_view.dart';
 import '../widgets/load_error_view.dart';
 import '../widgets/meal_logged_snack.dart';
@@ -25,6 +23,9 @@ import '../../l10n/l10n.dart';
 /// الأنيميشن: ظهور متتابع للبطاقات، عدّاد سعرات يتحدّث مباشرة عند تبديل
 /// صنف، لهب نابض، نقطة نبض، موجة عند الاختيار، قفل يهتزّ، وزر تسجيل بلمعة.
 class MealDetailScreen extends StatefulWidget {
+  /// The «سجّل {meal}» button in the bar under the choices.
+  static const logButtonKey = ValueKey('meal-detail-log');
+
   final Meal meal;
   const MealDetailScreen({super.key, required this.meal});
 
@@ -44,14 +45,10 @@ class _MealDetailScreenState extends State<MealDetailScreen>
   late final AnimationController _intro = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1700))
     ..forward();
-  late final AnimationController _loop = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2400))
-    ..repeat();
 
   @override
   void dispose() {
     _intro.dispose();
-    _loop.dispose();
     super.dispose();
   }
 
@@ -134,101 +131,145 @@ class _MealDetailScreenState extends State<MealDetailScreen>
     final groups = source == null
         ? const <FoodCategoryGroup>[]
         : planSwapGroups(context, source);
-    var i = 0;
 
-    return BlocProvider<NutritionistCubit>(
-      create: (context) =>
-          NutritionistCubit(context.read<AppDependencies>().nutritionist)
-            ..load(),
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppHeaderBar(title: context.l10n.mealDetailTitle),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
-          children: [
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppHeaderBar(title: meal.name),
+      // The choice first; the totals and «سجّل» stay on screen below it.
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
+        children: [
+          for (var gi = 0; gi < groups.length; gi++)
             _Reveal(
               anim: _intro,
-              index: i++,
-              child: _TopRow(
-                  mealName: meal.name, timeRange: meal.timeRange, loop: _loop),
+              index: gi,
+              child: _CategoryGroupCard(
+                group: groups[gi],
+                selectedIndex: _selectedIndex(gi, groups[gi]),
+                onSelect: (idx) {
+                  if (idx == _selectedIndex(gi, groups[gi])) return;
+                  HapticFeedback.selectionClick();
+                  setState(() => _selected[gi] = idx);
+                },
+              ),
             ),
-            const SizedBox(height: 14),
-            _Reveal(anim: _intro, index: i++, child: const _SmartSwapNotice()),
-            const SizedBox(height: 14),
-            _Reveal(
-              anim: _intro,
-              index: i++,
-              child: _CaloriesCard(
-                  calories: _totalCalories(groups),
-                  macros: _totalMacros(groups),
-                  loop: _loop),
-            ),
-            const SizedBox(height: 22),
-            _Reveal(
-              anim: _intro,
-              index: i++,
-              child: Row(
+        ],
+      ),
+      bottomNavigationBar: _TotalsBar(
+        calories: _totalCalories(groups),
+        macros: _totalMacros(groups),
+        mealName: meal.name,
+        busy: _logging,
+        onLog: () => _logPlanned(meal, groups),
+      ),
+    );
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// الشريط السفلي: الإجمالي المباشر بعناوينه + زر التسجيل
+// ═════════════════════════════════════════════════════════════════════════
+/// The meal's live total (kcal, and each macro with its label next to the
+/// number) and the log button, pinned under the choices.
+class _TotalsBar extends StatelessWidget {
+  const _TotalsBar({
+    required this.calories,
+    required this.macros,
+    required this.mealName,
+    required this.busy,
+    required this.onLog,
+  });
+
+  final int calories;
+  final Macros? macros;
+  final String mealName;
+  final bool busy;
+  final VoidCallback onLog;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String grams(double g) =>
+        l10n.commonGramsShortValue(context.localizeDigits(g.round()));
+    final m = macros;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        boxShadow: [
+          BoxShadow(color: Color(0x140B2E30), blurRadius: 20),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
                 children: [
-                  // Expanded, not Flexible + Spacer: those split the row in
-                  // half and cut the title at 360px.
-                  Expanded(
-                    child: Text(
-                      context.l10n.mealDetailIngredients,
-                      maxLines: 2,
-                      style: AppTextStyles.sectionHeading,
+                  Text(l10n.commonKcalValue(context.localizeDigits(calories)),
+                      style: AppTextStyles.cardTitle
+                          .copyWith(fontSize: 18, fontWeight: FontWeight.w800)),
+                  const SizedBox(width: 10),
+                  if (m != null)
+                    Expanded(
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        alignment: WrapAlignment.end,
+                        children: [
+                          _MacroPill(
+                              '${l10n.macroProtein} ${grams(m.proteinG)}'),
+                          _MacroPill('${l10n.macroCarbs} ${grams(m.carbsG)}'),
+                          _MacroPill(
+                              '${l10n.macroHealthyFats} ${grams(m.fatG)}'),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(context.l10n.mealDetailItemsCount(groups.length),
-                      style: AppTextStyles.caption),
                 ],
               ),
-            ),
-            const SizedBox(height: 12),
-            for (var gi = 0; gi < groups.length; gi++)
-              _Reveal(
-                anim: _intro,
-                index: i++,
-                child: _CategoryGroupCard(
-                  group: groups[gi],
-                  selectedIndex: _selectedIndex(gi, groups[gi]),
-                  onSelect: (idx) {
-                    if (idx == _selectedIndex(gi, groups[gi])) return;
-                    HapticFeedback.selectionClick();
-                    setState(() => _selected[gi] = idx);
-                  },
+              const SizedBox(height: 10),
+              FilledButton.icon(
+                key: MealDetailScreen.logButtonKey,
+                onPressed: busy ? null : onLog,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.button)),
                 ),
+                icon: const Icon(Icons.check_rounded, size: 20),
+                label: Text(l10n.mealDetailLogMeal(mealName),
+                    style: AppTextStyles.ctaText.copyWith(color: Colors.white)),
               ),
-            const SizedBox(height: 6),
-            _Reveal(
-              anim: _intro,
-              index: i++,
-              child: _LogButton(
-                loop: _loop,
-                onPressed: () => _logPlanned(meal, groups),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _Reveal(
-              anim: _intro,
-              index: i++,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  RotationTransition(
-                    turns: _loop,
-                    child: const Icon(Icons.autorenew_rounded,
-                        size: 14, color: AppColors.primary),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(context.l10n.mealDetailUpdateNote,
-                      style: AppTextStyles.caption),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// A macro value with its label in one pill ("البروتين 50 غ"), never a bare
+/// number in a box labelled elsewhere.
+class _MacroPill extends StatelessWidget {
+  const _MacroPill(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.panel,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Text(text,
+          style:
+              AppTextStyles.pillLabel.copyWith(color: AppColors.textSecondary)),
     );
   }
 }
@@ -254,403 +295,6 @@ class _Reveal extends StatelessWidget {
         position: Tween<Offset>(begin: const Offset(0, 0.07), end: Offset.zero)
             .animate(a),
         child: child,
-      ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// الصف العلوي: الوجبة الحالية (يمين) + اسم الوجبة (يسار)
-// ═════════════════════════════════════════════════════════════════════════
-class _TopRow extends StatelessWidget {
-  final String mealName;
-  final String timeRange;
-  final Animation<double> loop;
-  const _TopRow(
-      {required this.mealName, required this.timeRange, required this.loop});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Flexible(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              border: Border.all(color: AppColors.hairline),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _PulseDot(loop: loop),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    // The API sends no meal times (5.1).
-                    timeRange.isEmpty
-                        ? context.l10n.mealDetailFromPlan
-                        : context.l10n.mealDetailCurrentMeal(timeRange),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption
-                        .copyWith(fontSize: 11.5, color: AppColors.textPrimary),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Flexible(
-          child: Text(
-            mealName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.caption.copyWith(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: AppColors.primaryInk),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PulseDot extends StatelessWidget {
-  final Animation<double> loop;
-  const _PulseDot({required this.loop});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 16,
-      height: 16,
-      child: AnimatedBuilder(
-        animation: loop,
-        builder: (_, __) {
-          final t = loop.value;
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(
-                width: 7 + 9 * t,
-                height: 7 + 9 * t,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.primary.withValues(alpha: (1 - t) * 0.35),
-                ),
-              ),
-              Container(
-                width: 7,
-                height: 7,
-                decoration: const BoxDecoration(
-                    color: AppColors.primary, shape: BoxShape.circle),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// بطاقة الاستبدال الذكي
-// ═════════════════════════════════════════════════════════════════════════
-class _SmartSwapNotice extends StatelessWidget {
-  const _SmartSwapNotice();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.hairline),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const _SwapIcon(),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(context.l10n.mealDetailSmartSwap,
-                    style: AppTextStyles.cardTitle),
-                const SizedBox(height: 6),
-                Text(
-                  context.l10n.mealDetailSwapNote,
-                  style: const TextStyle(
-                      fontSize: 11.5,
-                      height: 1.8,
-                      color: AppColors.textSecondary),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// أيقونة التبديل: تدور نصف دورة عند الدخول، وتدور مجدداً عند الضغط عليها.
-class _SwapIcon extends StatefulWidget {
-  const _SwapIcon();
-
-  @override
-  State<_SwapIcon> createState() => _SwapIconState();
-}
-
-class _SwapIconState extends State<_SwapIcon> {
-  double _turns = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _turns = 0.5);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => setState(() => _turns += 0.5),
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-            color: AppColors.primary, borderRadius: BorderRadius.circular(13)),
-        child: AnimatedRotation(
-          turns: _turns,
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeInOutBack,
-          child: const Icon(Icons.swap_horiz_rounded,
-              color: Colors.white, size: 22),
-        ),
-      ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// بطاقة السعرات + الماكروز
-// ═════════════════════════════════════════════════════════════════════════
-class _CaloriesCard extends StatelessWidget {
-  final int calories;
-
-  /// Null hides the protein, carbs and fat row.
-  final Macros? macros;
-  final Animation<double> loop;
-  const _CaloriesCard(
-      {required this.calories, required this.macros, required this.loop});
-
-  @override
-  Widget build(BuildContext context) {
-    final nutritionist = context.watch<NutritionistCubit>().state.dataOrNull;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.hairline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(context.l10n.mealDetailTotalCalories,
-                        style: AppTextStyles.caption.copyWith(
-                            color: AppColors.primaryInk,
-                            fontWeight: FontWeight.w500)),
-                    const SizedBox(height: 4),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        _CountText(
-                          value: calories,
-                          style: const TextStyle(
-                              fontSize: 38,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primaryInk,
-                              height: 1.1),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(context.l10n.commonCaloriesUnit,
-                            style: AppTextStyles.secondary),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              _Flame(loop: loop),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Container(
-                width: 22,
-                height: 22,
-                decoration: const BoxDecoration(
-                    color: AppColors.successBg, shape: BoxShape.circle),
-                child: const Icon(Icons.check_rounded,
-                    size: 14, color: AppColors.success),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  context.l10n.mealDetailApprovedBy(
-                      nutritionist?.gender ?? 'unknown',
-                      nutritionist?.name ?? ''),
-                  style: AppTextStyles.caption,
-                ),
-              ),
-            ],
-          ),
-          if (macros case final m?) ...[
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                Expanded(
-                    child: _MacroBox(
-                        label: context.l10n.macroProtein,
-                        grams: m.proteinG.round(),
-                        order: 0)),
-                const SizedBox(width: 10),
-                Expanded(
-                    child: _MacroBox(
-                        label: context.l10n.macroCarbs,
-                        grams: m.carbsG.round(),
-                        order: 1)),
-                const SizedBox(width: 10),
-                Expanded(
-                    child: _MacroBox(
-                        label: context.l10n.macroHealthyFats,
-                        grams: m.fatG.round(),
-                        order: 2)),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// رقم يعدّ تصاعدياً عند الظهور، ويتحرك بسلاسة من القيمة القديمة للجديدة.
-class _CountText extends StatelessWidget {
-  final int value;
-  final TextStyle style;
-  const _CountText({required this.value, required this.style});
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: value.toDouble()),
-      duration: const Duration(milliseconds: 900),
-      curve: Curves.easeOutCubic,
-      builder: (_, v, __) => Text(v.round().toString(), style: style),
-    );
-  }
-}
-
-/// لهب نابض بوهج خفيف وميلان بسيط يشبه الاشتعال.
-class _Flame extends StatelessWidget {
-  final Animation<double> loop;
-  const _Flame({required this.loop});
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: loop,
-      builder: (_, __) {
-        final s = 0.5 - 0.5 * math.cos(loop.value * 2 * math.pi);
-        return Container(
-          width: 56,
-          height: 56,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.06 + 0.12 * s),
-                  blurRadius: 16 + 10 * s),
-            ],
-          ),
-          child: Transform.rotate(
-            angle: math.sin(loop.value * 4 * math.pi) * 0.05,
-            child: Transform.scale(
-              scale: 1 + 0.09 * s,
-              child: const Icon(Icons.local_fire_department_outlined,
-                  size: 36, color: AppColors.primary),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// مربع ماكرو: يظهر بقفزة خفيفة ويعدّ قيمته تصاعدياً.
-class _MacroBox extends StatelessWidget {
-  final String label;
-  final int grams;
-  final int order;
-  const _MacroBox(
-      {required this.label, required this.grams, required this.order});
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: 1),
-      duration: Duration(milliseconds: 700 + order * 150),
-      curve: Curves.easeOutBack,
-      builder: (_, v, child) => Opacity(
-        opacity: v.clamp(0.0, 1.0).toDouble(),
-        child: Transform.scale(scale: 0.85 + 0.15 * v, child: child),
-      ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
-        decoration: BoxDecoration(
-            color: AppColors.panel, borderRadius: BorderRadius.circular(14)),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FittedBox(
-                child: Text(label,
-                    maxLines: 1,
-                    style: AppTextStyles.caption.copyWith(fontSize: 11.5))),
-            const SizedBox(height: 6),
-            TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: 0, end: grams.toDouble()),
-              duration: Duration(milliseconds: 900 + order * 150),
-              curve: Curves.easeOutCubic,
-              builder: (_, v, __) => Text(
-                context.l10n.commonGramsShortValue(v.round()),
-                style: AppTextStyles.caption
-                    .copyWith(fontSize: 11.5, color: AppColors.textSecondary),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -748,6 +392,7 @@ class _CategoryGroupCard extends StatelessWidget {
               selected: locked || i == selectedIndex,
               calorieDelta: group.options[i].calories - original.calories,
               replacesName: original.name,
+              originalMacros: original.planItem?.macros,
               onTap: locked ? null : () => onSelect(i),
             ),
         ],
@@ -761,6 +406,9 @@ class _OptionTile extends StatelessWidget {
   final bool selected;
   final int calorieDelta;
   final String replacesName;
+
+  /// The planned food's macros, to say how this alternative differs.
+  final Macros? originalMacros;
   final VoidCallback? onTap;
 
   const _OptionTile({
@@ -768,8 +416,30 @@ class _OptionTile extends StatelessWidget {
     required this.selected,
     required this.calorieDelta,
     required this.replacesName,
+    this.originalMacros,
     this.onTap,
   });
+
+  /// "البروتين أقل بـ 7 غ": each macro that differs by a gram or more, in
+  /// words, so two alternatives with the same calories don't look the same.
+  List<String> _differences(BuildContext context) {
+    final base = originalMacros, own = option.planItem?.macros;
+    if (base == null || own == null) return const [];
+    final l10n = context.l10n;
+    return [
+      for (final (label, diff) in [
+        (l10n.macroProtein, own.proteinG - base.proteinG),
+        (l10n.macroCarbs, own.carbsG - base.carbsG),
+        (l10n.macroHealthyFats, own.fatG - base.fatG),
+      ])
+        if (diff.round() != 0)
+          diff > 0
+              ? l10n.mealDetailMoreOf(
+                  label, context.localizeDigits(diff.round()))
+              : l10n.mealDetailLessOf(
+                  label, context.localizeDigits(-diff.round())),
+    ];
+  }
 
   static String _short(String name) => name.split(' ').take(2).join(' ');
 
@@ -830,6 +500,16 @@ class _OptionTile extends StatelessWidget {
                       ...foodTagBadges(context.l10n, option.planItem),
                     ],
                   ),
+                  if (!original && !locked)
+                    for (final d in _differences(context))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(d,
+                            style: AppTextStyles.caption.copyWith(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.w600)),
+                      ),
                   if (hasDesc) ...[
                     const SizedBox(height: 4),
                     Text(option.macroLabel,
@@ -850,10 +530,12 @@ class _OptionTile extends StatelessWidget {
                         TextSpan(
                             text: context.l10n
                                 .commonCaloriesValue(option.calories)),
+                        // A signed number is isolated left-to-right, so the
+                        // sign stays in front of it in Arabic too.
                         if (!original && !locked && calorieDelta != 0)
                           TextSpan(
-                              text:
-                                  ' (${calorieDelta > 0 ? '+' : '-'}${calorieDelta.abs()})'),
+                              text: ' \u2066(${calorieDelta > 0 ? '+' : '−'}'
+                                  '${calorieDelta.abs()})\u2069'),
                       ],
                     ),
                   ),
@@ -1012,98 +694,6 @@ class _ShakingLock extends StatelessWidget {
         child: child,
       ),
       child: const Icon(Icons.lock_rounded, size: 14, color: Colors.white),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// زر التسجيل: ضغط بتصغير خفيف + لمعة تمرّ كل بضع ثوانٍ
-// ═════════════════════════════════════════════════════════════════════════
-class _LogButton extends StatefulWidget {
-  final VoidCallback onPressed;
-  final Animation<double> loop;
-  const _LogButton({required this.onPressed, required this.loop});
-
-  @override
-  State<_LogButton> createState() => _LogButtonState();
-}
-
-class _LogButtonState extends State<_LogButton> {
-  bool _down = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _down = true),
-      onTapUp: (_) => setState(() => _down = false),
-      onTapCancel: () => setState(() => _down = false),
-      onTap: widget.onPressed,
-      child: AnimatedScale(
-        scale: _down ? 0.97 : 1,
-        duration: const Duration(milliseconds: 120),
-        child: Container(
-          height: 54,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.25),
-                  blurRadius: 14,
-                  offset: const Offset(0, 6)),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                const Positioned.fill(
-                    child: ColoredBox(color: AppColors.primary)),
-                Positioned.fill(
-                  child: AnimatedBuilder(
-                    animation: widget.loop,
-                    builder: (_, __) {
-                      final t =
-                          (widget.loop.value / 0.5).clamp(0.0, 1.0).toDouble();
-                      return Align(
-                        alignment: Alignment(-1.6 + 3.2 * t, 0),
-                        child: FractionallySizedBox(
-                          widthFactor: 0.3,
-                          heightFactor: 1,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Colors.white.withValues(alpha: 0),
-                                  Colors.white.withValues(alpha: 0.22),
-                                  Colors.white.withValues(alpha: 0),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(context.l10n.mealDetailLoggedNow,
-                        style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white)),
-                    const SizedBox(width: 10),
-                    const Icon(Icons.check_circle_outline_rounded,
-                        size: 22, color: Colors.white),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
