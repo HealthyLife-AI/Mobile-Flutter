@@ -779,90 +779,92 @@ class _OptionTile extends StatelessWidget {
     final bool locked = option.locked;
     final bool hasDesc = locked && option.macroLabel.trim().isNotEmpty;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 280),
-        curve: Curves.easeOutCubic,
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.panel : AppColors.surface,
+    // The selected state switches in one frame (no cross-fade, so two items
+    // of a single-choice group never look selected together); the only
+    // motion is the ink of the tap, clipped to this card.
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: selected ? AppColors.panel : AppColors.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
+          side: BorderSide(
             color: selected
                 ? AppColors.primary.withValues(alpha: 0.35)
                 : AppColors.hairline,
             width: selected ? 1.2 : 1,
           ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            AnimatedScale(
-              scale: selected ? 1.05 : 1,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOutBack,
-              child: _FoodThumb(option: option),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _FoodThumb(option: option),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(option.name,
-                          style: AppTextStyles.body.copyWith(
-                              fontSize: 13, fontWeight: FontWeight.w600)),
-                      if (original && !locked)
-                        _pill(context.l10n.mealDetailOriginalItem, filled: true)
-                      else if (!original && !locked)
-                        _pill(
-                            context.l10n
-                                .mealDetailReplaces(_short(replacesName)),
-                            filled: false),
-                      ...foodTagBadges(context.l10n, option.planItem),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(option.name,
+                              style: AppTextStyles.body.copyWith(
+                                  fontSize: 13, fontWeight: FontWeight.w600)),
+                          if (original && !locked)
+                            _pill(context.l10n.mealDetailOriginalItem,
+                                filled: true)
+                          else if (!original && !locked)
+                            _pill(
+                                context.l10n
+                                    .mealDetailReplaces(_short(replacesName)),
+                                filled: false),
+                          ...foodTagBadges(context.l10n, option.planItem),
+                        ],
+                      ),
+                      if (hasDesc) ...[
+                        const SizedBox(height: 4),
+                        Text(option.macroLabel,
+                            style:
+                                AppTextStyles.caption.copyWith(fontSize: 11)),
+                      ],
+                      const SizedBox(height: 6),
+                      Text.rich(
+                        TextSpan(
+                          style: AppTextStyles.caption.copyWith(fontSize: 11.5),
+                          children: [
+                            TextSpan(
+                              text: context.l10n.commonGramsValue(option.grams),
+                              style: const TextStyle(
+                                  color: AppColors.primaryInk,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            const TextSpan(text: '  •  '),
+                            TextSpan(
+                                text: context.l10n
+                                    .commonCaloriesValue(option.calories)),
+                            if (!original && !locked && calorieDelta != 0)
+                              TextSpan(
+                                  text:
+                                      ' (${calorieDelta > 0 ? '+' : '-'}${calorieDelta.abs()})'),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
-                  if (hasDesc) ...[
-                    const SizedBox(height: 4),
-                    Text(option.macroLabel,
-                        style: AppTextStyles.caption.copyWith(fontSize: 11)),
-                  ],
-                  const SizedBox(height: 6),
-                  Text.rich(
-                    TextSpan(
-                      style: AppTextStyles.caption.copyWith(fontSize: 11.5),
-                      children: [
-                        TextSpan(
-                          text: context.l10n.commonGramsValue(option.grams),
-                          style: const TextStyle(
-                              color: AppColors.primaryInk,
-                              fontWeight: FontWeight.w700),
-                        ),
-                        const TextSpan(text: '  •  '),
-                        TextSpan(
-                            text: context.l10n
-                                .commonCaloriesValue(option.calories)),
-                        if (!original && !locked && calorieDelta != 0)
-                          TextSpan(
-                              text:
-                                  ' (${calorieDelta > 0 ? '+' : '-'}${calorieDelta.abs()})'),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 6),
+                _RadioMark(selected: selected, locked: locked),
+              ],
             ),
-            const SizedBox(width: 6),
-            _RadioMark(selected: selected, locked: locked),
-          ],
+          ),
         ),
       ),
     );
@@ -913,93 +915,34 @@ class _FoodThumb extends StatelessWidget {
   }
 }
 
-/// دائرة الاختيار: قفزة مرنة للعلامة + موجة تتسع عند الاختيار، وقفل يهتزّ.
-class _RadioMark extends StatefulWidget {
+/// دائرة الاختيار: تتبدّل فوراً، بلا تلاشٍ ولا موجة تخرج عن البطاقة.
+/// The selection mark: switches at once, no fade and no ring.
+class _RadioMark extends StatelessWidget {
   final bool selected;
   final bool locked;
   const _RadioMark({required this.selected, required this.locked});
 
   @override
-  State<_RadioMark> createState() => _RadioMarkState();
-}
-
-class _RadioMarkState extends State<_RadioMark>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ripple = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 650));
-
-  @override
-  void didUpdateWidget(covariant _RadioMark old) {
-    super.didUpdateWidget(old);
-    if (!old.selected && widget.selected) _ripple.forward(from: 0);
-  }
-
-  @override
-  void dispose() {
-    _ripple.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final on = widget.selected || widget.locked;
-    return SizedBox(
-      width: 40,
-      height: 40,
-      child: Stack(
-        alignment: Alignment.center,
-        clipBehavior: Clip.none,
-        children: [
-          AnimatedBuilder(
-            animation: _ripple,
-            builder: (_, __) {
-              final t = Curves.easeOutCubic.transform(_ripple.value);
-              if (_ripple.value == 0 || _ripple.value == 1) {
-                return const SizedBox.shrink();
-              }
-              return Container(
-                width: 28 + 16 * t,
-                height: 28 + 16 * t,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: AppColors.primary.withValues(alpha: (1 - t) * 0.5),
-                      width: 2),
-                ),
-              );
-            },
-          ),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOutCubic,
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: on ? AppColors.primary : AppColors.panel,
-            ),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 380),
-              switchInCurve: Curves.elasticOut,
-              switchOutCurve: Curves.easeIn,
-              transitionBuilder: (child, anim) =>
-                  ScaleTransition(scale: anim, child: child),
-              child: widget.locked
-                  ? const _ShakingLock(key: ValueKey('lock'))
-                  : (widget.selected
-                      ? const Icon(Icons.check_rounded,
-                          key: ValueKey('check'), size: 17, color: Colors.white)
-                      : const SizedBox.shrink(key: ValueKey('empty'))),
-            ),
-          ),
-        ],
+    return Container(
+      width: 28,
+      height: 28,
+      margin: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: selected || locked ? AppColors.primary : AppColors.panel,
       ),
+      child: locked
+          ? const _ShakingLock()
+          : (selected
+              ? const Icon(Icons.check_rounded, size: 17, color: Colors.white)
+              : null),
     );
   }
 }
 
 class _ShakingLock extends StatelessWidget {
-  const _ShakingLock({super.key});
+  const _ShakingLock();
 
   @override
   Widget build(BuildContext context) {
