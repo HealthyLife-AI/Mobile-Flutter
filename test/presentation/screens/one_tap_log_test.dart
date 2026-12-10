@@ -206,7 +206,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
     }
 
-    await tester.tap(find.text(ar.mealDetailLoggedNow).last);
+    await tester.tap(find.byKey(MealDetailScreen.logButtonKey));
     await tester.pump();
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 150));

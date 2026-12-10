@@ -798,49 +798,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logMealPrivacyNote => 'Only your nutritionist sees your meal log.';
 
   @override
-  String get mealDetailTitle => 'Meal details';
-
-  @override
-  String get mealDetailIngredients => 'Meal ingredients & alternatives';
-
-  @override
-  String mealDetailItemsCount(Object count) {
-    return '$count food items';
-  }
-
-  @override
-  String get mealDetailUpdateNote =>
-      'Today\'s log and your adherence will update instantly';
-
-  @override
-  String mealDetailCurrentMeal(Object time) {
-    return 'Current meal • $time';
-  }
-
-  @override
-  String get mealDetailSmartSwap => 'Smart swap flexibility';
-
-  @override
-  String get mealDetailSwapNote =>
-      'Choose an alternative if the original item isn\'t available. The alternative replaces the item rather than adding to it, for precise nutritional balance.';
-
-  @override
-  String get mealDetailTotalCalories => 'Meal calories';
-
-  @override
   String get commonCaloriesUnit => 'kcal';
-
-  @override
-  String mealDetailApprovedBy(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'unknown': 'A meal in your nutritionist\'s plan',
-        'other': 'A meal in $name\'s plan',
-      },
-    );
-    return '$_temp0';
-  }
 
   @override
   String get macroProtein => 'Protein';
@@ -860,6 +818,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealDetailNoAlternative => 'Core item, no alternative';
 
   @override
+  String mealDetailLogMeal(String meal) {
+    return 'Log $meal';
+  }
+
+  @override
+  String mealDetailMoreOf(String macro, String grams) {
+    return '$macro +$grams g';
+  }
+
+  @override
+  String mealDetailLessOf(String macro, String grams) {
+    return '$macro −$grams g';
+  }
+
+  @override
   String get mealDetailChooseOne => 'Choose one item';
 
   @override
@@ -869,9 +842,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String mealDetailReplaces(Object item) {
     return 'Replaces $item';
   }
-
-  @override
-  String get mealDetailLoggedNow => 'I logged this meal now';
 
   @override
   String get mealLoggedOffPlan => 'Off-plan meal';
@@ -2836,9 +2806,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get weeklyPlanFromNutritionist =>
       'Your plan as your nutritionist set it';
-
-  @override
-  String get mealDetailFromPlan => 'From your nutritionist\'s plan';
 
   @override
   String weeklyPlanDayOf(String date) {

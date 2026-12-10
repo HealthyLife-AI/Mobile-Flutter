@@ -105,7 +105,7 @@ void main() {
     // Swap the chicken for the fish fillet the nutritionist allowed.
     await tester.tap(find.text('سمك فيليه'));
     await tester.pump(const Duration(milliseconds: 300));
-    final logButton = find.text(ar.mealDetailLoggedNow);
+    final logButton = find.byKey(MealDetailScreen.logButtonKey);
     await tester.ensureVisible(logButton);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(logButton);

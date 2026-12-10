@@ -1445,62 +1445,8 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/meal_detail_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تفاصيل الوجبة'**
-  String get mealDetailTitle;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'مكونات الوجبة والبدائل'**
-  String get mealDetailIngredients;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{count} أصناف غذائية'**
-  String mealDetailItemsCount(Object count);
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'سيتم تحديث سجل اليوم ونسبة التزامك فوراً'**
-  String get mealDetailUpdateNote;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'الوجبة الحالية • {time}'**
-  String mealDetailCurrentMeal(Object time);
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'مرونة الاستبدال الذكي'**
-  String get mealDetailSmartSwap;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'اختر البديل إذا لم يتوفر الصنف الأصلي، والبديل يستبدل الصنف ولا يُضاف إليه لتحقيق التوازن التغذوي الدقيق.'**
-  String get mealDetailSwapNote;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'سعرات الوجبة'**
-  String get mealDetailTotalCalories;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'سعرة حرارية'**
   String get commonCaloriesUnit;
-
-  /// Meal detail: who approved the meal. gender: male | female | other | unknown.
-  ///
-  /// In ar, this message translates to:
-  /// **'{gender, select, male{وجبة ضمن خطة أخصائي التغذية {name}} female{وجبة ضمن خطة أخصائية التغذية {name}} unknown{وجبة ضمن خطة أخصائي التغذية} other{وجبة ضمن خطة {name}}}'**
-  String mealDetailApprovedBy(String gender, String name);
 
   /// UI text in presentation/screens/meal_detail_screen.dart
   ///
@@ -1532,6 +1478,24 @@ abstract class AppLocalizations {
   /// **'صنف أساسي بدون بديل'**
   String get mealDetailNoAlternative;
 
+  /// The log button under a meal's choices, e.g. «سجّل الغداء».
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل {meal}'**
+  String mealDetailLogMeal(String meal);
+
+  /// How an alternative differs from the planned food: more of a macro.
+  ///
+  /// In ar, this message translates to:
+  /// **'{macro} أكثر بـ {grams} غ'**
+  String mealDetailMoreOf(String macro, String grams);
+
+  /// How an alternative differs from the planned food: less of a macro.
+  ///
+  /// In ar, this message translates to:
+  /// **'{macro} أقل بـ {grams} غ'**
+  String mealDetailLessOf(String macro, String grams);
+
   /// UI text in presentation/screens/meal_detail_screen.dart
   ///
   /// In ar, this message translates to:
@@ -1549,12 +1513,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يستبدل {item}'**
   String mealDetailReplaces(Object item);
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّلت هذه الوجبة الآن'**
-  String get mealDetailLoggedNow;
 
   /// UI text in presentation/screens/meal_log_success_screen.dart
   ///
@@ -4849,12 +4807,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'خطتك كما وضعها أخصائي التغذية'**
   String get weeklyPlanFromNutritionist;
-
-  /// Meal detail chip (the API has no meal times).
-  ///
-  /// In ar, this message translates to:
-  /// **'من خطة أخصائي التغذية'**
-  String get mealDetailFromPlan;
 
   /// Weekly plan: the selected day (date already localized).
   ///
