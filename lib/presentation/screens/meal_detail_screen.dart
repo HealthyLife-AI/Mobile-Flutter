@@ -16,6 +16,7 @@ import '../meal_plan_view.dart';
 import '../widgets/load_error_view.dart';
 import '../widgets/meal_logged_snack.dart';
 import '../widgets/app_header_bar.dart';
+import '../widgets/food_tag_icon.dart';
 
 import '../../l10n/l10n.dart';
 
@@ -888,28 +889,16 @@ class _OptionTile extends StatelessWidget {
   }
 }
 
-/// صورة الصنف. استبدلي الأيقونة بـ Image.asset / Image.network عندما تتوفر
-/// صورة في موديل FoodOption.
+/// The food's tile: its category (from the plan food's shopping section),
+/// the same tile the food search shows.
 class _FoodThumb extends StatelessWidget {
   final FoodOption option;
   const _FoodThumb({required this.option});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 58,
-      height: 58,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [AppColors.warningCardBg, AppColors.warningCardBorder],
-        ),
-        border: Border.all(color: Colors.white, width: 2),
-      ),
-      child: Icon(categoryIcon(option), size: 28, color: AppColors.warning),
-    );
+    return FoodTagIcon(
+        category: option.planItem?.food.category ?? 'default', size: 58);
   }
 }
 
@@ -1156,29 +1145,4 @@ class MacroTile extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Per-option food glyph — derived from the option's macro label (and, as a
-/// fallback, the food name).
-IconData categoryIcon(FoodOption option) {
-  // A food from the plan carries its macro code, whatever the language.
-  switch (option.macro) {
-    case 'protein':
-      return Icons.set_meal_outlined;
-    case 'carbs':
-      return Icons.bakery_dining_outlined;
-    case 'fat':
-      return Icons.water_drop_outlined;
-  }
-  final label = '${option.macroLabel} ${option.name}';
-  if (label.contains('بروتين')) return Icons.set_meal_outlined;
-  if (label.contains('كارب') || label.contains('نشويات')) {
-    return Icons.bakery_dining_outlined;
-  }
-  if (label.contains('دهون')) return Icons.water_drop_outlined;
-  if (label.contains('فاكهة')) return Icons.apple_rounded;
-  if (label.contains('خضار') || label.contains('ألياف')) {
-    return Icons.eco_outlined;
-  }
-  return Icons.restaurant_menu_rounded;
 }

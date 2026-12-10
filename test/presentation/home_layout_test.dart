@@ -97,4 +97,13 @@ void main() {
       });
     }
   }
+
+  testWidgets('the greeting keeps a compound first name whole',
+      (tester) async {
+    // screenUser is 'عبد الرحمن بن عبد العزيز الشمراني'.
+    await pumpScreen(tester, _tall, (_) => const HomeDashboardScreen());
+    expect(find.text('مرحباً عبد الرحمن 👋'), findsOneWidget);
+    expect(find.textContaining('الشمراني'), findsNothing);
+    await _unmount(tester);
+  });
 }
