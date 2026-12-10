@@ -27,6 +27,7 @@ import '../widgets/password_reminder_card.dart';
 import '../bloc/patient_features_cubits.dart';
 import '../widgets/measurement_schedule_card.dart';
 import '../widgets/quick_contact_card.dart';
+import '../widgets/meal_log_actions.dart';
 import '../widgets/today_card.dart';
 import '../widgets/home_day.dart';
 import '../widgets/log_meal_sheet.dart';
@@ -278,13 +279,15 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                                 meal: meals[i],
                                 isNext: identical(meals[i], next),
                                 onOpen: () => _openMeal(meals[i]),
-                                actions: identical(meals[i], next)
-                                    ? _MealActions(
-                                        onEat: () => _eat(meals[i]),
-                                        onDetails: () => _openMeal(meals[i]),
-                                        eating: _eating,
-                                      )
-                                    : null,
+                                actions: meals[i].status == MealStatus.logged
+                                    ? null
+                                    : MealLogActions(
+                                        meal: meals[i],
+                                        primary: identical(meals[i], next),
+                                        onLog: () => _eat(meals[i]),
+                                        onSwap: () => _openMeal(meals[i]),
+                                        busy: _eating,
+                                      ),
                               ),
                             ),
                           ),
@@ -609,60 +612,6 @@ class _NoPlanCard extends StatelessWidget {
   }
 }
 
-/// The two actions of the current meal: eat it as planned (one tap, with an
-/// undo), or open its details to change an amount or pick an alternative.
-class _MealActions extends StatelessWidget {
-  const _MealActions(
-      {required this.onEat, required this.onDetails, required this.eating});
-
-  final VoidCallback onEat;
-  final VoidCallback onDetails;
-
-  /// A log is on its way: the button waits, so a second tap does nothing.
-  final bool eating;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final shape =
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
-    return Row(children: [
-      Expanded(
-        child: OutlinedButton(
-          onPressed: onDetails,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size.fromHeight(48),
-            foregroundColor: AppColors.primary,
-            side: const BorderSide(color: AppColors.primary),
-            shape: shape,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-          ),
-          child: Text(l10n.mealDetailsAndSwaps,
-              maxLines: 2,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.pillLabel),
-        ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: FilledButton.icon(
-          onPressed: eating ? null : onEat,
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(48),
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            shape: shape,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-          ),
-          icon: const Icon(Icons.check_rounded, size: 20),
-          label: Text(l10n.mealAte,
-              style: AppTextStyles.ctaText.copyWith(fontSize: 15)),
-        ),
-      ),
-    ]);
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 //  Tip card
 // ─────────────────────────────────────────────────────────────────────────────
@@ -689,8 +638,7 @@ class _TipCardState extends State<_TipCard>
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: AppColors.panel,
-          borderRadius: BorderRadius.circular(18)),
+          color: AppColors.panel, borderRadius: BorderRadius.circular(18)),
       child: Row(children: [
         AnimatedBuilder(
           animation: _c,

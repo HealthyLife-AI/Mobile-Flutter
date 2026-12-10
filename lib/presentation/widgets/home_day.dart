@@ -70,8 +70,7 @@ class HomeDayCard extends StatelessWidget {
                               color: Colors.white.withValues(alpha: 0.8))),
                       const SizedBox(height: 4),
                       Text(
-                        l10n.homeKcalOfTarget(
-                            context.localizeDigits(eatenKcal),
+                        l10n.homeKcalOfTarget(context.localizeDigits(eatenKcal),
                             context.localizeDigits(targetKcal)),
                         style: AppTextStyles.sectionHeading
                             .copyWith(color: Colors.white),
@@ -109,8 +108,8 @@ class HomeDayCard extends StatelessWidget {
                         if (activity.timesPerDay case final t?)
                           l10n.timesPerDay(t, context.localizeDigits(t)),
                       ].join(' • '),
-                      style: AppTextStyles.secondary
-                          .copyWith(color: Colors.white.withValues(alpha: 0.85)),
+                      style: AppTextStyles.secondary.copyWith(
+                          color: Colors.white.withValues(alpha: 0.85)),
                     ),
                   ),
                 ],
@@ -222,7 +221,7 @@ class HomeMealTile extends StatelessWidget {
   /// Opens the meal's details (amounts, alternatives, the full log path).
   final VoidCallback onOpen;
 
-  /// "التفاصيل والبدائل" and "أكلتها", under the next meal.
+  /// «سجّل» / «بدّل» ([MealLogActions]) under a meal not logged yet.
   final Widget? actions;
 
   @override
@@ -273,19 +272,7 @@ class HomeMealTile extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         if (logged)
-          _Chip(text: l10n.homeLogged, icon: Icons.check_circle_rounded)
-        else if (!isNext)
-          OutlinedButton(
-            onPressed: onOpen,
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(64, 44),
-              foregroundColor: AppColors.primaryInk,
-              side: const BorderSide(color: AppColors.primary),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.button)),
-            ),
-            child: Text(l10n.reminderActionLog, style: AppTextStyles.pillLabel),
-          ),
+          _Chip(text: l10n.homeLogged, icon: Icons.check_circle_rounded),
       ],
     );
 

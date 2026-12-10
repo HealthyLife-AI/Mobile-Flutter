@@ -4,10 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/core/di/app_dependencies.dart';
 import 'package:healthylife_ai/core/errors/app_exception.dart';
 import 'package:healthylife_ai/core/theme/app_theme.dart';
+import 'package:healthylife_ai/domain/entities/meal_entities.dart';
 import 'package:healthylife_ai/l10n/l10n.dart';
 import 'package:healthylife_ai/presentation/bloc/meal_log/meal_log_cubit.dart';
 import 'package:healthylife_ai/presentation/screens/home_dashboard_screen.dart';
 import 'package:healthylife_ai/presentation/screens/meal_detail_screen.dart';
+import 'package:healthylife_ai/presentation/widgets/home_day.dart';
 
 import '../../helpers/app_font.dart';
 import '../../helpers/app_providers.dart';
@@ -74,10 +76,20 @@ void main() {
     return (deps, api);
   }
 
+  /// [label] on the next meal's card (every meal has its own «سجّل»).
+  Finder onNextMeal(String label) => find.descendant(
+      of: find.byWidgetPredicate((w) => w is HomeMealTile && w.isNext),
+      matching: find.text(label));
+
+  /// The meal cards that are not logged yet.
+  Iterable<HomeMealTile> unlogged(WidgetTester tester) => tester
+      .widgetList<HomeMealTile>(find.byType(HomeMealTile))
+      .where((t) => t.meal.status != MealStatus.logged);
+
   /// Taps «أكلتها» and waits for the confirmation (each item of the meal goes
   /// out one after the other, half a second apart).
   Future<void> eat(WidgetTester tester) async {
-    await tester.tap(find.text(ar.mealAte));
+    await tester.tap(onNextMeal(ar.mealAte));
     await tester.pump();
     for (var i = 0; i < 40 && find.text(ar.mealUndo).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -95,7 +107,7 @@ void main() {
       (tester) async {
     final (_, api) = await openHome(tester);
 
-    expect(find.text(ar.mealAte), findsOneWidget);
+    expect(onNextMeal(ar.mealAte), findsOneWidget);
     await eat(tester);
 
     expect(api.to('POST', 'me/meal-logs'), isNotEmpty);
@@ -148,8 +160,8 @@ void main() {
       (tester) async {
     final (_, api) = await openHome(tester);
 
-    await tester.tap(find.text(ar.mealAte));
-    await tester.tap(find.text(ar.mealAte), warnIfMissed: false);
+    await tester.tap(onNextMeal(ar.mealAte));
+    await tester.tap(onNextMeal(ar.mealAte), warnIfMissed: false);
     await tester.pump();
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -189,7 +201,7 @@ void main() {
   testWidgets('«التفاصيل والبدائل» keeps the full path', (tester) async {
     await openHome(tester);
 
-    await tester.tap(find.text(ar.mealDetailsAndSwaps));
+    await tester.tap(onNextMeal(ar.mealDetailsAndSwaps));
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 150));
     }
@@ -201,7 +213,7 @@ void main() {
   testWidgets('logging from the details screen closes it and confirms inline',
       (tester) async {
     final (_, api) = await openHome(tester);
-    await tester.tap(find.text(ar.mealDetailsAndSwaps));
+    await tester.tap(onNextMeal(ar.mealDetailsAndSwaps));
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 150));
     }
@@ -216,6 +228,52 @@ void main() {
     expect(find.byType(MealDetailScreen), findsNothing,
         reason: 'back on Home, not on a success screen');
     expect(find.text(ar.mealUndo), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('every meal not logged yet has its own one-tap «سجّل»',
+      (tester) async {
+    final (_, api) = await openHome(tester);
+    final meals = unlogged(tester).toList();
+    expect(meals, isNotEmpty);
+    for (final tile in meals) {
+      expect(
+          find.descendant(
+              of: find.byWidget(tile), matching: find.text(ar.mealAte)),
+          findsOneWidget,
+          reason: '${tile.meal.name} logs in one tap');
+    }
+
+    // A meal other than the next one logs as planned, without the details.
+    final later = meals.lastWhere((t) => !t.isNext);
+    await tester.tap(find.descendant(
+        of: find.byWidget(later), matching: find.text(ar.mealAte)));
+    await tester.pump();
+    for (var i = 0; i < 40 && find.text(ar.mealUndo).evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(MealDetailScreen), findsNothing);
+    final ids = api
+        .to('POST', 'me/meal-logs')
+        .map((r) => (r.body! as Map)['meal_item_id'])
+        .toSet();
+    expect(ids, {for (final i in later.meal.source!.items) i.id});
+    await unmount(tester);
+  });
+
+  testWidgets('«بدّل» shows only on meals that have alternatives',
+      (tester) async {
+    await openHome(tester);
+    for (final tile in unlogged(tester)) {
+      final hasAlternatives =
+          tile.meal.source!.items.any((i) => i.alternatives.isNotEmpty);
+      expect(
+          find.descendant(
+              of: find.byWidget(tile),
+              matching: find.text(ar.mealDetailsAndSwaps)),
+          hasAlternatives ? findsOneWidget : findsNothing,
+          reason: tile.meal.name);
+    }
     await unmount(tester);
   });
 }
