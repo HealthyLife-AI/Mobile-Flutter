@@ -61,7 +61,7 @@ void main() {
       // The foods show in the meal's one-line summary.
       expect(find.textContaining('بيض مسلوق'), findsOneWidget);
       // The day card: none of the four meals logged yet.
-      expect(find.text('0/4'), findsOneWidget);
+      expect(find.text(ar.homeMealsLogged('0', '4')), findsOneWidget);
       // None of the old demo content.
       await unmount(tester);
     });

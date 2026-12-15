@@ -210,7 +210,6 @@
   "homeTapToSync": "Tap to sync and reconnect",
   "homeOnlineTapPreview": "Online — tap to preview offline mode",
   "homeGreeting": "{known, select, yes{Hello {name} 👋} other{Hello 👋}}",
-  "homeAdherenceToday": "Today's adherence",
   "homeDailyMealPath": "Daily meal path",
   "homeMealsLogged": "{logged} of {total} meals logged",
   "homeMealSchedule": "Meal schedule",
@@ -1286,7 +1285,6 @@
     "description": "Asked before leaving a form with unsaved input."
   },
   "homeKcalOfTarget": "{eaten} of {target} kcal",
-  "homeRingMeals": "meals",
   "homeNextMealIs": "Your next meal: {meal}.",
   "homeTodayMeals": "Today's meals",
   "homeWeeklyPlanLink": "Weekly plan",
@@ -1303,9 +1301,6 @@
         "type": "String"
       }
     }
-  },
-  "@homeRingMeals": {
-    "description": "Home: the day card and today's meals."
   },
   "@homeNextMealIs": {
     "description": "Home: the day card and today's meals.",

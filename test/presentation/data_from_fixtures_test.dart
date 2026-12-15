@@ -163,7 +163,7 @@ final _dateLike = RegExp(r'\d{1,2}/\d{1,2}/\d{4}|\d{1,2}:\d{2}|'
 /// server limits, achievement thresholds, step counts, the weight scale.
 /// Counts that come from list lengths, which the two data sets share.
 final Map<String, List<Pattern>> _copy = {
-  'home': [RegExp(r'^\d+/\d+$')],
+  'home': [RegExp(r'^\d+ من \d+ وجبات مسجلة$')],
   'plan tab': [RegExp(r'^\d{1,2}$')],
   'progress tab': [RegExp(r'^(30|90) يوماً$')],
   'weekly plan': [RegExp(r'^\d{1,2}$'), RegExp(r'^الأسبوع \d+ من الخطة$')],

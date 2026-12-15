@@ -832,10 +832,6 @@
       }
     }
   },
-  "homeAdherenceToday": "الالتزام اليوم",
-  "@homeAdherenceToday": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart"
-  },
   "homeDailyMealPath": "المسار اليومي للوجبات",
   "@homeDailyMealPath": {
     "description": "UI text in presentation/screens/home_dashboard_screen.dart"
@@ -4789,12 +4785,20 @@
   "mealLogSemantics": "سجّل {meal}",
   "@mealLogSemantics": {
     "description": "Screen-reader label of a meal's one-tap log button.",
-    "placeholders": {"meal": {"type": "String"}}
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
   },
   "mealSwapSemantics": "بدّل أصناف {meal}",
   "@mealSwapSemantics": {
     "description": "Screen-reader label of a meal's swap button.",
-    "placeholders": {"meal": {"type": "String"}}
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
   },
   "mealLoggedSnack": "تم تسجيل {meal}",
   "@mealLoggedSnack": {
@@ -4866,7 +4870,6 @@
     "description": "Asked before leaving a form with unsaved input."
   },
   "homeKcalOfTarget": "{eaten} من {target} سعرة",
-  "homeRingMeals": "وجبات",
   "homeNextMealIs": "وجبتك القادمة: {meal}.",
   "homeTodayMeals": "وجبات اليوم",
   "homeWeeklyPlanLink": "الخطة الأسبوعية",
@@ -4883,9 +4886,6 @@
         "type": "String"
       }
     }
-  },
-  "@homeRingMeals": {
-    "description": "Home: the day card and today's meals."
   },
   "@homeNextMealIs": {
     "description": "Home: the day card and today's meals.",

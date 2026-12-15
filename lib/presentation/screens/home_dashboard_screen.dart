@@ -31,6 +31,7 @@ import '../widgets/quick_contact_card.dart';
 import '../widgets/meal_log_actions.dart';
 import '../widgets/today_card.dart';
 import '../widgets/home_day.dart';
+import '../widgets/home_nutritionist_row.dart';
 import '../widgets/log_meal_sheet.dart';
 import 'weekly_plan_screen.dart';
 
@@ -270,7 +271,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           Text(context.l10n.planNoMealToday,
                               textAlign: TextAlign.center,
                               style: _ts(12.5, c: _C.muted)),
-                        for (int i = 0; i < meals.length; i++)
+                        for (int i = 0; i < meals.length; i++) ...[
                           Padding(
                             padding: const EdgeInsets.only(bottom: 10),
                             child: _Reveal(
@@ -291,6 +292,19 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                                       ),
                               ),
                             ),
+                          ),
+                          // The nutritionist, under the next meal.
+                          if (identical(meals[i], next))
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 10),
+                              child: HomeNutritionistRow(),
+                            ),
+                        ],
+                        // Every meal logged: the nutritionist after them.
+                        if (next == null && meals.isNotEmpty)
+                          const Padding(
+                            padding: EdgeInsets.only(bottom: 10),
+                            child: HomeNutritionistRow(),
                           ),
                         const SizedBox(height: 2),
                         _Reveal(
