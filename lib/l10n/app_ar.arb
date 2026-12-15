@@ -2823,6 +2823,10 @@
   "healthTrainingSports": "رياضات",
   "foodSearchTypeToSearch": "اكتب حرفين على الأقل للبحث.",
   "foodSearchResultsTitle": "النتائج",
+  "foodSearchRecentTitle": "أكلتها مؤخرًا",
+  "@foodSearchRecentTitle": {
+    "description": "Heading of the foods logged from search lately, shown before the patient types."
+  },
   "foodAllergyBadge": "قد يحتوي مسبب حساسيتك",
   "reviewsTitle": "ملاحظات الأخصائي",
   "reviewsEntrySubtitle": "اقرأ الملاحظات وأنجز المهام",

@@ -2518,6 +2518,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodSearchResultsTitle => 'النتائج';
 
   @override
+  String get foodSearchRecentTitle => 'أكلتها مؤخرًا';
+
+  @override
   String get foodAllergyBadge => 'قد يحتوي مسبب حساسيتك';
 
   @override

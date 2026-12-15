@@ -63,7 +63,10 @@ class FoodSearchScreen extends StatelessWidget {
           create: (_) => FoodSearchCubit(
             deps.searchFoods,
             healthProfile: deps.patientHealthProfile,
-          )..loadAllergies(),
+            mealLog: deps.mealLog,
+          )
+            ..loadAllergies()
+            ..loadRecent(),
         ),
       ],
       child: const _FoodSearchView(),
@@ -201,7 +204,11 @@ class _FoodSearchViewState extends State<_FoodSearchView>
   @override
   Widget build(BuildContext context) {
     final state = context.watch<FoodSearchCubit>().state;
-    final results = _visible(state.results);
+    final typing = _query.trim().length >= 2;
+    // Before two letters are typed, the foods eaten lately stand in for the
+    // results, so a food eaten often is one tap away.
+    final results = _visible(typing ? state.results : state.recent);
+    final showRecent = !typing && results.isNotEmpty;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -234,7 +241,11 @@ class _FoodSearchViewState extends State<_FoodSearchView>
                       const _AllergyNotice(),
                       const SizedBox(height: 14),
                     ],
-                    _reveal(.32, .54, _buildResultsHeader(results.length)),
+                    _reveal(
+                        .32,
+                        .54,
+                        _buildResultsHeader(results.length,
+                            recent: showRecent)),
                     const SizedBox(height: 10),
                     // M17 — results fade out on mismatch, new ones enter staggered
                     // (never an instant jump/flicker). Keyed by filter+query so the
@@ -255,7 +266,7 @@ class _FoodSearchViewState extends State<_FoodSearchView>
                                 failure: state.failure,
                                 onRetry: () =>
                                     context.read<FoodSearchCubit>().refresh())
-                            : _query.trim().length < 2
+                            : !typing && !showRecent
                                 ? const _TypeToSearch(
                                     key: ValueKey('type-to-search'))
                                 : results.isEmpty
@@ -263,7 +274,9 @@ class _FoodSearchViewState extends State<_FoodSearchView>
                                         key: ValueKey('none-$_filter-$_query'),
                                         query: _query.trim())
                                     : Column(
-                                        key: ValueKey('$_filter-$_query'),
+                                        key: ValueKey(showRecent
+                                            ? 'recent-$_filter'
+                                            : '$_filter-$_query'),
                                         children: [
                                           for (int i = 0;
                                               i < results.length;
@@ -491,10 +504,13 @@ class _FoodSearchViewState extends State<_FoodSearchView>
 
   // ───────────────────────── Results header ─────────────────────────
 
-  Widget _buildResultsHeader(int count) {
+  Widget _buildResultsHeader(int count, {bool recent = false}) {
     return Row(
       children: [
-        Text(context.l10n.foodSearchResultsTitle,
+        Text(
+            recent
+                ? context.l10n.foodSearchRecentTitle
+                : context.l10n.foodSearchResultsTitle,
             style: AppTextStyles.sectionHeading),
         const SizedBox(width: 8),
         Container(

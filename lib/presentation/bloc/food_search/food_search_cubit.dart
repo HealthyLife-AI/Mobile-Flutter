@@ -5,7 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../domain/entities/meal_entities.dart';
+import '../../../domain/recent_foods.dart';
 import '../../../domain/repositories/health_profile_repository.dart';
+import '../../../domain/repositories/meal_log_repository.dart';
 import '../../../domain/usecases/search_foods_use_case.dart';
 
 enum FoodSearchStatus { loading, results, empty, error }
@@ -19,6 +21,7 @@ class FoodSearchState {
     this.failure,
     this.allergyGroups = const {},
     this.allergyCheckFailed = false,
+    this.recent = const [],
   });
 
   final FoodSearchStatus status;
@@ -34,6 +37,10 @@ class FoodSearchState {
   /// and the screen says why.
   final bool allergyCheckFailed;
 
+  /// The foods logged from search lately, newest first, shown before the
+  /// patient types (see [recentFoods]).
+  final List<SearchableFood> recent;
+
   FoodSearchState copyWith({
     FoodSearchStatus? status,
     String? query,
@@ -42,6 +49,7 @@ class FoodSearchState {
     bool clearFailure = true,
     Set<String>? allergyGroups,
     bool? allergyCheckFailed,
+    List<SearchableFood>? recent,
   }) =>
       FoodSearchState(
         status: status ?? this.status,
@@ -50,18 +58,22 @@ class FoodSearchState {
         failure: failure ?? (clearFailure ? null : this.failure),
         allergyGroups: allergyGroups ?? this.allergyGroups,
         allergyCheckFailed: allergyCheckFailed ?? this.allergyCheckFailed,
+        recent: recent ?? this.recent,
       );
 }
 
 class FoodSearchCubit extends Cubit<FoodSearchState> {
   FoodSearchCubit(this._searchFoods,
       {this.debounce = const Duration(milliseconds: 250),
-      HealthProfileRepository? healthProfile})
+      HealthProfileRepository? healthProfile,
+      MealLogRepository? mealLog})
       : _healthProfile = healthProfile,
+        _mealLog = mealLog,
         super(const FoodSearchState());
 
   final SearchFoodsUseCase _searchFoods;
   final HealthProfileRepository? _healthProfile;
+  final MealLogRepository? _mealLog;
   final Duration debounce;
   Timer? _debounceTimer;
   int _requestId = 0;
@@ -90,6 +102,14 @@ class FoodSearchCubit extends Cubit<FoodSearchState> {
       allergyGroups: groups,
       allergyCheckFailed: profile?.failureOrNull != null,
     ));
+  }
+
+  /// Reads the recent foods from the log on the device. When it cannot be
+  /// read, the search simply starts empty.
+  Future<void> loadRecent() async {
+    final entries = await _mealLog?.getEntries();
+    if (isClosed) return;
+    emit(state.copyWith(recent: recentFoods(entries?.valueOrNull ?? const [])));
   }
 
   Future<void> _run(String query) async {

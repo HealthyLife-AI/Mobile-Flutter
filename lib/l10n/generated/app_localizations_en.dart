@@ -2541,6 +2541,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodSearchResultsTitle => 'Results';
 
   @override
+  String get foodSearchRecentTitle => 'Eaten recently';
+
+  @override
   String get foodAllergyBadge => 'May contain your allergen';
 
   @override

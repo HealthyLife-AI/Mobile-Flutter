@@ -4400,6 +4400,12 @@ abstract class AppLocalizations {
   /// **'النتائج'**
   String get foodSearchResultsTitle;
 
+  /// Heading of the foods logged from search lately, shown before the patient types.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكلتها مؤخرًا'**
+  String get foodSearchRecentTitle;
+
   /// No description provided for @foodAllergyBadge.
   ///
   /// In ar, this message translates to:
