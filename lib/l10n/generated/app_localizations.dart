@@ -935,26 +935,32 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'أكلت شيئاً خارج الخطة'**
+  /// **'أكلت شيئاً آخر'**
   String get foodSearchAteOffPlan;
 
-  /// UI text in presentation/screens/food_search_screen.dart
+  /// Food search: one line saying a food is picked first, then its amount.
   ///
   /// In ar, this message translates to:
-  /// **'لا داعي للقلق، نحن معك'**
-  String get foodSearchNoWorries;
+  /// **'اختر الطعام، ثم حدّد الكمية.'**
+  String get foodSearchPickHint;
 
-  /// UI text in presentation/screens/food_search_screen.dart
+  /// Food search row: the pill that opens the amount screen.
   ///
   /// In ar, this message translates to:
-  /// **'متابعة آمنة'**
-  String get foodSearchSafeFollowUp;
+  /// **'الكمية'**
+  String get foodSearchAmount;
 
-  /// UI text in presentation/screens/food_search_screen.dart
+  /// Amount screen title.
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل كل ما تناولته بصدق يمكّن أخصائي التغذية من المتابعة الدقيقة وضبط خطتك بسلاسة دون حرمان.'**
-  String get foodSearchHonestLogging;
+  /// **'كم أكلت؟'**
+  String get quantityTitle;
+
+  /// Amount screen: the log button with the calories it adds.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل · {kcal} سعرة'**
+  String quantityLogKcal(String kcal);
 
   /// UI text in presentation/screens/food_search_screen.dart
   ///
@@ -3107,50 +3113,8 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/quantity_selector_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'القيمة محسوبة وتُضاف إلى سجل اليوم.'**
-  String get quantityCalculatedNote;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'المدى المتاح: {min} غرام حتى {max} غرام'**
-  String quantityRange(Object min, Object max);
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'غرام (g)'**
   String get quantityGramsUnit;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'كميات شائعة وسريعة:'**
-  String get quantityCommonAmounts;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'اختر بلمسة واحدة'**
-  String get quantityOneTap;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'شريط الضبط الدقيق'**
-  String get quantityFineSlider;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تلميح للمساعدة في التقدير'**
-  String get quantityEstimateHint;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تفاحة متوسطة الحجم تعادل تقريباً {apple} غرام، بينما كف اليد المنبسط يعادل حوالي {palm} غرام من اللحوم أو الأرز المطبوخ، يمكنك دوماً التقدير بالتقريب دون قلق.'**
-  String quantityEstimateBody(Object apple, Object palm);
 
   /// Floating badge after tapping + on the grams stepper. The Arabic order renders as +10 in RTL.
   ///
@@ -3163,24 +3127,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{value}-'**
   String quantityStepSubtract(String value);
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'نهج مطمئن وصحي'**
-  String get quantityReassuring;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'المرونة في التسجيل هي أساس استمرارية العادات الصحية'**
-  String get quantityFlexibility;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تأكيد الكمية وتسجيل الطعام'**
-  String get quantityConfirm;
 
   /// UI text in presentation/screens/schedule_calls_screen.dart
   ///
