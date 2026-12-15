@@ -1239,7 +1239,6 @@
   "homeKcalOfTarget": "{eaten} of {target} kcal",
   "homeNextMealIs": "Your next meal: {meal}.",
   "homeTodayMeals": "Today's meals",
-  "homeWeeklyPlanLink": "Weekly plan",
   "homeNextMealChip": "Next meal",
   "homeOffPlanQuestion": "Ate something off plan?",
   "homeOffPlanAction": "Log it",
@@ -1263,9 +1262,6 @@
     }
   },
   "@homeTodayMeals": {
-    "description": "Home: the day card and today's meals."
-  },
-  "@homeWeeklyPlanLink": {
     "description": "Home: the day card and today's meals."
   },
   "@homeNextMealChip": {

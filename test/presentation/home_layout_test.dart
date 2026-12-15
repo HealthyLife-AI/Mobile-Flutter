@@ -4,7 +4,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/presentation/screens/home_dashboard_screen.dart';
-import 'package:healthylife_ai/presentation/screens/weekly_plan_screen.dart';
 import 'package:healthylife_ai/presentation/widgets/home_day.dart';
 import 'package:healthylife_ai/presentation/widgets/log_meal_sheet.dart';
 import 'package:healthylife_ai/presentation/widgets/meal_log_actions.dart';
@@ -16,9 +15,12 @@ import '../helpers/screen_fixtures.dart';
 
 const _tall = Size(412, 2600);
 
-Future<void> _home(WidgetTester tester) =>
-    pumpScreen(tester, _tall, (_) => const HomeDashboardScreen(),
-        locale: const Locale('en'));
+Future<void> _home(WidgetTester tester) => pumpScreen(
+  tester,
+  _tall,
+  (_) => const HomeDashboardScreen(),
+  locale: const Locale('en'),
+);
 
 Future<void> _unmount(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
@@ -32,22 +34,27 @@ void main() {
     await loadMaterialIcons();
   });
 
-  testWidgets('the day card comes first, then the meals, then the reminders',
-      (tester) async {
+  testWidgets('the day card comes first, then the meals, then the reminders', (
+    tester,
+  ) async {
     await _home(tester);
     final card = tester.getRect(find.byType(HomeDayCard));
     final firstMeal = tester.getRect(find.byType(HomeMealTile).first);
     final reminders = tester.getRect(find.byType(TodayReminders));
     expect(card.bottom, lessThan(firstMeal.top));
-    expect(firstMeal.bottom, lessThan(reminders.top),
-        reason: 'the questionnaire sits below the meals');
+    expect(
+      firstMeal.bottom,
+      lessThan(reminders.top),
+      reason: 'the questionnaire sits below the meals',
+    );
     // "يومك اليوم" is folded into the day card, not a card of its own.
     expect(find.text("Today's day"), findsNothing);
     await _unmount(tester);
   });
 
-  testWidgets('every meal logs in one tap; the next one is the primary',
-      (tester) async {
+  testWidgets('every meal logs in one tap; the next one is the primary', (
+    tester,
+  ) async {
     await _home(tester);
     // Four meals, none logged: one «Log» each; «Swap» only on the two with
     // alternatives (breakfast and lunch).
@@ -55,22 +62,27 @@ void main() {
     expect(find.text('Swap'), findsNWidgets(2));
     expect(find.text('Next meal'), findsOneWidget);
     final primary = find.byWidgetPredicate(
-        (w) => w is MealLogActions && w.primary,
-        description: 'the filled «Log»');
+      (w) => w is MealLogActions && w.primary,
+      description: 'the filled «Log»',
+    );
     expect(primary, findsOneWidget);
-    final next =
-        find.ancestor(of: primary, matching: find.byType(HomeMealTile));
-    expect(find.descendant(of: next, matching: find.text('Next meal')),
-        findsOneWidget);
+    final next = find.ancestor(
+      of: primary,
+      matching: find.byType(HomeMealTile),
+    );
+    expect(
+      find.descendant(of: next, matching: find.text('Next meal')),
+      findsOneWidget,
+    );
     await _unmount(tester);
   });
 
-  testWidgets('the weekly plan is one tap away', (tester) async {
+  testWidgets('Home has no weekly-plan link: it lives in the Plan tab', (
+    tester,
+  ) async {
     await _home(tester);
-    await tester.tap(find.text('Weekly plan'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 600));
-    expect(find.byType(WeeklyPlanScreen), findsOneWidget);
+    expect(find.text('Weekly plan'), findsNothing);
+    expect(find.text('View the weekly plan'), findsNothing);
     await _unmount(tester);
   });
 
@@ -92,19 +104,23 @@ void main() {
 
   for (final locale in const [Locale('ar'), Locale('en')]) {
     for (final scale in const [1.0, 1.3]) {
-      testWidgets('home fits 360dp (${locale.languageCode} x$scale)',
-          (tester) async {
+      testWidgets('home fits 360dp (${locale.languageCode} x$scale)', (
+        tester,
+      ) async {
         await pumpScreen(
-            tester, const Size(360, 800), (_) => const HomeDashboardScreen(),
-            locale: locale, textScale: scale);
+          tester,
+          const Size(360, 800),
+          (_) => const HomeDashboardScreen(),
+          locale: locale,
+          textScale: scale,
+        );
         expect(tester.takeException(), isNull);
         await _unmount(tester);
       });
     }
   }
 
-  testWidgets('the greeting keeps a compound first name whole',
-      (tester) async {
+  testWidgets('the greeting keeps a compound first name whole', (tester) async {
     // screenUser is 'عبد الرحمن بن عبد العزيز الشمراني'.
     await pumpScreen(tester, _tall, (_) => const HomeDashboardScreen());
     expect(find.text('مرحباً عبد الرحمن 👋'), findsOneWidget);

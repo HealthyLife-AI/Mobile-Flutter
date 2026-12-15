@@ -34,7 +34,6 @@ import '../widgets/today_card.dart';
 import '../widgets/home_day.dart';
 import '../widgets/home_nutritionist_row.dart';
 import '../widgets/log_meal_sheet.dart';
-import 'weekly_plan_screen.dart';
 
 import '../../l10n/l10n.dart';
 
@@ -250,22 +249,9 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                         const SizedBox(height: 20),
                         _Reveal(
                           delayMs: 160,
-                          child: Row(children: [
-                            Expanded(
-                                child: Text(context.l10n.homeTodayMeals,
-                                    style: AppTextStyles.sectionHeading)),
-                            TextButton(
-                              onPressed: () => Navigator.of(context).push(
-                                  AppPageRoute(
-                                      builder: (_) =>
-                                          const WeeklyPlanScreen())),
-                              style: TextButton.styleFrom(
-                                  foregroundColor: AppColors.primaryInk,
-                                  minimumSize: const Size(48, 44)),
-                              child: Text(context.l10n.homeWeeklyPlanLink,
-                                  style: AppTextStyles.pillLabel),
-                            ),
-                          ]),
+                          // The weekly plan is reached from the Plan tab.
+                          child: Text(context.l10n.homeTodayMeals,
+                              style: AppTextStyles.sectionHeading),
                         ),
                         const SizedBox(height: 8),
                         if (meals.isEmpty)

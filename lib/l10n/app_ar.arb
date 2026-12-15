@@ -4603,7 +4603,6 @@
   "homeKcalOfTarget": "{eaten} من {target} سعرة",
   "homeNextMealIs": "وجبتك القادمة: {meal}.",
   "homeTodayMeals": "وجبات اليوم",
-  "homeWeeklyPlanLink": "الخطة الأسبوعية",
   "homeNextMealChip": "الوجبة القادمة",
   "homeOffPlanQuestion": "أكلت شيئاً خارج الخطة؟",
   "homeOffPlanAction": "سجّله",
@@ -4627,9 +4626,6 @@
     }
   },
   "@homeTodayMeals": {
-    "description": "Home: the day card and today's meals."
-  },
-  "@homeWeeklyPlanLink": {
     "description": "Home: the day card and today's meals."
   },
   "@homeNextMealChip": {
