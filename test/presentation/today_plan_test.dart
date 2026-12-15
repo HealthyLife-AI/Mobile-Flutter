@@ -10,9 +10,9 @@ import '../helpers/screen_fixtures.dart';
 
 const _tall = Size(412, 2600);
 
-Future<void> _plan(WidgetTester tester) => pumpScreen(
-    tester, _tall, (_) => const DailyLogScreen(),
-    locale: const Locale('en'));
+Future<void> _plan(WidgetTester tester) =>
+    pumpScreen(tester, _tall, (_) => const DailyLogScreen(),
+        locale: const Locale('en'));
 
 Future<void> _unmount(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
@@ -60,14 +60,15 @@ void main() {
     expect(find.byType(PlanMealCard), findsNWidgets(4));
     // Food names come from the plan as written by the nutritionist.
     expect(find.text('صدر دجاج مشوي'), findsWidgets);
-    expect(find.text('Swap available'), findsWidgets);
-    expect(find.text('I had this meal'), findsNWidgets(4));
+    // «Swap» on the meals that have alternatives (breakfast and lunch).
+    expect(find.text('Swap'), findsNWidgets(2));
+    expect(find.text('Log'), findsNWidgets(4));
 
-    await tester.tap(find.text('I had this meal').first);
+    await tester.tap(find.text('Log').first);
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text('I had this meal'), findsNWidgets(3));
+    expect(find.text('Log'), findsNWidgets(3));
     expect(find.textContaining('Logged '), findsOneWidget);
     await _unmount(tester);
   });
@@ -79,11 +80,11 @@ void main() {
     final todayIndex = (DateTime.now().weekday - DateTime.saturday) % 7;
     await tester.tap(days.at(todayIndex == 0 ? 1 : 0));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text('I had this meal'), findsNothing);
+    expect(find.text('Log'), findsNothing);
     expect(find.text('Back to today'), findsOneWidget);
     await tester.tap(find.text('Back to today'));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text('I had this meal'), findsWidgets);
+    expect(find.text('Log'), findsWidgets);
     await _unmount(tester);
   });
 

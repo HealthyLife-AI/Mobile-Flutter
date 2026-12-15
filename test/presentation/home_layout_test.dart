@@ -7,6 +7,7 @@ import 'package:healthylife_ai/presentation/screens/home_dashboard_screen.dart';
 import 'package:healthylife_ai/presentation/screens/weekly_plan_screen.dart';
 import 'package:healthylife_ai/presentation/widgets/home_day.dart';
 import 'package:healthylife_ai/presentation/widgets/log_meal_sheet.dart';
+import 'package:healthylife_ai/presentation/widgets/meal_log_actions.dart';
 import 'package:healthylife_ai/presentation/widgets/quick_contact_card.dart';
 import 'package:healthylife_ai/presentation/widgets/today_card.dart';
 
@@ -15,9 +16,9 @@ import '../helpers/screen_fixtures.dart';
 
 const _tall = Size(412, 2600);
 
-Future<void> _home(WidgetTester tester) => pumpScreen(
-    tester, _tall, (_) => const HomeDashboardScreen(),
-    locale: const Locale('en'));
+Future<void> _home(WidgetTester tester) =>
+    pumpScreen(tester, _tall, (_) => const HomeDashboardScreen(),
+        locale: const Locale('en'));
 
 Future<void> _unmount(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
@@ -45,18 +46,22 @@ void main() {
     await _unmount(tester);
   });
 
-  testWidgets('only the next meal has the two actions', (tester) async {
+  testWidgets('every meal logs in one tap; the next one is the primary',
+      (tester) async {
     await _home(tester);
-    expect(find.text('I ate it'), findsOneWidget);
-    expect(find.text('Details & swaps'), findsOneWidget);
+    // Four meals, none logged: one «Log» each; «Swap» only on the two with
+    // alternatives (breakfast and lunch).
+    expect(find.text('Log'), findsNWidgets(4));
+    expect(find.text('Swap'), findsNWidgets(2));
     expect(find.text('Next meal'), findsOneWidget);
-    final next = find.ancestor(
-        of: find.text('I ate it'), matching: find.byType(HomeMealTile));
-    expect(
-        find.descendant(of: next, matching: find.text('Next meal')),
+    final primary = find.byWidgetPredicate(
+        (w) => w is MealLogActions && w.primary,
+        description: 'the filled «Log»');
+    expect(primary, findsOneWidget);
+    final next =
+        find.ancestor(of: primary, matching: find.byType(HomeMealTile));
+    expect(find.descendant(of: next, matching: find.text('Next meal')),
         findsOneWidget);
-    // The other meals each have a single "Log" button.
-    expect(find.text('Log'), findsNWidgets(3));
     await _unmount(tester);
   });
 

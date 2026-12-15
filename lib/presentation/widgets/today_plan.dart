@@ -5,6 +5,7 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../domain/entities/meal_entities.dart';
 import '../../domain/entities/meal_plan_entities.dart';
+import 'meal_log_actions.dart';
 import '../../l10n/l10n.dart';
 
 /// Saturday to Friday around [now], as the plan's week is laid out.
@@ -279,7 +280,6 @@ class PlanMealCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final sources = meal.source?.items ?? const <PlanItem>[];
     return Material(
       color: AppColors.surface,
       shape: RoundedRectangleBorder(
@@ -338,19 +338,13 @@ class PlanMealCard extends StatelessWidget {
                         width: 6,
                         height: 6,
                         decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.turquoise),
+                            shape: BoxShape.circle, color: AppColors.turquoise),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(meal.items[i].name,
-                            style: AppTextStyles.body),
+                        child:
+                            Text(meal.items[i].name, style: AppTextStyles.body),
                       ),
-                      if (i < sources.length &&
-                          sources[i].alternatives.isNotEmpty) ...[
-                        _AltChip(text: l10n.todayPlanAltAvailable),
-                        const SizedBox(width: 8),
-                      ],
                       Text(
                           l10n.commonGramsShortValue(
                               context.localizeDigits(meal.items[i].grams)),
@@ -362,26 +356,12 @@ class PlanMealCard extends StatelessWidget {
                 ),
               if (onLog != null) ...[
                 const SizedBox(height: 10),
-                FilledButton.icon(
-                  onPressed: logging ? null : onLog,
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                    backgroundColor: highlighted
-                        ? AppColors.primary
-                        : AppColors.primaryTint,
-                    foregroundColor:
-                        highlighted ? Colors.white : AppColors.primaryInk,
-                    shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(AppRadius.button)),
-                  ),
-                  icon: const Icon(Icons.check_rounded, size: 20),
-                  label: Text(l10n.todayPlanLogMeal,
-                      style: AppTextStyles.ctaText.copyWith(
-                          fontSize: 15,
-                          color: highlighted
-                              ? Colors.white
-                              : AppColors.primaryInk)),
+                MealLogActions(
+                  meal: meal,
+                  primary: highlighted,
+                  onLog: onLog!,
+                  onSwap: onOpen,
+                  busy: logging,
                 ),
               ],
             ],
@@ -420,32 +400,6 @@ class _LoggedChip extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _AltChip extends StatelessWidget {
-  const _AltChip({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppColors.primaryTint,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.swap_horiz_rounded,
-              size: 14, color: AppColors.primaryInk),
-          const SizedBox(width: 3),
-          Text(text, style: AppTextStyles.tiny.copyWith(
-              color: AppColors.primaryInk, fontWeight: FontWeight.w700)),
-        ],
       ),
     );
   }
