@@ -39,6 +39,10 @@ void main() {
     expect(food.category, 'cookedProtein');
     // 18 g of carbs per 100 g beats 10 g of protein and 6 g of fat.
     expect(food.macro, 'carbs');
+    // The grams per 100 g, so the amount screen can show them for the amount.
+    expect(food.proteinPer100g, 10);
+    expect(food.carbsPer100g, 18);
+    expect(food.fatPer100g, 6);
   });
 
   test('the Arabic name is shown, and the English one is the fallback', () {

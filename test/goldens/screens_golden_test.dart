@@ -148,7 +148,10 @@ void main() {
                     id: 7,
                     name: 'صدر دجاج مشوي',
                     caloriesPer100g: 165,
-                    macro: 'protein'))));
+                    macro: 'protein',
+                    proteinPer100g: 31,
+                    carbsPer100g: 0,
+                    fatPer100g: 3.6))));
     testWidgets(
         'progress $t',
         (tester) => _shot(tester, '09_progress', size, (_) => const AppShell(),
