@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -59,7 +60,7 @@ class _Card extends StatelessWidget {
                   .compareTo(a.createdAt ?? DateTime(0))))
             .first;
     final note = latest?.note.trim() ?? '';
-    final now = DateTime.now();
+    final now = clock.now();
     final upcoming = appointments.where((a) => a.startsAt.isAfter(now)).toList()
       ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final next = upcoming.firstOrNull;

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -52,9 +53,9 @@ class _LoginScreenState extends State<LoginScreen> {
     _lockTicker?.cancel();
     _lockTicker = null;
     final until = _lockedUntil(failure);
-    if (until == null || !until.isAfter(DateTime.now())) return;
+    if (until == null || !until.isAfter(clock.now())) return;
     _lockTicker = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!DateTime.now().isBefore(until)) timer.cancel();
+      if (!clock.now().isBefore(until)) timer.cancel();
       if (mounted) setState(() {});
     });
   }
@@ -80,8 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
             final failure = state.failure;
             final message =
                 failure == null ? null : _messageFor(context, failure);
-            final locked =
-                _lockedUntil(failure)?.isAfter(DateTime.now()) ?? false;
+            final locked = _lockedUntil(failure)?.isAfter(clock.now()) ?? false;
 
             return ListView(
               padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
@@ -234,7 +234,7 @@ DateTime? _lockedUntil(Failure? failure) {
 String? _lockedMessage(BuildContext context, Failure failure) {
   final until = _lockedUntil(failure);
   if (until == null) return context.l10n.loginErrorGeneric;
-  final left = until.difference(DateTime.now());
+  final left = until.difference(clock.now());
   if (left <= Duration.zero) return null;
   final (minutes, seconds) = lockCountdown(left);
   return context.l10n.loginErrorLocked(

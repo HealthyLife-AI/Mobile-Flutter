@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/config/feature_flags.dart';
@@ -142,8 +143,8 @@ class _AboutAppScreenState extends State<AboutAppScreen>
             dy: 0.08,
             child: Center(
               child: Text(
-                context.l10n.aboutCopyright(
-                    context.localizeDigits(DateTime.now().year)),
+                context.l10n
+                    .aboutCopyright(context.localizeDigits(clock.now().year)),
                 // All Latin: reads «© 2026 HealthyLife AI» in Arabic too.
                 textDirection: TextDirection.ltr,
                 textAlign: TextAlign.center,

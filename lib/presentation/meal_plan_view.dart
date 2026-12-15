@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/time/date_only.dart';
@@ -40,7 +41,7 @@ String macroLabelFor(AppLocalizations l10n, String macro) => switch (macro) {
 List<Meal> planMealsFor(BuildContext context, MealPlan plan, DateTime day,
     {bool Function(String mealId)? isLogged}) {
   final l10n = context.l10n;
-  final isToday = isSameLocalDay(day, DateTime.now());
+  final isToday = isSameLocalDay(day, clock.now());
   var currentGiven = false;
   final meals = <Meal>[];
   for (final source in plan.mealsOn(day)) {

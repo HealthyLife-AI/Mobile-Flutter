@@ -2,6 +2,8 @@
 /// Pure Dart: no Flutter imports, no mock data.
 library;
 
+import 'package:clock/clock.dart';
+
 /// One point on the weight trend. [clinicVerified] is true for a reading taken
 /// by the clinic's analyser, which the API requires to be shown differently
 /// (BR-13).
@@ -112,7 +114,7 @@ class MeasurementEntry {
         json[key] is num ? (json[key] as num).toDouble() : null;
     return MeasurementEntry(
       id: id,
-      recordedAt: DateTime.tryParse(recordedAt) ?? DateTime.now(),
+      recordedAt: DateTime.tryParse(recordedAt) ?? clock.now(),
       source: json['source'] == ReadingSource.clinicAnalyser.name
           ? ReadingSource.clinicAnalyser
           : ReadingSource.selfReported,
