@@ -31,7 +31,7 @@
   "@logoutConfirmTitle": {
     "description": "UI text in core/navigation/logout_flow.dart"
   },
-  "logoutConfirmMessage": "سيتم إنهاء الجلسة بأمان من هذا الجهاز بعد التأكد من مزامنة قياساتك وسجلاتك الأخيرة.",
+  "logoutConfirmMessage": "سنُخرجك من هذا الجهاز بعد مزامنة آخر سجلاتك وقياساتك.",
   "@logoutConfirmMessage": {
     "description": "UI text in core/navigation/logout_flow.dart"
   },
@@ -95,7 +95,7 @@
   "@aboutCertifiedRegulations": {
     "description": "UI text in presentation/screens/about_app_screen.dart"
   },
-  "aboutSessionAccountTitle": "منطقة الجلسة والحساب",
+  "aboutSessionAccountTitle": "حسابك",
   "@aboutSessionAccountTitle": {
     "description": "UI text in presentation/screens/about_app_screen.dart"
   },
@@ -173,7 +173,7 @@
   "@aboutEncryptionNote": {
     "description": "UI text in presentation/screens/about_app_screen.dart"
   },
-  "aboutLogoutNote": "سيتم إنهاء جلستك بأمان، وتبقى سجلاتك وقياساتك محفوظة في حسابك.",
+  "aboutLogoutNote": "تبقى سجلاتك وقياساتك محفوظة في حسابك.",
   "@aboutLogoutNote": {
     "description": "UI text in presentation/screens/about_app_screen.dart"
   },
@@ -331,7 +331,7 @@
   "@dailyLogDietitianReminder": {
     "description": "UI text in presentation/screens/daily_log_screen.dart"
   },
-  "dailyLogFlexibilityNote": "المرونة جزء أساسي من النجاح المستدام. تدوينك اليومي بصدق هو الخطوة الأهم لدعم رعايتك الذاتية.",
+  "dailyLogFlexibilityNote": "سجّل ما أكلته كما هو؛ هذا ما يساعد أخصائيك.",
   "@dailyLogFlexibilityNote": {
     "description": "UI text in presentation/screens/daily_log_screen.dart"
   },
@@ -363,7 +363,7 @@
   "@errorStateDataSafeTitle": {
     "description": "UI text in presentation/screens/error_state_screen.dart"
   },
-  "errorStateDataSafeBody": "سجلات الوجبات، تتبع السعرات، وتاريخك الحيوي لم تتأثر إطلاقاً ومحفوظة سحابياً بنجاح.",
+  "errorStateDataSafeBody": "سجلاتك وقياساتك محفوظة، ولم يتأثر شيء منها.",
   "@errorStateDataSafeBody": {
     "description": "UI text in presentation/screens/error_state_screen.dart"
   },
@@ -420,7 +420,7 @@
       }
     }
   },
-  "firstMeasurementBaselineSaved": "تم توثيق نقطة البداية بنجاح في ملفك الصحي.",
+  "firstMeasurementBaselineSaved": "حُفظت نقطة البداية في ملفك.",
   "@firstMeasurementBaselineSaved": {
     "description": "UI text in presentation/screens/first_measurement_screen.dart"
   },
@@ -536,15 +536,15 @@
   "@followUpTerms": {
     "description": "UI text in presentation/screens/follow_up_ended_screen.dart"
   },
-  "foodSearchFilterFruitVeg": "فواكه وخضار",
+  "foodSearchFilterFruitVeg": "فواكه",
   "@foodSearchFilterFruitVeg": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchFilterCarbsGrains": "نشويات وحبوب",
+  "foodSearchFilterCarbsGrains": "نشويات",
   "@foodSearchFilterCarbsGrains": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchFilterProteins": "بروتينات",
+  "foodSearchFilterProteins": "بروتين",
   "@foodSearchFilterProteins": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
@@ -573,7 +573,7 @@
       }
     }
   },
-  "foodSearchHint": "ابحث بالاسم العربي أو الإنجليزي",
+  "foodSearchHint": "ابحث عن طعام",
   "@foodSearchHint": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
@@ -611,7 +611,7 @@
   "@foodSearchTryAnother": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchNotFound": "لم تجد ما تبحث عنه؟",
+  "foodSearchNotFound": "لم تجد الطعام؟ اطلب إضافته",
   "@foodSearchNotFound": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
@@ -619,27 +619,15 @@
   "@foodAllergyCheckUnavailable": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchSpecialistWaiting": "{gender, select, male{أخصائي التغذية {name} بانتظارك} female{أخصائية التغذية {name} بانتظارك} unknown{أخصائي التغذية بانتظارك} other{{name} بانتظارك}}",
-  "@foodSearchSpecialistWaiting": {
-    "description": "Food search help card. gender: male | female | other | unknown (profile not loaded).",
-    "placeholders": {
-      "gender": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "foodSearchSendItemNote": "يمكنك إرسال اسم الصنف أو صورته لأخصائي التغذية ليضيفه إلى قاعدة بياناتك فوراً، أو ليقدّر مكوناته الأساسية دون انقطاع عن أهدافك.",
+  "foodSearchSendItemNote": "أرسل اسم الطعام أو صورته.",
   "@foodSearchSendItemNote": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchRequestViaWhatsApp": "طلب إضافة صنف جديد عبر واتساب",
+  "foodSearchRequestViaWhatsApp": "أرسل عبر واتساب",
   "@foodSearchRequestViaWhatsApp": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchManualEstimate": "تقدير السعرات يدوياً (سريع)",
+  "foodSearchManualEstimate": "أدخل السعرات يدوياً",
   "@foodSearchManualEstimate": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
@@ -772,7 +760,7 @@
   "@healthRecordAllergies": {
     "description": "UI text in presentation/screens/health_record_screen.dart"
   },
-  "healthRecordCurrentGoal": "الهدف الصحي الاستراتيجي الحالي",
+  "healthRecordCurrentGoal": "هدفك الآن",
   "@healthRecordCurrentGoal": {
     "description": "UI text in presentation/screens/health_record_screen.dart"
   },
@@ -808,7 +796,7 @@
   "@healthSyncTitle": {
     "description": "UI text in presentation/screens/health_sync_screen.dart"
   },
-  "homeSyncedItems": "تمت مزامنة {count} عنصر بنجاح",
+  "homeSyncedItems": "تمت مزامنة {count} عنصر",
   "@homeSyncedItems": {
     "description": "UI text in presentation/screens/home_dashboard_screen.dart",
     "placeholders": {
@@ -841,10 +829,6 @@
       }
     }
   },
-  "homeDailyMealPath": "المسار اليومي للوجبات",
-  "@homeDailyMealPath": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart"
-  },
   "homeMealsLogged": "{logged} من {total} وجبات مسجلة",
   "@homeMealsLogged": {
     "description": "UI text in presentation/screens/home_dashboard_screen.dart",
@@ -857,33 +841,12 @@
       }
     }
   },
-  "homeMealSchedule": "جدول الوجبات",
-  "@homeMealSchedule": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart"
-  },
-  "homeTargetKcal": "{value} سعرة مستهدفة",
-  "@homeTargetKcal": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart",
-    "placeholders": {
-      "value": {
-        "type": "Object"
-      }
-    }
-  },
   "homeAwaitingSync": "بانتظار المزامنة",
   "@homeAwaitingSync": {
     "description": "UI text in presentation/screens/home_dashboard_screen.dart"
   },
-  "homeAwaitingLog": "بانتظار التسجيل",
-  "@homeAwaitingLog": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart"
-  },
   "homeLogged": "تم التسجيل",
   "@homeLogged": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart"
-  },
-  "homeAlternativeAvailable": "بديل متاح",
-  "@homeAlternativeAvailable": {
     "description": "UI text in presentation/screens/home_dashboard_screen.dart"
   },
   "commonCaloriesValue": "{value} سعرة حرارية",
@@ -895,11 +858,7 @@
       }
     }
   },
-  "homeCompletedOnTime": "مكتمل في الموعد",
-  "@homeCompletedOnTime": {
-    "description": "UI text in presentation/screens/home_dashboard_screen.dart"
-  },
-  "homeHydrationTip": "شرب كوبين من الماء قبل الوجبة قد يساعد على الشعور بالشبع، والاستمرار على الخطة خطوة بعد خطوة.",
+  "homeHydrationTip": "اشرب كوبين من الماء قبل الوجبة.",
   "@homeHydrationTip": {
     "description": "UI text in presentation/screens/home_dashboard_screen.dart"
   },
@@ -936,11 +895,11 @@
   "@languageCurrentBadge": {
     "description": "UI text in presentation/screens/language_settings_screen.dart"
   },
-  "languageEffectTitle": "تأثير التغيير على تجربة الاستخدام",
+  "languageEffectTitle": "ماذا يتغير؟",
   "@languageEffectTitle": {
     "description": "UI text in presentation/screens/language_settings_screen.dart"
   },
-  "languageEffectBody": "عند تغيير اللغة، سيتم تحديث اتجاه واجهة التطبيق بالكامل تلقائياً (RTL للغة العربية و LTR للغة الإنجليزية) لضمان تجربة تصفح طبيعية ومريحة.",
+  "languageEffectBody": "تتغير لغة التطبيق واتجاهه.",
   "@languageEffectBody": {
     "description": "UI text in presentation/screens/language_settings_screen.dart"
   },
@@ -981,10 +940,6 @@
       }
     }
   },
-  "mealDetailNoAlternative": "صنف أساسي بدون بديل",
-  "@mealDetailNoAlternative": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
   "mealDetailLogMeal": "سجّل {meal}",
   "@mealDetailLogMeal": {
     "description": "The log button under a meal's choices, e.g. «سجّل الغداء».",
@@ -1018,11 +973,7 @@
       }
     }
   },
-  "mealDetailChooseOne": "اختر صنفاً واحداً",
-  "@mealDetailChooseOne": {
-    "description": "UI text in presentation/screens/meal_detail_screen.dart"
-  },
-  "mealDetailOriginalItem": "الصنف المجدول الأصلي",
+  "mealDetailOriginalItem": "من خطتك",
   "@mealDetailOriginalItem": {
     "description": "UI text in presentation/screens/meal_detail_screen.dart"
   },
@@ -1051,7 +1002,7 @@
   "@guideHeadline": {
     "description": "UI text in presentation/screens/measurement_guide_screen.dart"
   },
-  "guideIntro": "الرسوم التوضيحية التالية توضح بدقة المكان الصحيح لوضع شريط القياس لضمان الحصول على قراءات دقيقة ومتسقة تساعد أخصائي التغذية.",
+  "guideIntro": "تبيّن الرسوم أين تضع شريط القياس لتكون قراءاتك دقيقة.",
   "@guideIntro": {
     "description": "UI text in presentation/screens/measurement_guide_screen.dart"
   },
@@ -1371,7 +1322,7 @@
   "@notificationSettingsSystemSettings": {
     "description": "UI text in presentation/screens/notification_settings_screen.dart"
   },
-  "notificationSettingsPermissionOff": "تم إيقاف صلاحية الإشعارات لتطبيق HealthyLife من إعدادات جهازك. لتلقي التذكيرات ومتابعة خطتك الغذائية، يرجى تفعيلها من إعدادات النظام.",
+  "notificationSettingsPermissionOff": "الإشعارات متوقفة من إعدادات جهازك. فعّلها من الإعدادات لتصلك التذكيرات.",
   "@notificationSettingsPermissionOff": {
     "description": "UI text in presentation/screens/notification_settings_screen.dart"
   },
@@ -1670,7 +1621,7 @@
   "@onboardingNotificationsTitle": {
     "description": "UI text in presentation/screens/onboarding_notifications_screen.dart"
   },
-  "onboardingNotificationsIntro": "فعّل الإشعارات لتصلك تذكيرات الوجبات المخصصة، وتنبيهات الأخصائي لمتابعة التزامك أولاً بأول وبكل سلاسة.",
+  "onboardingNotificationsIntro": "فعّل الإشعارات لتصلك تذكيرات الوجبات وملاحظات أخصائيك.",
   "@onboardingNotificationsIntro": {
     "description": "UI text in presentation/screens/onboarding_notifications_screen.dart"
   },
@@ -1779,11 +1730,11 @@
   "@passwordErrorDigit": {
     "description": "UI text in presentation/screens/password_settings_screen.dart"
   },
-  "passwordErrorMismatch": "أكدي كلمة المرور الجديدة بشكل مطابق",
+  "passwordErrorMismatch": "كلمتا المرور غير متطابقتين",
   "@passwordErrorMismatch": {
     "description": "UI text in presentation/screens/password_settings_screen.dart"
   },
-  "passwordSaved": "تم حفظ كلمة المرور بنجاح",
+  "passwordSaved": "حُفظت كلمة المرور",
   "@passwordSaved": {
     "description": "UI text in presentation/screens/password_settings_screen.dart"
   },
@@ -1819,7 +1770,7 @@
   "@passwordRuleMinLength8": {
     "description": "UI text in presentation/screens/password_settings_screen.dart"
   },
-  "passwordLogoutOthersNote": "بعد تغيير كلمة المرور بنجاح، سيتم تسجيل خروجك من الأجهزة الأخرى تلقائياً لحماية حسابك.",
+  "passwordLogoutOthersNote": "بعد تغيير كلمة المرور، سنُخرجك من أجهزتك الأخرى.",
   "@passwordLogoutOthersNote": {
     "description": "UI text in presentation/screens/password_settings_screen.dart"
   },
@@ -1875,7 +1826,7 @@
   "@planPreparingUrgentQuestion": {
     "description": "UI text in presentation/screens/plan_preparing_screen.dart"
   },
-  "planPreparingTeamAvailable": "فريقنا وأخصائي التغذية متاحون للمساعدة الفورية",
+  "planPreparingTeamAvailable": "فريقنا وأخصائي التغذية هنا للمساعدة",
   "@planPreparingTeamAvailable": {
     "description": "UI text in presentation/screens/plan_preparing_screen.dart"
   },
@@ -1897,10 +1848,6 @@
   },
   "planPreparingAdvanced": "تخصيص متقدم",
   "@planPreparingAdvanced": {
-    "description": "UI text in presentation/screens/plan_preparing_screen.dart"
-  },
-  "commonEnabled": "مفعّل",
-  "@commonEnabled": {
     "description": "UI text in presentation/screens/plan_preparing_screen.dart"
   },
   "profileMeasurementsSubtitle": "سجّل قياساتك وتابع مسار تغيّرك",
@@ -2036,10 +1983,6 @@
   },
   "progressSpecialistNotes": "ملاحظات أخصائيك",
   "@progressSpecialistNotes": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "commonNew": "جديد",
-  "@commonNew": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
   "progressCurrentWeight": "وزنك الآن",
@@ -2178,7 +2121,7 @@
   "@progressAllNotes": {
     "description": "Link from the progress screen to every note from the nutritionist."
   },
-  "quantityKcalPerGrams": "{kcal} سعرة حرارية لكل {grams} غرام",
+  "quantityKcalPerGrams": "{kcal} سعرة / {grams} غ",
   "@quantityKcalPerGrams": {
     "description": "UI text in presentation/screens/quantity_selector_screen.dart",
     "placeholders": {
@@ -2202,7 +2145,7 @@
       }
     }
   },
-  "quantityGramsUnit": "غرام (g)",
+  "quantityGramsUnit": "غ",
   "@quantityGramsUnit": {
     "description": "UI text in presentation/screens/quantity_selector_screen.dart"
   },
@@ -2454,19 +2397,19 @@
   "@lockedContactSpecialist": {
     "description": "UI text in presentation/widgets/locked_feature_overlay.dart"
   },
-  "mealCardLogged": "تم تسجيل الوجبة",
+  "mealCardLogged": "سُجّلت",
   "@mealCardLogged": {
     "description": "UI text in presentation/widgets/meal_card.dart"
   },
-  "mealCardNextCurrent": "الوجبة القادمة / الحالية",
+  "mealCardNextCurrent": "التالي",
   "@mealCardNextCurrent": {
     "description": "UI text in presentation/widgets/meal_card.dart"
   },
-  "mealCardScheduledLater": "مجدولة لاحقاً",
+  "mealCardScheduledLater": "لاحقاً",
   "@mealCardScheduledLater": {
     "description": "UI text in presentation/widgets/meal_card.dart"
   },
-  "mealCardLogNow": "سجّل هذه الوجبة الآن",
+  "mealCardLogNow": "سجّل",
   "@mealCardLogNow": {
     "description": "UI text in presentation/widgets/meal_card.dart"
   },
@@ -2478,7 +2421,7 @@
   "@offlineBannerOffline": {
     "description": "UI text in presentation/widgets/offline_banner.dart"
   },
-  "offlineBannerUpdating": "يتم تحديث سجلاتك مع الخادم الآن",
+  "offlineBannerUpdating": "نحدّث سجلاتك الآن",
   "@offlineBannerUpdating": {
     "description": "UI text in presentation/widgets/offline_banner.dart"
   },
@@ -2515,7 +2458,7 @@
   "@offlinePanelNotes": {
     "description": "UI text in presentation/widgets/offline_capability_panel.dart"
   },
-  "offlinePanelNotesDesc": "تُدرج في قائمة الانتظار للمزامنة الفورية لاحقاً",
+  "offlinePanelNotesDesc": "تُرسل عند عودة الاتصال",
   "@offlinePanelNotesDesc": {
     "description": "UI text in presentation/widgets/offline_capability_panel.dart"
   },
@@ -2598,45 +2541,9 @@
   "@substitutionCoreNoAlternative": {
     "description": "UI text in presentation/widgets/substitution_badges.dart"
   },
-  "dailyLogMealsCount": "{count, plural, =1{وجبة واحدة} =2{وجبتان} other{{countText} وجبات}}",
-  "@dailyLogMealsCount": {
-    "description": "UI text in presentation/screens/daily_log_screen.dart",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "countText": {
-        "type": "String"
-      }
-    }
-  },
   "foodSearchFoodsCount": "{count, plural, =1{طعام واحد} =2{طعامان} few{{countText} أطعمة} other{{countText} طعاماً}}",
   "@foodSearchFoodsCount": {
     "description": "UI text in presentation/screens/food_search_screen.dart",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "countText": {
-        "type": "String"
-      }
-    }
-  },
-  "mealLoggedCountdown": "{count, plural, =1{ثانية واحدة} =2{ثانيتان} other{{countText} ثوانٍ}}",
-  "@mealLoggedCountdown": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "countText": {
-        "type": "String"
-      }
-    }
-  },
-  "mealLoggedMealsCount": "{count, plural, =1{وجبة واحدة} =2{وجبتين} other{{countText} وجبات}}",
-  "@mealLoggedMealsCount": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart",
     "placeholders": {
       "count": {
         "type": "num"
@@ -2719,7 +2626,7 @@
   },
   "loginErrorGeneric": "تعذّر تسجيل الدخول. حاول مجددًا.",
   "loginForgotBody": "اطلب من أخصائيك إعادة تعيين كلمة المرور. سيرسل لك اسم المستخدم وكلمة مرور جديدة عبر واتساب.",
-  "sessionEndedMessage": "انتهت جلستك. يرجى تسجيل الدخول مجددًا.",
+  "sessionEndedMessage": "انتهت جلستك. سجّل الدخول مجدداً.",
   "passwordRuleLowercase": "حرف صغير واحد على الأقل (a–z)",
   "passwordErrorLowercase": "أضف حرفًا صغيرًا واحدًا على الأقل",
   "passwordCurrentWrong": "كلمة المرور الحالية غير صحيحة.",
@@ -3628,10 +3535,6 @@
         "type": "String"
       }
     }
-  },
-  "todayTitle": "يومك اليوم",
-  "@todayTitle": {
-    "description": "Patient app design spec"
   },
   "reminderActionMeasure": "سجّل الآن",
   "@reminderActionMeasure": {
@@ -4739,9 +4642,9 @@
     "description": "Home: the day card and today's meals."
   },
   "todayPlanTitle": "خطة اليوم",
-  "todayPlanKcalToday": "سعرة حرارية اليوم",
-  "todayPlanLoggedAt": "تم التسجيل {time}",
-  "todayPlanDeleteLog": "حذف التسجيل",
+  "todayPlanKcalToday": "سعرة",
+  "todayPlanLoggedAt": "سُجّلت {time}",
+  "todayPlanDeleteLog": "احذف",
   "todayPlanViewOnly": "هذه خطة يوم آخر للعرض. التسجيل لوجبات اليوم فقط.",
   "todayPlanBackToToday": "العودة إلى اليوم",
   "@todayPlanTitle": {

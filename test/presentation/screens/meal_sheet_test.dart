@@ -96,4 +96,12 @@ void main() {
     expect(find.textContaining('د. فاطمة الزهراء عبد الرحمن'), findsNothing);
     await unmount(tester);
   });
+
+  testWidgets('the choices speak for themselves: no "choose one" chip',
+      (tester) async {
+    await open(tester);
+    expect(find.text('اختر صنفاً واحداً'), findsNothing);
+    expect(find.text('صنف أساسي بدون بديل'), findsNothing);
+    await unmount(tester);
+  });
 }

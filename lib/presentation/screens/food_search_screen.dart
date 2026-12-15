@@ -12,7 +12,6 @@ import '../../domain/entities/meal_entities.dart';
 import '../../domain/food_rules.dart';
 import '../bloc/food_search/food_search_cubit.dart';
 import '../bloc/notifications/notifications_cubit.dart';
-import '../bloc/nutritionist/nutritionist_cubit.dart';
 import '../widgets/app_header_bar.dart';
 import '../widgets/food_tag_icon.dart';
 import '../widgets/load_error_view.dart';
@@ -65,9 +64,6 @@ class FoodSearchScreen extends StatelessWidget {
             deps.searchFoods,
             healthProfile: deps.patientHealthProfile,
           )..loadAllergies(),
-        ),
-        BlocProvider(
-          create: (_) => NutritionistCubit(deps.nutritionist)..load(),
         ),
       ],
       child: const _FoodSearchView(),
@@ -795,7 +791,6 @@ class _CantFindItCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nutritionist = context.watch<NutritionistCubit>().state.dataOrNull;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -857,15 +852,6 @@ class _CantFindItCard extends StatelessWidget {
                   children: [
                     Text(context.l10n.foodSearchNotFound,
                         style: AppTextStyles.cardTitle),
-                    const SizedBox(height: 2),
-                    Text(
-                        context.l10n.foodSearchSpecialistWaiting(
-                            nutritionist?.gender ?? 'unknown',
-                            nutritionist?.name ?? ''),
-                        style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primaryInk)),
                   ],
                 ),
               ),

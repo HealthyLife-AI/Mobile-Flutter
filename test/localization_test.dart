@@ -337,21 +337,6 @@ void main() {
   group('Arabic plurals keep the original wording', () {
     // The hand-written rules the screens used before Phase 3. Digits are
     // passed separately (countText), so only the wording is compared.
-    String meals(int n) => n == 1
-        ? 'وجبة واحدة'
-        : n == 2
-            ? 'وجبتان'
-            : '$n وجبات';
-    String mealsAccusative(int n) => n == 1
-        ? 'وجبة واحدة'
-        : n == 2
-            ? 'وجبتين'
-            : '$n وجبات';
-    String seconds(int n) => n <= 1
-        ? 'ثانية واحدة'
-        : n == 2
-            ? 'ثانيتان'
-            : '$n ثوانٍ';
     String redirect(int n) =>
         'جاري نقلك تلقائياً خلال $n ${n == 1 ? "ثانية" : "ثوانٍ"}…';
     String foods(int n) => n == 1
@@ -364,16 +349,9 @@ void main() {
 
     test('for every count the screens can show', () {
       for (var n = 0; n <= 120; n++) {
-        expect(ar.dailyLogMealsCount(n, '$n'), meals(n), reason: 'meals $n');
-        expect(ar.mealLoggedMealsCount(n, '$n'), mealsAccusative(n),
-            reason: 'logged meals $n');
         expect(ar.redirectCountdown(n, '$n'), redirect(n),
             reason: 'redirect $n');
         expect(ar.notificationsNewCount(n, '$n'), 'لديك $n إشعارات جديدة');
-        if (n >= 1) {
-          expect(ar.mealLoggedCountdown(n, '$n'), seconds(n),
-              reason: 'countdown $n');
-        }
         // 103–110 follow the Arabic "few" rule (أطعمة), which the old
         // 3–10 check never reached; everything else is unchanged.
         final expectedFoods =
@@ -384,8 +362,6 @@ void main() {
     });
 
     test('English plurals are grammatical', () {
-      expect(en.dailyLogMealsCount(1, '1'), '1 meal');
-      expect(en.dailyLogMealsCount(2, '2'), '2 meals');
       expect(en.notificationsNewCount(1, '1'), 'You have 1 new notification');
       expect(en.notificationsNewCount(3, '3'), 'You have 3 new notifications');
     });
