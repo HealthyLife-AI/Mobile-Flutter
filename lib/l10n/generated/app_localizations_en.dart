@@ -859,48 +859,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mealLoggedOffPlan => 'Off-plan meal';
-
-  @override
-  String get mealLoggedFromPlan => 'Meal from your meal plan';
-
-  @override
-  String get mealLoggedTitle => 'Meal logged successfully';
-
-  @override
-  String get mealLoggedBody => 'Today\'s log has been updated.';
-
-  @override
-  String get mealLoggedYourMeal => 'Your logged meal';
-
-  @override
-  String mealLoggedMealLine(Object plan, Object grams) {
-    return '$plan  •  $grams g';
-  }
-
-  @override
-  String get mealLoggedGoToPlan => 'Go straight to my daily plan';
-
-  @override
-  String get mealLoggedLogAnother => 'Log another meal';
-
-  @override
   String get mealLoggedInstantUpdate => 'Instant update';
 
   @override
-  String get mealLoggedDailyAdherence => 'Daily meal adherence';
-
-  @override
-  String mealLoggedSummary(Object logged, Object planned, Object percent) {
-    return 'You logged $logged of $planned ($percent%)';
-  }
-
-  @override
   String get macroCarbohydrates => 'Carbohydrates';
-
-  @override
-  String get mealLoggedRedirecting =>
-      'Taking you to your daily plan automatically...';
 
   @override
   String get guideNeedHelp =>
@@ -4069,6 +4031,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mealUndo => 'Undo';
+
+  @override
+  String get mealLoggedDone => 'Done';
 
   @override
   String get mealUndoFailed =>

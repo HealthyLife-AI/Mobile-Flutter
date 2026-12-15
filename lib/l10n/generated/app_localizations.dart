@@ -1529,80 +1529,14 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/meal_log_success_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'وجبة خارج الخطة'**
-  String get mealLoggedOffPlan;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'وجبة من خطتك الغذائية'**
-  String get mealLoggedFromPlan;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تم تسجيل الوجبة بنجاح'**
-  String get mealLoggedTitle;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تم تحديث سجل اليوم.'**
-  String get mealLoggedBody;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'وجبتك المسجلة'**
-  String get mealLoggedYourMeal;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{plan}  •  {grams} غرام'**
-  String mealLoggedMealLine(Object plan, Object grams);
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'الانتقال فوراً لخطتي اليومية'**
-  String get mealLoggedGoToPlan;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تسجيل وجبة أخرى'**
-  String get mealLoggedLogAnother;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'تحديث فوري'**
   String get mealLoggedInstantUpdate;
 
   /// UI text in presentation/screens/meal_log_success_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'الالتزام بالوجبات اليومية'**
-  String get mealLoggedDailyAdherence;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّلت {logged} من {planned} ({percent}٪)'**
-  String mealLoggedSummary(Object logged, Object planned, Object percent);
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'كربوهيدرات'**
   String get macroCarbohydrates;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'جارٍ نقلك تلقائياً لخطتي اليومية...'**
-  String get mealLoggedRedirecting;
 
   /// UI text in presentation/screens/measurement_guide_screen.dart
   ///
@@ -6895,6 +6829,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تراجع'**
   String get mealUndo;
+
+  /// Confirmation card: closes the card and keeps the log.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get mealLoggedDone;
 
   /// One-tap meal logging on Home.
   ///

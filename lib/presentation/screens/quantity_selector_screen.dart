@@ -12,9 +12,8 @@ import '../bloc/meal_log/meal_log_cubit.dart';
 import '../widgets/gradient_cta_button.dart';
 import '../widgets/load_error_view.dart';
 import '../widgets/clinical_trust_footer.dart';
-import 'meal_log_success_screen.dart';
+import '../widgets/meal_logged_snack.dart';
 import '../widgets/app_header_bar.dart';
-import '../../core/navigation/app_page_route.dart';
 
 import '../widgets/directional_icon.dart';
 import '../../l10n/l10n.dart';
@@ -684,9 +683,10 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
     );
   }
 
-  /// Logs the food at the chosen portion. The success screen opens once the log
-  /// is kept on the device, even if it is still waiting to reach the server. A
-  /// refused log shows its reason and stays on this screen.
+  /// Logs the food at the chosen portion. Once the log is kept on the device,
+  /// even if it is still waiting to reach the server, the patient goes back
+  /// to where they were and sees the same confirmation card, with its undo,
+  /// as for a plan meal. A refused log shows its reason and stays here.
   Future<void> _confirm() async {
     setState(() => _saving = true);
     final result =
@@ -700,8 +700,13 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
       ));
       return;
     }
-    Navigator.of(context)
-        .push(AppPageRoute(builder: (_) => MealLogSuccessScreen(entry: entry)));
+    showMealLoggedSnack(
+        messenger: ScaffoldMessenger.of(context),
+        cubit: context.read<MealLogCubit>(),
+        l10n: context.l10n,
+        entry: entry);
+    // The search screen under this one closes too when it gets the entry.
+    Navigator.of(context).pop(entry);
   }
 }
 
