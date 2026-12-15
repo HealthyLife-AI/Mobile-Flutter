@@ -1433,8 +1433,14 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/log_meal_intro_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل وجبة'**
+  /// **'ماذا أكلت؟'**
   String get logMealTitle;
+
+  /// The + sheet: the row that opens the food search for something not in the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيء آخر خارج الخطة'**
+  String get logSheetSomethingElse;
 
   /// UI text in presentation/screens/log_meal_intro_screen.dart
   ///
@@ -6839,12 +6845,6 @@ abstract class AppLocalizations {
   /// The log-a-meal bottom sheet.
   ///
   /// In ar, this message translates to:
-  /// **'من خطتي'**
-  String get logMealTabPlan;
-
-  /// The log-a-meal bottom sheet.
-  ///
-  /// In ar, this message translates to:
   /// **'خارج الخطة'**
   String get logMealTabOffPlan;
 
@@ -6853,18 +6853,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تسجيل كل وجبات اليوم.'**
   String get logMealAllLogged;
-
-  /// The log-a-meal bottom sheet.
-  ///
-  /// In ar, this message translates to:
-  /// **'ابحث عن الطعام الذي تناولته وحدّد كميته بالغرام، وتُضاف سعراته إلى سجل اليوم.'**
-  String get logMealOffPlanHint;
-
-  /// The log-a-meal bottom sheet.
-  ///
-  /// In ar, this message translates to:
-  /// **'البحث عن طعام'**
-  String get logMealSearchFood;
 
   /// Accessible name of an icon-only control.
   ///
@@ -7003,30 +6991,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{eaten} من {goal} سعرة'**
   String todayPlanKcalOfGoal(String eaten, String goal);
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'تغيير الوجبة'**
-  String get logSheetChangeMeal;
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'أزل علامة ما لم تأكله، أو اختر بديلاً.'**
-  String get logSheetUncheckHint;
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'تبديل إلى: {food}'**
-  String logSheetSwapTo(String food);
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'تسجيل {meal} · {kcal} سعرة'**
-  String logSheetLogMeal(String meal, String kcal);
 
   /// About, internal-test builds only (CRASH_TEST).
   ///

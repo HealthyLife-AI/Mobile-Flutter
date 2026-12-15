@@ -939,9 +939,13 @@
   "@languageEffectBody": {
     "description": "UI text in presentation/screens/language_settings_screen.dart"
   },
-  "logMealTitle": "تسجيل وجبة",
+  "logMealTitle": "ماذا أكلت؟",
   "@logMealTitle": {
     "description": "UI text in presentation/screens/log_meal_intro_screen.dart"
+  },
+  "logSheetSomethingElse": "شيء آخر خارج الخطة",
+  "@logSheetSomethingElse": {
+    "description": "The + sheet: the row that opens the food search for something not in the plan."
   },
   "logMealPrivacyNote": "سجل وجباتك يطّلع عليه أخصائيك فقط.",
   "@logMealPrivacyNote": {
@@ -4762,24 +4766,12 @@
   "@mealUndoFailed": {
     "description": "One-tap meal logging on Home."
   },
-  "logMealTabPlan": "من خطتي",
-  "@logMealTabPlan": {
-    "description": "The log-a-meal bottom sheet."
-  },
   "logMealTabOffPlan": "خارج الخطة",
   "@logMealTabOffPlan": {
     "description": "The log-a-meal bottom sheet."
   },
   "logMealAllLogged": "تم تسجيل كل وجبات اليوم.",
   "@logMealAllLogged": {
-    "description": "The log-a-meal bottom sheet."
-  },
-  "logMealOffPlanHint": "ابحث عن الطعام الذي تناولته وحدّد كميته بالغرام، وتُضاف سعراته إلى سجل اليوم.",
-  "@logMealOffPlanHint": {
-    "description": "The log-a-meal bottom sheet."
-  },
-  "logMealSearchFood": "البحث عن طعام",
-  "@logMealSearchFood": {
     "description": "The log-a-meal bottom sheet."
   },
   "commonIncrease": "زيادة",
@@ -4896,35 +4888,6 @@
         "type": "String"
       },
       "goal": {
-        "type": "String"
-      }
-    }
-  },
-  "logSheetChangeMeal": "تغيير الوجبة",
-  "logSheetUncheckHint": "أزل علامة ما لم تأكله، أو اختر بديلاً.",
-  "logSheetSwapTo": "تبديل إلى: {food}",
-  "logSheetLogMeal": "تسجيل {meal} · {kcal} سعرة",
-  "@logSheetChangeMeal": {
-    "description": "Log sheet: a plan meal's foods."
-  },
-  "@logSheetUncheckHint": {
-    "description": "Log sheet: a plan meal's foods."
-  },
-  "@logSheetSwapTo": {
-    "description": "Log sheet: a plan meal's foods.",
-    "placeholders": {
-      "food": {
-        "type": "String"
-      }
-    }
-  },
-  "@logSheetLogMeal": {
-    "description": "Log sheet: a plan meal's foods.",
-    "placeholders": {
-      "meal": {
-        "type": "String"
-      },
-      "kcal": {
         "type": "String"
       }
     }
