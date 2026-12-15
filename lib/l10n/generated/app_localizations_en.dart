@@ -894,7 +894,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideZoom => 'Enlarge illustration';
 
   @override
-  String get measurementsTitle => 'Weight & body measurements';
+  String get measurementsTitle => 'Weight & body';
 
   @override
   String get measurementsCurrentWeight => 'Current weight';
@@ -933,10 +933,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get measurementsNoReadingsInRange => 'No readings in this range.';
 
   @override
-  String get measurementsSmoothStable => 'Smooth and stable';
-
-  @override
-  String get measurementsTrend => 'Change over time';
+  String get measurementsTrend => 'Change';
 
   @override
   String get measurementsClinicReading => 'Clinic measurement';
@@ -973,42 +970,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The reading couldn\'t be deleted. Please try again.';
 
   @override
-  String get measurementsSyncNote =>
-      'Your data is synced with the clinic measurements and your personal record.';
-
-  @override
-  String get measurementsBodyCircumference => 'Body circumference';
-
-  @override
-  String get measurementsOngoingStep => 'Steady progress';
-
-  @override
-  String get measurementsLoggingCommitment => 'Logging consistency';
-
-  @override
-  String measurementsDaysThisWeek(Object days) {
-    return 'This week: $days of 7 days logged';
-  }
-
-  @override
-  String measurementsDaysThisMonth(Object days) {
-    return '(Days logged this month: $days)';
-  }
-
-  @override
-  String get measurementsRegularNote =>
-      'Logging regularly helps your nutritionist follow your pattern and suggest the options that suit you best.';
-
-  @override
-  String get measurementsLogDaily => 'Log your daily measurements';
+  String get measurementsBodyCircumference => 'Body measurements';
 
   @override
   String commonCmValue(Object value) {
     return '$value cm';
   }
-
-  @override
-  String get measurementsSteady => 'Steady and stable';
 
   @override
   String get measurementEntryTitle => 'Measurement details';

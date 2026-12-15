@@ -394,11 +394,12 @@ void main() {
       expect(texts.where((t) => t.contains('65')), isEmpty);
     });
 
-    testWidgets('measurements: the week line is neutral', (tester) async {
+    testWidgets('measurements: no gendered week line', (tester) async {
       final texts =
           await _render(tester, (_) => const MeasurementsScreen(), b: false);
       expect(texts.where((t) => t.contains('سجّلتِ')), isEmpty);
-      expect(texts.any((t) => t.startsWith('قياسات هذا الأسبوع: ')), isTrue);
+      // The week line itself is gone with the logging card (PR 9c).
+      expect(texts.any((t) => t.startsWith('قياسات هذا الأسبوع: ')), isFalse);
     });
   });
 }

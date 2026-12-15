@@ -922,10 +922,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get measurementsNoReadingsInRange => 'لا توجد قياسات في هذه الفترة.';
 
   @override
-  String get measurementsSmoothStable => 'انسيابي ومستقر';
-
-  @override
-  String get measurementsTrend => 'مسار التغيير';
+  String get measurementsTrend => 'التغيّر';
 
   @override
   String get measurementsClinicReading => 'قياس العيادة';
@@ -961,42 +958,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get measurementsDeleteFailed => 'تعذّر حذف القراءة. حاول مرة أخرى.';
 
   @override
-  String get measurementsSyncNote =>
-      'بياناتك متزامنة مع قياسات العيادة وسجلك الشخصي.';
-
-  @override
-  String get measurementsBodyCircumference => 'محيط الجسم';
-
-  @override
-  String get measurementsOngoingStep => 'خطوة مستمرة';
-
-  @override
-  String get measurementsLoggingCommitment => 'الالتزام بالتسجيل';
-
-  @override
-  String measurementsDaysThisWeek(Object days) {
-    return 'قياسات هذا الأسبوع: $days من 7 أيام';
-  }
-
-  @override
-  String measurementsDaysThisMonth(Object days) {
-    return '(أيام مسجّلة هذا الشهر: $days)';
-  }
-
-  @override
-  String get measurementsRegularNote =>
-      'التسجيل المنتظم يساعد أخصائي التغذية على متابعة نمطك واقتراح الخيارات الأنسب لك.';
-
-  @override
-  String get measurementsLogDaily => 'سجّل قياساتك اليومية';
+  String get measurementsBodyCircumference => 'قياسات الجسم';
 
   @override
   String commonCmValue(Object value) {
     return '$value سم';
   }
-
-  @override
-  String get measurementsSteady => 'ثابت ومستقر';
 
   @override
   String get measurementEntryTitle => 'تفاصيل القياس';

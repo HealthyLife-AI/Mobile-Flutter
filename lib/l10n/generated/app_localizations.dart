@@ -1643,13 +1643,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/measurements_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'انسيابي ومستقر'**
-  String get measurementsSmoothStable;
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'مسار التغيير'**
+  /// **'التغيّر'**
   String get measurementsTrend;
 
   /// UI text in presentation/screens/measurements_screen.dart
@@ -1715,62 +1709,14 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/measurements_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'بياناتك متزامنة مع قياسات العيادة وسجلك الشخصي.'**
-  String get measurementsSyncNote;
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'محيط الجسم'**
+  /// **'قياسات الجسم'**
   String get measurementsBodyCircumference;
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'خطوة مستمرة'**
-  String get measurementsOngoingStep;
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'الالتزام بالتسجيل'**
-  String get measurementsLoggingCommitment;
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'قياسات هذا الأسبوع: {days} من 7 أيام'**
-  String measurementsDaysThisWeek(Object days);
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'(أيام مسجّلة هذا الشهر: {days})'**
-  String measurementsDaysThisMonth(Object days);
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'التسجيل المنتظم يساعد أخصائي التغذية على متابعة نمطك واقتراح الخيارات الأنسب لك.'**
-  String get measurementsRegularNote;
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّل قياساتك اليومية'**
-  String get measurementsLogDaily;
 
   /// UI text in presentation/screens/measurements_screen.dart
   ///
   /// In ar, this message translates to:
   /// **'{value} سم'**
   String commonCmValue(Object value);
-
-  /// UI text in presentation/screens/measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'ثابت ومستقر'**
-  String get measurementsSteady;
 
   /// UI text in presentation/screens/new_measurement_screen.dart
   ///
