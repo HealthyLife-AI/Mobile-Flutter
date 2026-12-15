@@ -1668,34 +1668,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get progressTitle => 'متابعة التقدم والتقييم';
+  String get progressTitle => 'التقدم';
 
   @override
-  String get progressActiveFile => 'ملف نشط';
-
-  @override
-  String get progressLiveSync => 'متزامن مع العيادة';
-
-  @override
-  String get progressAndMeasurements => 'التقدّم والقياسات';
-
-  @override
-  String get progressSpecialistNotes => 'ملاحظات الأخصائي';
+  String get progressSpecialistNotes => 'ملاحظات أخصائيك';
 
   @override
   String get commonNew => 'جديد';
 
   @override
-  String get progressCurrentWeight => 'الوزن الحالي المسجل';
+  String get progressCurrentWeight => 'وزنك الآن';
 
   @override
-  String get progressLogWeightToday => 'تسجيل وزن جديد اليوم';
+  String get progressLogWeightToday => 'سجّل وزنك';
 
   @override
-  String get progressWeightTrend => 'مسار الوزن';
+  String get progressWeightTrend => 'الوزن';
 
   @override
-  String get progressClinicVsHome => 'مقارنة بين قياس العيادة والمنزل';
+  String get progressClinicVsHome => 'العيادة والمنزل';
 
   @override
   String get progressRange30 => '30 يوماً';
@@ -1754,6 +1745,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get progressNoReadings => 'لا توجد قراءات وزن في هذه الفترة بعد.';
+
+  @override
+  String progressChartHighLow(String high, String low) {
+    return 'الأعلى $high كغ، الأدنى $low كغ';
+  }
 
   @override
   String progressReviewedBy(String name) {

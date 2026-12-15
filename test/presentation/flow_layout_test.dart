@@ -3,6 +3,7 @@
 // right in both, as on the web dashboard.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:healthylife_ai/core/utils/formatters.dart';
 import 'package:healthylife_ai/presentation/app_shell.dart';
 import 'package:healthylife_ai/presentation/screens/measurements_screen.dart';
 import 'package:healthylife_ai/presentation/screens/new_measurement_screen.dart';
@@ -53,19 +54,21 @@ void main() {
     }
   }
 
-  for (final entry in const {'ar': 'اليوم', 'en': 'Today'}.entries) {
-    testWidgets('the chart axis ends on today at the right (${entry.key})',
-        (tester) async {
+  for (final locale in const ['ar', 'en']) {
+    testWidgets(
+        'the chart axis ends on the newest reading at the right '
+        '($locale)', (tester) async {
       await pumpScreen(tester, _phone, (_) => const AppShell(),
-          locale: Locale(entry.key), act: _openProgress);
-      final today = find.text(entry.value);
-      // Several screens say "today"; the axis one is the lowest on the page.
+          locale: Locale(locale), act: _openProgress);
+      // The fixture's newest reading is today's.
+      final newest = find.text(numericDate(DateTime.now()));
+      expect(newest, findsWidgets);
       final lowest = tester
-          .widgetList<Text>(today)
+          .widgetList<Text>(newest)
           .map((w) => tester.getTopRight(find.byWidget(w)))
           .reduce((a, b) => a.dy > b.dy ? a : b);
       expect(lowest.dx, greaterThan(_phone.width * 0.6),
-          reason: 'today is the right end of the time axis');
+          reason: 'the newest reading is the right end of the time axis');
       await _unmount(tester);
     });
   }
