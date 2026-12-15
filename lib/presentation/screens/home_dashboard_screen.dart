@@ -21,6 +21,7 @@ import '../widgets/connection_status_sheet.dart';
 import 'meal_detail_screen.dart';
 import 'notifications_center_screen.dart';
 import 'password_settings_screen.dart';
+import '../../core/utils/greeting_name.dart';
 import '../bloc/auth/auth_cubit.dart';
 import '../bloc/notifications/notifications_cubit.dart';
 import '../widgets/password_reminder_card.dart';
@@ -375,7 +376,9 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final patientName = context.watch<AuthCubit>().state.user?.name ?? '';
+    // Compound names stay whole (عبد الرحمن); unsure → no name.
+    final name =
+        greetingName(context.watch<AuthCubit>().state.user?.name ?? '');
     // Unread notifications plus unread posts from the nutritionist (spec,
     // phase 3). No badge when there is nothing unread.
     final unread = context.watch<NotificationsCubit>().state.unreadCount +
@@ -406,7 +409,7 @@ class _Header extends StatelessWidget {
                 Flexible(
                   child: Text(
                       context.l10n.homeGreeting(
-                          patientName.isEmpty ? 'no' : 'yes', patientName),
+                          name == null ? 'no' : 'yes', name ?? ''),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: _ts(21, w: FontWeight.w800)),
