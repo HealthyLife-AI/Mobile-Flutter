@@ -165,12 +165,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
 
-    final confirm = find.text(ar.quantityConfirm);
-    await tester.scrollUntilVisible(confirm, 240,
-        scrollable: find.byType(Scrollable).first);
-    await tester.pump(const Duration(milliseconds: 600));
-    await tester.tap(
-        find.ancestor(of: confirm, matching: find.byType(GradientCtaButton)));
+    // «سجّل · … سعرة» stays pinned at the bottom of the amount screen.
+    await tester.tap(find.byType(GradientCtaButton));
     await tester.pump();
     await waitForCard(tester);
 
