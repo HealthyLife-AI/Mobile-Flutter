@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -64,7 +65,7 @@ class _GoalRequestScreenState extends State<GoalRequestScreen>
       targetDate: _targetDate,
       trainingDaysPerWeek: days,
       details: _details.text,
-      today: DateTime.now(),
+      today: clock.now(),
     ));
     if (!_accept(errors)) return;
 
@@ -157,7 +158,7 @@ class _GoalRequestScreenState extends State<GoalRequestScreen>
   }
 
   Future<void> _pickTargetDate() async {
-    final first = DateTime.now().add(const Duration(days: 1));
+    final first = clock.now().add(const Duration(days: 1));
     final current = _targetDate;
     final picked = await showDatePicker(
       context: context,
@@ -209,7 +210,7 @@ class _MedicationRequestScreenState extends State<MedicationRequestScreen>
   }
 
   Future<void> _submit() async {
-    final today = DateTime.now();
+    final today = clock.now();
     final errors = medicationErrors(
       name: _name.text,
       dose: _dose.text,
@@ -304,7 +305,7 @@ class _MedicationRequestScreenState extends State<MedicationRequestScreen>
   }
 
   Future<void> _pickUntilDate() async {
-    final today = DateTime.now();
+    final today = clock.now();
     final first = DateTime(today.year, today.month, today.day);
     final current = _untilDate;
     final picked = await showDatePicker(

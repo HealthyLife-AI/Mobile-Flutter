@@ -10,6 +10,7 @@ import '../../domain/repositories/appointment_reminder_scheduler.dart';
 import '../../domain/repositories/appointment_repository.dart';
 import '../datasources/appointment_remote_data_source.dart';
 import '../models/appointment_dto.dart';
+import 'package:clock/clock.dart' as wall;
 
 /// The patient's appointments (API guide 12.4). The last list of each scope is
 /// kept on the device, so it can be read offline. A kept list is shown only for
@@ -25,7 +26,7 @@ class AppointmentRepositoryImpl implements AppointmentRepository, PatientCache {
     AppointmentReminderScheduler? reminders,
     DateTime Function()? clock,
   })  : _reminders = reminders,
-        _clock = clock ?? DateTime.now;
+        _clock = clock ?? wall.clock.now;
 
   static const DefaultAppLogger _log = DefaultAppLogger();
 

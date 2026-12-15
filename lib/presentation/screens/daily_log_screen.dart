@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,11 +42,10 @@ class _DailyLogScreenState extends State<DailyLogScreen> {
   final Set<String> _removed = {};
 
   /// The day shown. Today unless the patient picked another day of the week.
-  DateTime _day = DateTime.now();
+  DateTime _day = clock.now();
 
   /// A one-tap log is on its way.
   bool _logging = false;
-
 
   /// The plan and day the server's logs were last read for.
   String? _syncedFor;
@@ -133,7 +133,7 @@ class _DailyLogScreenState extends State<DailyLogScreen> {
   /// earlier days are kept but not shown here.
   List<_LogItem> _collectItems(
       List<MealLogEntry> logged, List<Meal> todayMeals) {
-    final now = DateTime.now();
+    final now = clock.now();
     final entries =
         logged.where((e) => isSameLocalDay(e.loggedAt, now)).toList();
     final byPlanMeal = {
@@ -203,7 +203,7 @@ class _DailyLogScreenState extends State<DailyLogScreen> {
         planState is! AsyncError<MealPlan?>) {
       return;
     }
-    final key = '${planState.dataOrNull?.id}|${dateOnly(DateTime.now())}';
+    final key = '${planState.dataOrNull?.id}|${dateOnly(clock.now())}';
     if (key == _syncedFor) return;
     _syncedFor = key;
     final cubit = context.read<MealLogCubit>();
@@ -247,7 +247,7 @@ class _DailyLogScreenState extends State<DailyLogScreen> {
             // Today's meals and calorie target, from the nutritionist's plan.
             final planState = context.watch<MealPlanCubit>().state;
             final MealPlan? plan = planState.dataOrNull;
-            final now = DateTime.now();
+            final now = clock.now();
             final todayMeals = plan == null
                 ? const <Meal>[]
                 : planMealsFor(context, plan, now,

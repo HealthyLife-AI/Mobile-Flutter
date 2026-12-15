@@ -1,6 +1,7 @@
 import '../bloc/patient_features_cubits.dart';
 import '../widgets/insight_cards.dart';
 import '../widgets/quick_contact_card.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/di/app_dependencies.dart';
@@ -153,7 +154,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
   /// Dates under the chart. Today is the first label, on the left as in the
   /// design; the others are a third, two thirds and the whole window back.
   List<String> _axisLabels(BuildContext context, int days) {
-    final now = DateTime.now();
+    final now = clock.now();
     return [
       for (final ago in [days, days * 2 ~/ 3, days ~/ 3])
         context.localizeDigits(
@@ -193,7 +194,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
     }
 
     final days = context.read<ProgressCubit>().days;
-    final today = DateTime.now();
+    final today = clock.now();
     final points = [
       for (final p in snapshot.weightTrend)
         _ChartPoint(
@@ -1126,8 +1127,7 @@ class _TaskRow extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-              color: AppColors.panel,
-              borderRadius: BorderRadius.circular(12)),
+              color: AppColors.panel, borderRadius: BorderRadius.circular(12)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 180),

@@ -3,14 +3,14 @@
 // regenerate them in the pull request that changes a screen, and the image
 // diff shows what changed.
 //
-//   flutter test --run-skipped --tags golden --update-goldens test/goldens
+//   flutter test --tags golden --update-goldens test/goldens
 //
-// The screens show today's date, so the pictures are not compared in a normal
-// test run (see the `golden` tag in dart_test.yaml).
+// Every shot runs on one pinned day (test/helpers/pinned_day.dart), so the
+// pictures are the same on any day and every test run compares them.
 @Tags(['golden'])
 library;
 
-
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/core/config/app_version.dart';
@@ -40,6 +40,7 @@ import 'package:healthylife_ai/presentation/widgets/state_views.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../helpers/app_font.dart';
+import '../helpers/pinned_day.dart';
 import '../helpers/screen_fixtures.dart';
 import '../helpers/scripted_api.dart';
 
@@ -51,16 +52,17 @@ Future<void> _shot(
   Future<void> Function(WidgetTester tester)? act,
   bool signedIn = true,
   Map<String, Object?> Function(Map<String, Object?>)? routes,
-}) async {
-  final key = await pumpScreen(tester, size, screen,
-      act: act, signedIn: signedIn, routes: routes);
-  final tag = '${size.width.toInt()}x${size.height.toInt()}';
-  await expectLater(
-      find.byKey(key), matchesGoldenFile('screens/${name}_$tag.png'));
-  // Unmount so timers are disposed.
-  await tester.pumpWidget(const SizedBox());
-  await tester.pump(const Duration(seconds: 6));
-}
+}) =>
+    atPinnedDay(() async {
+      final key = await pumpScreen(tester, size, screen,
+          act: act, signedIn: signedIn, routes: routes);
+      final tag = '${size.width.toInt()}x${size.height.toInt()}';
+      await expectLater(
+          find.byKey(key), matchesGoldenFile('screens/${name}_$tag.png'));
+      // Unmount so timers are disposed.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    });
 
 void main() {
   setUpAll(() async {
@@ -100,11 +102,12 @@ void main() {
             tester, '04_weekly_plan', size, (_) => const WeeklyPlanScreen()));
     testWidgets(
         'log meal sheet $t',
-        (tester) => _shot(tester, '05_log_meal_sheet', size,
-            (_) => const AppShell(), act: (tester) async {
-          // The + button of the shell opens the sheet over Home.
-          await tester.tap(find.byIcon(Icons.add_rounded).first);
-        }));
+        (tester) =>
+            _shot(tester, '05_log_meal_sheet', size, (_) => const AppShell(),
+                act: (tester) async {
+              // The + button of the shell opens the sheet over Home.
+              await tester.tap(find.byIcon(Icons.add_rounded).first);
+            }));
     testWidgets(
         'meal detail $t',
         (tester) =>
@@ -195,13 +198,13 @@ void main() {
             act: _scrollToEnd));
     testWidgets(
         'language $t',
-        (tester) => _shot(tester, '22_language', size,
-            (_) => const LanguageSettingsScreen(),
+        (tester) => _shot(
+            tester, '22_language', size, (_) => const LanguageSettingsScreen(),
             act: _scrollToEnd));
     testWidgets(
         'about $t',
-        (tester) => _shot(tester, '23_about', size,
-            (_) => const AboutAppScreen(),
+        (tester) => _shot(
+            tester, '23_about', size, (_) => const AboutAppScreen(),
             act: _scrollToEnd));
     testWidgets(
         'onboarding measurements $t',
@@ -271,9 +274,7 @@ Map<String, Object?> _savedLog() => {
       'meal_type': 'breakfast',
       'is_on_plan': true,
       'log_kind': 'planned',
-      'logged_at': DateTime.now().toUtc().toIso8601String(),
-      'editable_until': DateTime.now()
-          .add(const Duration(hours: 24))
-          .toUtc()
-          .toIso8601String(),
+      'logged_at': clock.now().toUtc().toIso8601String(),
+      'editable_until':
+          clock.now().add(const Duration(hours: 24)).toUtc().toIso8601String(),
     };

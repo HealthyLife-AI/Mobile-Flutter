@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -33,8 +34,7 @@ class MealLogState {
   /// Whether this plan meal is logged today. Entries from other days do not
   /// count, since a meal is logged once per day.
   bool isPlannedLogged(String mealId) => entries.any((e) =>
-      e.plannedMeal?.id == mealId &&
-      isSameLocalDay(e.loggedAt, DateTime.now()));
+      e.plannedMeal?.id == mealId && isSameLocalDay(e.loggedAt, clock.now()));
 
   MealLogState copyWith({
     MealLogStatus? status,
@@ -131,8 +131,7 @@ class MealLogCubit extends Cubit<MealLogState> {
   /// is on screen.
   Future<void> syncToday(List<Meal> planMeals) async {
     final generation = _generation;
-    final result =
-        await _repository.syncDay(DateTime.now(), planMeals: planMeals);
+    final result = await _repository.syncDay(clock.now(), planMeals: planMeals);
     if (_isStale(generation) || !result.isSuccess) return;
     await _showEntries(generation);
   }

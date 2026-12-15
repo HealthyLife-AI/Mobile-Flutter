@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -155,7 +156,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           body: SafeArea(child: HomeSkeleton()));
     }
     final mealLog = context.watch<MealLogCubit>().state;
-    final now = DateTime.now();
+    final now = clock.now();
     final meals = plan == null
         ? const <Meal>[]
         : planMealsFor(context, plan, now, isLogged: mealLog.isPlannedLogged);
@@ -438,7 +439,7 @@ class _Header extends StatelessWidget {
                 Flexible(
                   child: Text(
                       context.localizeDigits(MaterialLocalizations.of(context)
-                          .formatFullDate(DateTime.now())),
+                          .formatFullDate(clock.now())),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: _ts(12, c: _C.muted)),

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,7 +36,7 @@ class _WellbeingScreenState extends State<WellbeingScreen> {
   final TextEditingController _note = TextEditingController();
 
   static DateTime get _today {
-    final now = DateTime.now();
+    final now = clock.now();
     return DateTime(now.year, now.month, now.day);
   }
 
