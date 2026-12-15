@@ -6899,14 +6899,26 @@ abstract class AppLocalizations {
   /// One-tap meal logging on Home.
   ///
   /// In ar, this message translates to:
-  /// **'أكلتها'**
+  /// **'سجّل'**
   String get mealAte;
 
-  /// One-tap meal logging on Home.
+  /// Opens a planned meal to pick alternatives; shown only when it has any.
   ///
   /// In ar, this message translates to:
-  /// **'التفاصيل والبدائل'**
+  /// **'بدّل'**
   String get mealDetailsAndSwaps;
+
+  /// Screen-reader label of a meal's one-tap log button.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل {meal}'**
+  String mealLogSemantics(String meal);
+
+  /// Screen-reader label of a meal's swap button.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدّل أصناف {meal}'**
+  String mealSwapSemantics(String meal);
 
   /// Confirmation after a planned meal is logged; the name is the meal, such as the lunch.
   ///
@@ -7063,18 +7075,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سعرة حرارية اليوم'**
   String get todayPlanKcalToday;
-
-  /// Plan tab: today's plan.
-  ///
-  /// In ar, this message translates to:
-  /// **'بديل متاح'**
-  String get todayPlanAltAvailable;
-
-  /// Plan tab: today's plan.
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّلت هذه الوجبة'**
-  String get todayPlanLogMeal;
 
   /// Plan tab: today's plan.
   ///

@@ -1248,8 +1248,10 @@
   "loginPrivacyPolicy": "Privacy policy",
   "stateOfflineTitle": "No connection",
   "stateErrorTitle": "This page didn't load",
-  "mealAte": "I ate it",
-  "mealDetailsAndSwaps": "Details & swaps",
+  "mealAte": "Log",
+  "mealDetailsAndSwaps": "Swap",
+  "mealLogSemantics": "Log {meal}",
+  "mealSwapSemantics": "Swap foods in {meal}",
   "mealLoggedSnack": "{meal} logged",
   "mealUndo": "Undo",
   "mealUndoFailed": "Couldn't undo. You can delete the meal from today's record.",
@@ -1337,8 +1339,6 @@
   },
   "todayPlanTitle": "Today's plan",
   "todayPlanKcalToday": "kcal today",
-  "todayPlanAltAvailable": "Swap available",
-  "todayPlanLogMeal": "I had this meal",
   "todayPlanLoggedAt": "Logged {time}",
   "todayPlanDeleteLog": "Delete this log",
   "todayPlanViewOnly": "This is another day's plan, to look at. Only today's meals can be logged.",
@@ -1347,12 +1347,6 @@
     "description": "Plan tab: today's plan."
   },
   "@todayPlanKcalToday": {
-    "description": "Plan tab: today's plan."
-  },
-  "@todayPlanAltAvailable": {
-    "description": "Plan tab: today's plan."
-  },
-  "@todayPlanLogMeal": {
     "description": "Plan tab: today's plan."
   },
   "@todayPlanLoggedAt": {

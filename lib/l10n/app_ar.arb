@@ -4795,13 +4795,23 @@
   "@stateErrorTitle": {
     "description": "Title of a page that could not load (LoadErrorView)."
   },
-  "mealAte": "أكلتها",
+  "mealAte": "سجّل",
   "@mealAte": {
     "description": "One-tap meal logging on Home."
   },
-  "mealDetailsAndSwaps": "التفاصيل والبدائل",
+  "mealDetailsAndSwaps": "بدّل",
   "@mealDetailsAndSwaps": {
-    "description": "One-tap meal logging on Home."
+    "description": "Opens a planned meal to pick alternatives; shown only when it has any."
+  },
+  "mealLogSemantics": "سجّل {meal}",
+  "@mealLogSemantics": {
+    "description": "Screen-reader label of a meal's one-tap log button.",
+    "placeholders": {"meal": {"type": "String"}}
+  },
+  "mealSwapSemantics": "بدّل أصناف {meal}",
+  "@mealSwapSemantics": {
+    "description": "Screen-reader label of a meal's swap button.",
+    "placeholders": {"meal": {"type": "String"}}
   },
   "mealLoggedSnack": "تم تسجيل {meal}",
   "@mealLoggedSnack": {
@@ -4919,8 +4929,6 @@
   },
   "todayPlanTitle": "خطة اليوم",
   "todayPlanKcalToday": "سعرة حرارية اليوم",
-  "todayPlanAltAvailable": "بديل متاح",
-  "todayPlanLogMeal": "سجّلت هذه الوجبة",
   "todayPlanLoggedAt": "تم التسجيل {time}",
   "todayPlanDeleteLog": "حذف التسجيل",
   "todayPlanViewOnly": "هذه خطة يوم آخر للعرض. التسجيل لوجبات اليوم فقط.",
@@ -4929,12 +4937,6 @@
     "description": "Plan tab: today's plan."
   },
   "@todayPlanKcalToday": {
-    "description": "Plan tab: today's plan."
-  },
-  "@todayPlanAltAvailable": {
-    "description": "Plan tab: today's plan."
-  },
-  "@todayPlanLogMeal": {
     "description": "Plan tab: today's plan."
   },
   "@todayPlanLoggedAt": {
