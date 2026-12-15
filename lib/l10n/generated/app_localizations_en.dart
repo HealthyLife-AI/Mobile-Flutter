@@ -3916,9 +3916,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTodayMeals => 'Today\'s meals';
 
   @override
-  String get homeWeeklyPlanLink => 'Weekly plan';
-
-  @override
   String get homeNextMealChip => 'Next meal';
 
   @override

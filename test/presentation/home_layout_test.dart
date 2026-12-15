@@ -4,7 +4,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/presentation/screens/home_dashboard_screen.dart';
-import 'package:healthylife_ai/presentation/screens/weekly_plan_screen.dart';
 import 'package:healthylife_ai/presentation/widgets/home_day.dart';
 import 'package:healthylife_ai/presentation/widgets/log_meal_sheet.dart';
 import 'package:healthylife_ai/presentation/widgets/meal_log_actions.dart';
@@ -65,12 +64,11 @@ void main() {
     await _unmount(tester);
   });
 
-  testWidgets('the weekly plan is one tap away', (tester) async {
+  testWidgets('Home has no weekly-plan link: it lives in the Plan tab',
+      (tester) async {
     await _home(tester);
-    await tester.tap(find.text('Weekly plan'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 600));
-    expect(find.byType(WeeklyPlanScreen), findsOneWidget);
+    expect(find.text('Weekly plan'), findsNothing);
+    expect(find.text('View the weekly plan'), findsNothing);
     await _unmount(tester);
   });
 
@@ -103,8 +101,7 @@ void main() {
     }
   }
 
-  testWidgets('the greeting keeps a compound first name whole',
-      (tester) async {
+  testWidgets('the greeting keeps a compound first name whole', (tester) async {
     // screenUser is 'عبد الرحمن بن عبد العزيز الشمراني'.
     await pumpScreen(tester, _tall, (_) => const HomeDashboardScreen());
     expect(find.text('مرحباً عبد الرحمن 👋'), findsOneWidget);

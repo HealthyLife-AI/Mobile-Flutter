@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/presentation/screens/daily_log_screen.dart';
+import 'package:healthylife_ai/presentation/screens/weekly_plan_screen.dart';
 import 'package:healthylife_ai/presentation/widgets/today_plan.dart';
 
 import '../helpers/app_font.dart';
@@ -25,6 +26,24 @@ void main() {
     expect(await loadAppFont(), isTrue);
     await loadMaterialIcons();
   });
+
+  // The weekly plan's place since it left Home: the calendar at the top of
+  // the tab, and the labelled button under the meals.
+  for (final (name, opener) in [
+    ('the calendar at the top', find.byIcon(Icons.calendar_month_outlined)),
+    ('the button under the meals', find.text('View the weekly plan')),
+  ]) {
+    testWidgets('the weekly plan opens from $name', (tester) async {
+      await _plan(tester);
+      await tester.ensureVisible(opener);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(opener);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(WeeklyPlanScreen), findsOneWidget);
+      await _unmount(tester);
+    });
+  }
 
   testWidgets('the week strip has seven days with today selected',
       (tester) async {

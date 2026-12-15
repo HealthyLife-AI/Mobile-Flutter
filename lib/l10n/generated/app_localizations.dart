@@ -6707,12 +6707,6 @@ abstract class AppLocalizations {
   /// Home: the day card and today's meals.
   ///
   /// In ar, this message translates to:
-  /// **'الخطة الأسبوعية'**
-  String get homeWeeklyPlanLink;
-
-  /// Home: the day card and today's meals.
-  ///
-  /// In ar, this message translates to:
   /// **'الوجبة القادمة'**
   String get homeNextMealChip;
 

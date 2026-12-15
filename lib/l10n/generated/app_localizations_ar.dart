@@ -3902,9 +3902,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeTodayMeals => 'وجبات اليوم';
 
   @override
-  String get homeWeeklyPlanLink => 'الخطة الأسبوعية';
-
-  @override
   String get homeNextMealChip => 'الوجبة القادمة';
 
   @override
