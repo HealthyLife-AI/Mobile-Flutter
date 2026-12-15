@@ -792,7 +792,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you change the language, the whole app\'s layout direction updates automatically (RTL for Arabic and LTR for English) for a natural, comfortable browsing experience.';
 
   @override
-  String get logMealTitle => 'Log a meal';
+  String get logMealTitle => 'What did you eat?';
+
+  @override
+  String get logSheetSomethingElse => 'Something else, off-plan';
 
   @override
   String get logMealPrivacyNote => 'Only your nutritionist sees your meal log.';
@@ -4072,20 +4075,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t undo. You can delete the meal from today\'s record.';
 
   @override
-  String get logMealTabPlan => 'From my plan';
-
-  @override
   String get logMealTabOffPlan => 'Off plan';
 
   @override
   String get logMealAllLogged => 'All of today\'s meals are logged.';
-
-  @override
-  String get logMealOffPlanHint =>
-      'Search for the food you ate and set how many grams. Its calories are added to today\'s record.';
-
-  @override
-  String get logMealSearchFood => 'Search for a food';
 
   @override
   String get commonIncrease => 'Increase';
@@ -4164,23 +4157,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String todayPlanKcalOfGoal(String eaten, String goal) {
     return '$eaten of $goal kcal';
-  }
-
-  @override
-  String get logSheetChangeMeal => 'Change meal';
-
-  @override
-  String get logSheetUncheckHint =>
-      'Untick what you didn\'t eat, or pick an alternative.';
-
-  @override
-  String logSheetSwapTo(String food) {
-    return 'Swap to: $food';
-  }
-
-  @override
-  String logSheetLogMeal(String meal, String kcal) {
-    return 'Log $meal · $kcal kcal';
   }
 
   @override
