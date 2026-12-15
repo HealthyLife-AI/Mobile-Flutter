@@ -1313,12 +1313,6 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'الالتزام اليوم'**
-  String get homeAdherenceToday;
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'المسار اليومي للوجبات'**
   String get homeDailyMealPath;
 
@@ -6853,12 +6847,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{eaten} من {target} سعرة'**
   String homeKcalOfTarget(String eaten, String target);
-
-  /// Home: the day card and today's meals.
-  ///
-  /// In ar, this message translates to:
-  /// **'وجبات'**
-  String get homeRingMeals;
 
   /// Home: the day card and today's meals.
   ///

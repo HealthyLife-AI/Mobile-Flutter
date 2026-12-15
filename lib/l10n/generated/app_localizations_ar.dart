@@ -707,9 +707,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeAdherenceToday => 'الالتزام اليوم';
-
-  @override
   String get homeDailyMealPath => 'المسار اليومي للوجبات';
 
   @override
@@ -4034,9 +4031,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String homeKcalOfTarget(String eaten, String target) {
     return '$eaten من $target سعرة';
   }
-
-  @override
-  String get homeRingMeals => 'وجبات';
 
   @override
   String homeNextMealIs(String meal) {

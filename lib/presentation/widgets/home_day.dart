@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,14 +9,13 @@ import '../../domain/entities/meal_plan_entities.dart';
 import '../../l10n/l10n.dart';
 import '../bloc/patient_features_cubits.dart';
 
-/// Home, at the top: the day at a glance on the brand's deep background.
+/// Home, at the top: the day at a glance, in one compact light card
+/// (docs/ux/core-flow-redesign.md §4).
 ///
-/// A ring with the meals logged out of the day's meals, the calories logged
-/// out of the plan's target, and one sentence: the nutritionist's line for
+/// The calories logged out of the plan's target with a bar, the meals logged
+/// out of the day's in words, and one sentence: the nutritionist's line for
 /// today when there is one (from `GET /me/today`), else what the next meal is.
-/// The day's activities from the same answer sit under it. This replaces the
-/// separate "today's adherence" and "يومك اليوم" cards, whose meal list
-/// repeated the meals shown right below.
+/// The day's activities from the same answer sit under it.
 class HomeDayCard extends StatelessWidget {
   const HomeDayCard({
     super.key,
@@ -46,58 +43,58 @@ class HomeDayCard extends StatelessWidget {
             ? l10n.logMealAllLogged
             : l10n.homeNextMealIs(nextMeal!.name));
     final activities = today?.activities ?? const [];
-    final progress = total == 0 ? 0.0 : logged / total;
+    final progress =
+        targetKcal == 0 ? 0.0 : (eatenKcal / targetKcal).clamp(0.0, 1.0);
 
     return Semantics(
       container: true,
       child: Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          gradient: AppColors.liveCardGradient,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: AppColors.hairline),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.homeAdherenceToday,
-                          style: AppTextStyles.caption.copyWith(
-                              color: Colors.white.withValues(alpha: 0.8))),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.homeKcalOfTarget(context.localizeDigits(eatenKcal),
-                            context.localizeDigits(targetKcal)),
-                        style: AppTextStyles.sectionHeading
-                            .copyWith(color: Colors.white),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(sentence,
-                          style: AppTextStyles.secondary.copyWith(
-                              color: Colors.white.withValues(alpha: 0.85),
-                              height: 1.5)),
-                    ],
+                  child: Text(
+                    l10n.homeKcalOfTarget(context.localizeDigits(eatenKcal),
+                        context.localizeDigits(targetKcal)),
+                    style: AppTextStyles.sectionHeading
+                        .copyWith(color: AppColors.primaryInk),
                   ),
                 ),
-                const SizedBox(width: 14),
-                _Ring(
-                  progress: progress,
-                  label:
-                      '${context.localizeDigits(logged)}/${context.localizeDigits(total)}',
-                  caption: l10n.homeRingMeals,
-                ),
+                const SizedBox(width: 8),
+                Text(
+                    l10n.homeMealsLogged(context.localizeDigits(logged),
+                        context.localizeDigits(total)),
+                    style: AppTextStyles.caption),
               ],
             ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 8,
+                color: AppColors.primary,
+                backgroundColor: AppColors.primaryTint,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(sentence,
+                style: AppTextStyles.secondary.copyWith(height: 1.5)),
             for (final activity in activities) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   const Icon(Icons.directions_walk_rounded,
-                      size: 18, color: AppColors.turquoise),
+                      size: 18, color: AppColors.primary),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -108,8 +105,7 @@ class HomeDayCard extends StatelessWidget {
                         if (activity.timesPerDay case final t?)
                           l10n.timesPerDay(t, context.localizeDigits(t)),
                       ].join(' • '),
-                      style: AppTextStyles.secondary.copyWith(
-                          color: Colors.white.withValues(alpha: 0.85)),
+                      style: AppTextStyles.secondary,
                     ),
                   ),
                 ],
@@ -120,80 +116,6 @@ class HomeDayCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Ring extends StatelessWidget {
-  const _Ring(
-      {required this.progress, required this.label, required this.caption});
-
-  final double progress;
-  final String label;
-  final String caption;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 84,
-      height: 84,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: progress.clamp(0.0, 1.0)),
-        duration: const Duration(milliseconds: 900),
-        curve: Curves.easeOutCubic,
-        builder: (context, v, child) => CustomPaint(
-          painter: _RingPainter(v),
-          child: child,
-        ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(label,
-                  style: AppTextStyles.sectionHeading
-                      .copyWith(color: Colors.white, height: 1.1)),
-              Text(caption,
-                  style: AppTextStyles.tiny
-                      .copyWith(color: Colors.white.withValues(alpha: 0.8))),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  _RingPainter(this.value);
-  final double value;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const stroke = 8.0;
-    final rect = Offset.zero & size;
-    final arc = rect.deflate(stroke / 2);
-    canvas.drawArc(
-        arc,
-        0,
-        2 * math.pi,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = stroke
-          ..color = Colors.white.withValues(alpha: 0.15));
-    if (value <= 0) return;
-    canvas.drawArc(
-        arc,
-        -math.pi / 2,
-        2 * math.pi * value,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = stroke
-          ..strokeCap = StrokeCap.round
-          ..color = AppColors.turquoise);
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter old) => old.value != value;
 }
 
 IconData mealTypeIcon(PlanMealType? type) => switch (type) {
