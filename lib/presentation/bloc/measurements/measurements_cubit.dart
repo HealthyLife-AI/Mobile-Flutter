@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as wall;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -43,7 +44,7 @@ class MeasurementsState {
 
 class MeasurementsCubit extends Cubit<MeasurementsState> {
   MeasurementsCubit(this._repository, {DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now,
+      : _clock = clock ?? wall.clock.now,
         super(const MeasurementsState());
 
   final MeasurementRepository _repository;

@@ -1,6 +1,7 @@
 // The progress and measurements screens must fit a 360dp phone with a large
 // system font, in both languages, and the weight chart's time must run left to
 // right in both, as on the web dashboard.
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/core/utils/formatters.dart';
@@ -61,7 +62,7 @@ void main() {
       await pumpScreen(tester, _phone, (_) => const AppShell(),
           locale: Locale(locale), act: _openProgress);
       // The fixture's newest reading is today's.
-      final newest = find.text(numericDate(DateTime.now()));
+      final newest = find.text(numericDate(clock.now()));
       expect(newest, findsWidgets);
       final lowest = tester
           .widgetList<Text>(newest)

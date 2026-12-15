@@ -12,6 +12,7 @@ import '../bloc/meal_log/meal_log_cubit.dart';
 import '../widgets/gradient_cta_button.dart';
 import '../widgets/load_error_view.dart';
 import '../widgets/clinical_trust_footer.dart';
+import '../widgets/macro_pill.dart';
 import '../widgets/meal_logged_snack.dart';
 import '../widgets/app_header_bar.dart';
 
@@ -289,6 +290,7 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
                             child: Text(context.l10n.commonCaloriesUnit,
                                 style: AppTextStyles.secondary)),
                       ]),
+                  _buildMacros(),
                   const SizedBox(height: 18),
                   _buildStepper(),
                 ],
@@ -297,6 +299,32 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
           ],
         ),
       ),
+    );
+  }
+
+  /// Protein, carbs and fat for the amount, each with its label, following
+  /// the stepper and the quick amounts. Nothing for a food without them.
+  Widget _buildMacros() {
+    final food = widget.food;
+    final l10n = context.l10n;
+    String grams(double per100g) => l10n.commonGramsShortValue(
+        context.localizeDigits((per100g * _grams / 100).round()));
+    final pills = [
+      if (food.proteinPer100g != null)
+        MacroPill('${l10n.macroProtein} ${grams(food.proteinPer100g!)}'),
+      if (food.carbsPer100g != null)
+        MacroPill('${l10n.macroCarbs} ${grams(food.carbsPer100g!)}'),
+      if (food.fatPer100g != null)
+        MacroPill('${l10n.macroHealthyFats} ${grams(food.fatPer100g!)}'),
+    ];
+    if (pills.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 6,
+          children: pills),
     );
   }
 

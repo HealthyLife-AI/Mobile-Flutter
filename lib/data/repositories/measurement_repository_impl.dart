@@ -11,6 +11,7 @@ import '../../domain/entities/measurement_entities.dart';
 import '../../domain/repositories/measurement_repository.dart';
 import '../datasources/measurement_remote_data_source.dart';
 import '../models/measurement_dto.dart';
+import 'package:clock/clock.dart' as wall;
 
 /// Body measurements from `GET /me/measurements` (7.2), with the readings still
 /// waiting in the offline queue (14) added on top.
@@ -23,7 +24,7 @@ class MeasurementRepositoryImpl implements MeasurementRepository, PatientCache {
     this._remote,
     this._queue, {
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? wall.clock.now;
 
   static const DefaultAppLogger _log = DefaultAppLogger();
   static const String _path = 'me/measurements';

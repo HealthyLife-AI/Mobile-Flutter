@@ -1,5 +1,6 @@
 import '../../domain/entities/meal_entities.dart';
 import 'meal_dto.dart';
+import 'package:clock/clock.dart';
 
 /// Wire-format persistence for a logged meal entry (local storage). Planned
 /// meals are embedded so the daily log can render them after a restart
@@ -32,8 +33,8 @@ class MealLogEntryDto {
         name: json['name'] as String? ?? '',
         calories: (json['calories'] as num?)?.toInt() ?? 0,
         grams: (json['grams'] as num?)?.toInt() ?? 0,
-        loggedAt: DateTime.tryParse(json['loggedAt'] as String? ?? '') ??
-            DateTime.now(),
+        loggedAt:
+            DateTime.tryParse(json['loggedAt'] as String? ?? '') ?? clock.now(),
         isOffPlan: json['isOffPlan'] as bool? ?? false,
         plannedMeal: json['plannedMeal'] is Map<String, dynamic>
             ? MealDto.fromJson(json['plannedMeal'] as Map<String, dynamic>)

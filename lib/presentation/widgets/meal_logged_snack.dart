@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -106,7 +107,7 @@ class MealLoggedCard extends StatelessWidget {
               .read<MealPlanCubit>()
               .state
               .dataOrNull
-              ?.totalOn(DateTime.now())
+              ?.totalOn(clock.now())
               .calories
               .round() ??
           0;

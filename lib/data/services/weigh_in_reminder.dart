@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as wall;
 import 'package:flutter/widgets.dart';
 
 import '../../core/logging/app_logger.dart';
@@ -22,7 +23,7 @@ class WeighInReminder {
   })  : _notifications = notifications,
         _preferences = preferences,
         _settings = settings,
-        _clock = clock ?? DateTime.now;
+        _clock = clock ?? wall.clock.now;
 
   final ReminderNotifications _notifications;
   final NotificationPreferencesRepository _preferences;

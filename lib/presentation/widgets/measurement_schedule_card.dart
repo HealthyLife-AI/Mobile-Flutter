@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -38,14 +39,14 @@ class MeasurementDueReminder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final schedule = context.watch<MeasurementScheduleCubit>().state.dataOrNull;
-    if (schedule == null || !schedule.isDue(DateTime.now())) {
+    if (schedule == null || !schedule.isDue(clock.now())) {
       return const SizedBox.shrink();
     }
     final l10n = context.l10n;
     final last = _lastReadingDay(context);
     final interval = measurementIntervalLabel(
         l10n, schedule.intervalDays, context.localizeDigits);
-    final ago = last == null ? null : calendarDaysBetween(last, DateTime.now());
+    final ago = last == null ? null : calendarDaysBetween(last, clock.now());
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: SpecCard(
@@ -99,7 +100,7 @@ class MeasurementScheduleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final schedule = context.watch<MeasurementScheduleCubit>().state.dataOrNull;
     if (schedule == null) return const SizedBox.shrink();
-    final days = schedule.daysUntil(DateTime.now());
+    final days = schedule.daysUntil(clock.now());
     return Padding(
       padding: padding,
       child: days < 0

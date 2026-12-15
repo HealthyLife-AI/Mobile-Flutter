@@ -178,6 +178,12 @@ class SearchableFood {
   /// Null when the server sends none.
   final String? shoppingSection;
 
+  /// Grams of protein, carbs and fat per 100 g (guide 5.2). Null for a food
+  /// the app makes up, such as a manual estimate.
+  final double? proteinPer100g;
+  final double? carbsPer100g;
+  final double? fatPer100g;
+
   const SearchableFood(
       {required this.name,
       required this.caloriesPer100g,
@@ -186,5 +192,8 @@ class SearchableFood {
       this.id,
       this.allergens = const [],
       this.fiberGPer100g,
-      this.shoppingSection});
+      this.shoppingSection,
+      this.proteinPer100g,
+      this.carbsPer100g,
+      this.fatPer100g});
 }

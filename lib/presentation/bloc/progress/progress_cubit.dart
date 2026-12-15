@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as wall;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/state/async_state.dart';
@@ -9,7 +10,7 @@ import '../../../domain/repositories/progress_repository.dart';
 /// window the patient has already left is dropped.
 class ProgressCubit extends Cubit<AsyncState<ProgressSnapshot>> {
   ProgressCubit(this._repository, {DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now,
+      : _clock = clock ?? wall.clock.now,
         super(const AsyncInitial());
 
   final ProgressRepository _repository;

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:healthylife_ai/core/errors/app_exception.dart';
 import 'package:healthylife_ai/data/datasources/meal_plan_data_source.dart';
 import 'package:healthylife_ai/data/models/meal_plan_dto.dart';
@@ -12,7 +13,7 @@ import 'package:healthylife_ai/domain/entities/meal_plan_entities.dart';
 ///
 /// Lunch's chicken has one alternative (fish fillet); its rice has one too.
 Map<String, dynamic> samplePlanJson({DateTime? today}) {
-  final day = today ?? DateTime.now();
+  final day = today ?? clock.now();
   final start = DateTime(day.year, day.month, day.day - 14);
   String two(int n) => n.toString().padLeft(2, '0');
   Map<String, dynamic> food(int id, String ar, String en, double kcal,

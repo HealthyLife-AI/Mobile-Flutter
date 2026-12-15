@@ -8,6 +8,7 @@ import '../../domain/entities/engagement_entities.dart';
 import '../../domain/repositories/engagement_repository.dart';
 import '../models/json_read.dart';
 import 'cached_response.dart';
+import 'package:clock/clock.dart';
 
 /// `GET /me/checkins/current` and `POST /me/checkins/{id}`, plus the draft
 /// answers kept on the device until the check-in is sent.
@@ -266,7 +267,7 @@ class TodayRepositoryImpl implements TodayRepository, PatientCache {
 
   static TodaySummary parse(Object? raw) {
     final json = jsonMap(unwrapData(raw)) ?? const <String, dynamic>{};
-    final now = DateTime.now();
+    final now = clock.now();
     return TodaySummary(
       date: jsonDate(json['date']) ?? DateTime(now.year, now.month, now.day),
       meals: [
