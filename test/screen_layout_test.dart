@@ -19,7 +19,6 @@ import 'package:healthylife_ai/presentation/screens/health_data_consent_screen.d
 import 'package:healthylife_ai/presentation/screens/language_settings_screen.dart';
 import 'package:healthylife_ai/presentation/screens/login_screen.dart';
 import 'package:healthylife_ai/presentation/screens/meal_detail_screen.dart';
-import 'package:healthylife_ai/presentation/screens/meal_log_success_screen.dart';
 import 'package:healthylife_ai/presentation/screens/notification_settings_screen.dart';
 import 'package:healthylife_ai/presentation/screens/onboarding_screen.dart';
 import 'package:healthylife_ai/presentation/screens/onboarding_health_screen.dart';
@@ -321,7 +320,7 @@ void main() {
     expect(find.text('قوية جداً'), findsOneWidget);
   });
 
-  testWidgets('off-plan confirmation records food and shows its summary',
+  testWidgets('off-plan confirmation records food and shows the confirmation card',
       (tester) async {
     const food = SearchableFood(
         name: 'زبادي مضاف', caloriesPer100g: 59, macro: 'protein');
@@ -335,17 +334,13 @@ void main() {
         _tablet);
     expectNoLayoutErrors('quantity selector', errors);
 
-    await tester.scrollUntilVisible(
-      find.text('تأكيد الكمية وتسجيل الطعام'),
-      240,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('تأكيد الكمية وتسجيل الطعام'));
+    // The log button stays on screen, with the calories it adds.
+    await tester.tap(find.textContaining('سجّل ·'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.byType(MealLogSuccessScreen), findsOneWidget);
-    expect(find.text(food.name), findsWidgets);
+    // The same confirmation card as a plan meal, not a page of its own.
+    expect(find.text('تم تسجيل ${food.name}'), findsOneWidget);
     final entries = (await deps.mealLog.getEntries()).valueOrNull!;
     expect(entries.last.name, food.name);
     expect(entries.last.isOffPlan, isTrue);

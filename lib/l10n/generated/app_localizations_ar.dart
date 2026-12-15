@@ -474,17 +474,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodSearchFilterProteins => 'بروتينات';
 
   @override
-  String get foodSearchAteOffPlan => 'أكلت شيئاً خارج الخطة';
+  String get foodSearchAteOffPlan => 'أكلت شيئاً آخر';
 
   @override
-  String get foodSearchNoWorries => 'لا داعي للقلق، نحن معك';
+  String get foodSearchPickHint => 'اختر الطعام، ثم حدّد الكمية.';
 
   @override
-  String get foodSearchSafeFollowUp => 'متابعة آمنة';
+  String get foodSearchAmount => 'الكمية';
 
   @override
-  String get foodSearchHonestLogging =>
-      'تسجيل كل ما تناولته بصدق يمكّن أخصائي التغذية من المتابعة الدقيقة وضبط خطتك بسلاسة دون حرمان.';
+  String get quantityTitle => 'كم أكلت؟';
+
+  @override
+  String quantityLogKcal(String kcal) {
+    return 'سجّل · $kcal سعرة';
+  }
 
   @override
   String get foodSearchHint => 'ابحث بالاسم العربي أو الإنجليزي';
@@ -774,7 +778,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند تغيير اللغة، سيتم تحديث اتجاه واجهة التطبيق بالكامل تلقائياً (RTL للغة العربية و LTR للغة الإنجليزية) لضمان تجربة تصفح طبيعية ومريحة.';
 
   @override
-  String get logMealTitle => 'تسجيل وجبة';
+  String get logMealTitle => 'ماذا أكلت؟';
+
+  @override
+  String get logSheetSomethingElse => 'شيء آخر خارج الخطة';
 
   @override
   String get logMealPrivacyNote => 'سجل وجباتك يطّلع عليه أخصائيك فقط.';
@@ -840,47 +847,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mealLoggedOffPlan => 'وجبة خارج الخطة';
-
-  @override
-  String get mealLoggedFromPlan => 'وجبة من خطتك الغذائية';
-
-  @override
-  String get mealLoggedTitle => 'تم تسجيل الوجبة بنجاح';
-
-  @override
-  String get mealLoggedBody => 'تم تحديث سجل اليوم.';
-
-  @override
-  String get mealLoggedYourMeal => 'وجبتك المسجلة';
-
-  @override
-  String mealLoggedMealLine(Object plan, Object grams) {
-    return '$plan  •  $grams غرام';
-  }
-
-  @override
-  String get mealLoggedGoToPlan => 'الانتقال فوراً لخطتي اليومية';
-
-  @override
-  String get mealLoggedLogAnother => 'تسجيل وجبة أخرى';
-
-  @override
   String get mealLoggedInstantUpdate => 'تحديث فوري';
 
   @override
-  String get mealLoggedDailyAdherence => 'الالتزام بالوجبات اليومية';
-
-  @override
-  String mealLoggedSummary(Object logged, Object planned, Object percent) {
-    return 'سجّلت $logged من $planned ($percent٪)';
-  }
-
-  @override
   String get macroCarbohydrates => 'كربوهيدرات';
-
-  @override
-  String get mealLoggedRedirecting => 'جارٍ نقلك تلقائياً لخطتي اليومية...';
 
   @override
   String get guideNeedHelp =>
@@ -1820,32 +1790,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get quantityCalculatedNote => 'القيمة محسوبة وتُضاف إلى سجل اليوم.';
-
-  @override
-  String quantityRange(Object min, Object max) {
-    return 'المدى المتاح: $min غرام حتى $max غرام';
-  }
-
-  @override
   String get quantityGramsUnit => 'غرام (g)';
-
-  @override
-  String get quantityCommonAmounts => 'كميات شائعة وسريعة:';
-
-  @override
-  String get quantityOneTap => 'اختر بلمسة واحدة';
-
-  @override
-  String get quantityFineSlider => 'شريط الضبط الدقيق';
-
-  @override
-  String get quantityEstimateHint => 'تلميح للمساعدة في التقدير';
-
-  @override
-  String quantityEstimateBody(Object apple, Object palm) {
-    return 'تفاحة متوسطة الحجم تعادل تقريباً $apple غرام، بينما كف اليد المنبسط يعادل حوالي $palm غرام من اللحوم أو الأرز المطبوخ، يمكنك دوماً التقدير بالتقريب دون قلق.';
-  }
 
   @override
   String quantityStepAdd(String value) {
@@ -1856,16 +1801,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String quantityStepSubtract(String value) {
     return '$value-';
   }
-
-  @override
-  String get quantityReassuring => 'نهج مطمئن وصحي';
-
-  @override
-  String get quantityFlexibility =>
-      'المرونة في التسجيل هي أساس استمرارية العادات الصحية';
-
-  @override
-  String get quantityConfirm => 'تأكيد الكمية وتسجيل الطعام';
 
   @override
   String get weekdayShortSunday => 'الأحد';
@@ -4056,23 +3991,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealUndo => 'تراجع';
 
   @override
-  String get mealUndoFailed => 'تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.';
+  String get mealLoggedDone => 'تم';
 
   @override
-  String get logMealTabPlan => 'من خطتي';
+  String get mealUndoFailed => 'تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.';
 
   @override
   String get logMealTabOffPlan => 'خارج الخطة';
 
   @override
   String get logMealAllLogged => 'تم تسجيل كل وجبات اليوم.';
-
-  @override
-  String get logMealOffPlanHint =>
-      'ابحث عن الطعام الذي تناولته وحدّد كميته بالغرام، وتُضاف سعراته إلى سجل اليوم.';
-
-  @override
-  String get logMealSearchFood => 'البحث عن طعام';
 
   @override
   String get commonIncrease => 'زيادة';
@@ -4148,22 +4076,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String todayPlanKcalOfGoal(String eaten, String goal) {
     return '$eaten من $goal سعرة';
-  }
-
-  @override
-  String get logSheetChangeMeal => 'تغيير الوجبة';
-
-  @override
-  String get logSheetUncheckHint => 'أزل علامة ما لم تأكله، أو اختر بديلاً.';
-
-  @override
-  String logSheetSwapTo(String food) {
-    return 'تبديل إلى: $food';
-  }
-
-  @override
-  String logSheetLogMeal(String meal, String kcal) {
-    return 'تسجيل $meal · $kcal سعرة';
   }
 
   @override

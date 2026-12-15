@@ -487,17 +487,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodSearchFilterProteins => 'Proteins';
 
   @override
-  String get foodSearchAteOffPlan => 'I ate off-plan';
+  String get foodSearchAteOffPlan => 'Add something else';
 
   @override
-  String get foodSearchNoWorries => 'Don\'t worry, we\'re here';
+  String get foodSearchPickHint => 'Pick a food, then set the amount.';
 
   @override
-  String get foodSearchSafeFollowUp => 'Safe follow-up';
+  String get foodSearchAmount => 'Amount';
 
   @override
-  String get foodSearchHonestLogging =>
-      'Logging everything you eat honestly helps your specialist follow up accurately and adjust your plan smoothly, without deprivation.';
+  String get quantityTitle => 'How much?';
+
+  @override
+  String quantityLogKcal(String kcal) {
+    return 'Log · $kcal kcal';
+  }
 
   @override
   String get foodSearchHint => 'Search by Arabic or English name';
@@ -789,7 +793,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you change the language, the whole app\'s layout direction updates automatically (RTL for Arabic and LTR for English) for a natural, comfortable browsing experience.';
 
   @override
-  String get logMealTitle => 'Log a meal';
+  String get logMealTitle => 'What did you eat?';
+
+  @override
+  String get logSheetSomethingElse => 'Something else, off-plan';
 
   @override
   String get logMealPrivacyNote => 'Only your nutritionist sees your meal log.';
@@ -853,48 +860,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mealLoggedOffPlan => 'Off-plan meal';
-
-  @override
-  String get mealLoggedFromPlan => 'Meal from your meal plan';
-
-  @override
-  String get mealLoggedTitle => 'Meal logged successfully';
-
-  @override
-  String get mealLoggedBody => 'Today\'s log has been updated.';
-
-  @override
-  String get mealLoggedYourMeal => 'Your logged meal';
-
-  @override
-  String mealLoggedMealLine(Object plan, Object grams) {
-    return '$plan  •  $grams g';
-  }
-
-  @override
-  String get mealLoggedGoToPlan => 'Go straight to my daily plan';
-
-  @override
-  String get mealLoggedLogAnother => 'Log another meal';
-
-  @override
   String get mealLoggedInstantUpdate => 'Instant update';
 
   @override
-  String get mealLoggedDailyAdherence => 'Daily meal adherence';
-
-  @override
-  String mealLoggedSummary(Object logged, Object planned, Object percent) {
-    return 'You logged $logged of $planned ($percent%)';
-  }
-
-  @override
   String get macroCarbohydrates => 'Carbohydrates';
-
-  @override
-  String get mealLoggedRedirecting =>
-      'Taking you to your daily plan automatically...';
 
   @override
   String get guideNeedHelp =>
@@ -1840,33 +1809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get quantityCalculatedNote =>
-      'The value is calculated and added to today\'s record.';
-
-  @override
-  String quantityRange(Object min, Object max) {
-    return 'Available range: $min g to $max g';
-  }
-
-  @override
   String get quantityGramsUnit => 'grams (g)';
-
-  @override
-  String get quantityCommonAmounts => 'Common quick amounts:';
-
-  @override
-  String get quantityOneTap => 'Pick with one tap';
-
-  @override
-  String get quantityFineSlider => 'Fine-adjustment slider';
-
-  @override
-  String get quantityEstimateHint => 'A hint to help you estimate';
-
-  @override
-  String quantityEstimateBody(Object apple, Object palm) {
-    return 'A medium apple is about $apple g, while a flat palm is about $palm g of meat or cooked rice — you can always estimate roughly without worry.';
-  }
 
   @override
   String quantityStepAdd(String value) {
@@ -1877,16 +1820,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String quantityStepSubtract(String value) {
     return '-$value';
   }
-
-  @override
-  String get quantityReassuring => 'A reassuring, healthy approach';
-
-  @override
-  String get quantityFlexibility =>
-      'Flexibility in logging is the foundation of lasting healthy habits';
-
-  @override
-  String get quantityConfirm => 'Confirm amount & log food';
 
   @override
   String get weekdayShortSunday => 'Sun';
@@ -4065,24 +3998,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealUndo => 'Undo';
 
   @override
-  String get mealUndoFailed =>
-      'Couldn\'t undo. You can delete the meal from today\'s record.';
+  String get mealLoggedDone => 'Done';
 
   @override
-  String get logMealTabPlan => 'From my plan';
+  String get mealUndoFailed =>
+      'Couldn\'t undo. You can delete the meal from today\'s record.';
 
   @override
   String get logMealTabOffPlan => 'Off plan';
 
   @override
   String get logMealAllLogged => 'All of today\'s meals are logged.';
-
-  @override
-  String get logMealOffPlanHint =>
-      'Search for the food you ate and set how many grams. Its calories are added to today\'s record.';
-
-  @override
-  String get logMealSearchFood => 'Search for a food';
 
   @override
   String get commonIncrease => 'Increase';
@@ -4158,23 +4084,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String todayPlanKcalOfGoal(String eaten, String goal) {
     return '$eaten of $goal kcal';
-  }
-
-  @override
-  String get logSheetChangeMeal => 'Change meal';
-
-  @override
-  String get logSheetUncheckHint =>
-      'Untick what you didn\'t eat, or pick an alternative.';
-
-  @override
-  String logSheetSwapTo(String food) {
-    return 'Swap to: $food';
-  }
-
-  @override
-  String logSheetLogMeal(String meal, String kcal) {
-    return 'Log $meal · $kcal kcal';
   }
 
   @override

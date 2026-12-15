@@ -548,21 +548,30 @@
   "@foodSearchFilterProteins": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchAteOffPlan": "أكلت شيئاً خارج الخطة",
+  "foodSearchAteOffPlan": "أكلت شيئاً آخر",
   "@foodSearchAteOffPlan": {
     "description": "UI text in presentation/screens/food_search_screen.dart"
   },
-  "foodSearchNoWorries": "لا داعي للقلق، نحن معك",
-  "@foodSearchNoWorries": {
-    "description": "UI text in presentation/screens/food_search_screen.dart"
+  "foodSearchPickHint": "اختر الطعام، ثم حدّد الكمية.",
+  "@foodSearchPickHint": {
+    "description": "Food search: one line saying a food is picked first, then its amount."
   },
-  "foodSearchSafeFollowUp": "متابعة آمنة",
-  "@foodSearchSafeFollowUp": {
-    "description": "UI text in presentation/screens/food_search_screen.dart"
+  "foodSearchAmount": "الكمية",
+  "@foodSearchAmount": {
+    "description": "Food search row: the pill that opens the amount screen."
   },
-  "foodSearchHonestLogging": "تسجيل كل ما تناولته بصدق يمكّن أخصائي التغذية من المتابعة الدقيقة وضبط خطتك بسلاسة دون حرمان.",
-  "@foodSearchHonestLogging": {
-    "description": "UI text in presentation/screens/food_search_screen.dart"
+  "quantityTitle": "كم أكلت؟",
+  "@quantityTitle": {
+    "description": "Amount screen title."
+  },
+  "quantityLogKcal": "سجّل · {kcal} سعرة",
+  "@quantityLogKcal": {
+    "description": "Amount screen: the log button with the calories it adds.",
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
   },
   "foodSearchHint": "ابحث بالاسم العربي أو الإنجليزي",
   "@foodSearchHint": {
@@ -935,9 +944,13 @@
   "@languageEffectBody": {
     "description": "UI text in presentation/screens/language_settings_screen.dart"
   },
-  "logMealTitle": "تسجيل وجبة",
+  "logMealTitle": "ماذا أكلت؟",
   "@logMealTitle": {
     "description": "UI text in presentation/screens/log_meal_intro_screen.dart"
+  },
+  "logSheetSomethingElse": "شيء آخر خارج الخطة",
+  "@logSheetSomethingElse": {
+    "description": "The + sheet: the row that opens the food search for something not in the plan."
   },
   "logMealPrivacyNote": "سجل وجباتك يطّلع عليه أخصائيك فقط.",
   "@logMealPrivacyNote": {
@@ -1034,75 +1047,12 @@
       }
     }
   },
-  "mealLoggedOffPlan": "وجبة خارج الخطة",
-  "@mealLoggedOffPlan": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedFromPlan": "وجبة من خطتك الغذائية",
-  "@mealLoggedFromPlan": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedTitle": "تم تسجيل الوجبة بنجاح",
-  "@mealLoggedTitle": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedBody": "تم تحديث سجل اليوم.",
-  "@mealLoggedBody": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedYourMeal": "وجبتك المسجلة",
-  "@mealLoggedYourMeal": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedMealLine": "{plan}  •  {grams} غرام",
-  "@mealLoggedMealLine": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart",
-    "placeholders": {
-      "plan": {
-        "type": "Object"
-      },
-      "grams": {
-        "type": "Object"
-      }
-    }
-  },
-  "mealLoggedGoToPlan": "الانتقال فوراً لخطتي اليومية",
-  "@mealLoggedGoToPlan": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedLogAnother": "تسجيل وجبة أخرى",
-  "@mealLoggedLogAnother": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
   "mealLoggedInstantUpdate": "تحديث فوري",
   "@mealLoggedInstantUpdate": {
     "description": "UI text in presentation/screens/meal_log_success_screen.dart"
   },
-  "mealLoggedDailyAdherence": "الالتزام بالوجبات اليومية",
-  "@mealLoggedDailyAdherence": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedSummary": "سجّلت {logged} من {planned} ({percent}٪)",
-  "@mealLoggedSummary": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart",
-    "placeholders": {
-      "logged": {
-        "type": "Object"
-      },
-      "planned": {
-        "type": "Object"
-      },
-      "percent": {
-        "type": "Object"
-      }
-    }
-  },
   "macroCarbohydrates": "كربوهيدرات",
   "@macroCarbohydrates": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedRedirecting": "جارٍ نقلك تلقائياً لخطتي اليومية...",
-  "@mealLoggedRedirecting": {
     "description": "UI text in presentation/screens/meal_log_success_screen.dart"
   },
   "guideNeedHelp": "هل تحتاج مساعدة إضافية؟ تواصل مع أخصائي التغذية عبر المحادثة",
@@ -2310,53 +2260,9 @@
       }
     }
   },
-  "quantityCalculatedNote": "القيمة محسوبة وتُضاف إلى سجل اليوم.",
-  "@quantityCalculatedNote": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityRange": "المدى المتاح: {min} غرام حتى {max} غرام",
-  "@quantityRange": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart",
-    "placeholders": {
-      "min": {
-        "type": "Object"
-      },
-      "max": {
-        "type": "Object"
-      }
-    }
-  },
   "quantityGramsUnit": "غرام (g)",
   "@quantityGramsUnit": {
     "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityCommonAmounts": "كميات شائعة وسريعة:",
-  "@quantityCommonAmounts": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityOneTap": "اختر بلمسة واحدة",
-  "@quantityOneTap": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityFineSlider": "شريط الضبط الدقيق",
-  "@quantityFineSlider": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityEstimateHint": "تلميح للمساعدة في التقدير",
-  "@quantityEstimateHint": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityEstimateBody": "تفاحة متوسطة الحجم تعادل تقريباً {apple} غرام، بينما كف اليد المنبسط يعادل حوالي {palm} غرام من اللحوم أو الأرز المطبوخ، يمكنك دوماً التقدير بالتقريب دون قلق.",
-  "@quantityEstimateBody": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart",
-    "placeholders": {
-      "apple": {
-        "type": "Object"
-      },
-      "palm": {
-        "type": "Object"
-      }
-    }
   },
   "quantityStepAdd": "{value}+",
   "@quantityStepAdd": {
@@ -2375,18 +2281,6 @@
         "type": "String"
       }
     }
-  },
-  "quantityReassuring": "نهج مطمئن وصحي",
-  "@quantityReassuring": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityFlexibility": "المرونة في التسجيل هي أساس استمرارية العادات الصحية",
-  "@quantityFlexibility": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
-  },
-  "quantityConfirm": "تأكيد الكمية وتسجيل الطعام",
-  "@quantityConfirm": {
-    "description": "UI text in presentation/screens/quantity_selector_screen.dart"
   },
   "weekdayShortSunday": "الأحد",
   "@weekdayShortSunday": {
@@ -4813,13 +4707,13 @@
   "@mealUndo": {
     "description": "One-tap meal logging on Home."
   },
+  "mealLoggedDone": "تم",
+  "@mealLoggedDone": {
+    "description": "Confirmation card: closes the card and keeps the log."
+  },
   "mealUndoFailed": "تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.",
   "@mealUndoFailed": {
     "description": "One-tap meal logging on Home."
-  },
-  "logMealTabPlan": "من خطتي",
-  "@logMealTabPlan": {
-    "description": "The log-a-meal bottom sheet."
   },
   "logMealTabOffPlan": "خارج الخطة",
   "@logMealTabOffPlan": {
@@ -4827,14 +4721,6 @@
   },
   "logMealAllLogged": "تم تسجيل كل وجبات اليوم.",
   "@logMealAllLogged": {
-    "description": "The log-a-meal bottom sheet."
-  },
-  "logMealOffPlanHint": "ابحث عن الطعام الذي تناولته وحدّد كميته بالغرام، وتُضاف سعراته إلى سجل اليوم.",
-  "@logMealOffPlanHint": {
-    "description": "The log-a-meal bottom sheet."
-  },
-  "logMealSearchFood": "البحث عن طعام",
-  "@logMealSearchFood": {
     "description": "The log-a-meal bottom sheet."
   },
   "commonIncrease": "زيادة",
@@ -4947,35 +4833,6 @@
         "type": "String"
       },
       "goal": {
-        "type": "String"
-      }
-    }
-  },
-  "logSheetChangeMeal": "تغيير الوجبة",
-  "logSheetUncheckHint": "أزل علامة ما لم تأكله، أو اختر بديلاً.",
-  "logSheetSwapTo": "تبديل إلى: {food}",
-  "logSheetLogMeal": "تسجيل {meal} · {kcal} سعرة",
-  "@logSheetChangeMeal": {
-    "description": "Log sheet: a plan meal's foods."
-  },
-  "@logSheetUncheckHint": {
-    "description": "Log sheet: a plan meal's foods."
-  },
-  "@logSheetSwapTo": {
-    "description": "Log sheet: a plan meal's foods.",
-    "placeholders": {
-      "food": {
-        "type": "String"
-      }
-    }
-  },
-  "@logSheetLogMeal": {
-    "description": "Log sheet: a plan meal's foods.",
-    "placeholders": {
-      "meal": {
-        "type": "String"
-      },
-      "kcal": {
         "type": "String"
       }
     }

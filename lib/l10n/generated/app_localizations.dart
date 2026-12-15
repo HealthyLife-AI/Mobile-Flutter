@@ -935,26 +935,32 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'أكلت شيئاً خارج الخطة'**
+  /// **'أكلت شيئاً آخر'**
   String get foodSearchAteOffPlan;
 
-  /// UI text in presentation/screens/food_search_screen.dart
+  /// Food search: one line saying a food is picked first, then its amount.
   ///
   /// In ar, this message translates to:
-  /// **'لا داعي للقلق، نحن معك'**
-  String get foodSearchNoWorries;
+  /// **'اختر الطعام، ثم حدّد الكمية.'**
+  String get foodSearchPickHint;
 
-  /// UI text in presentation/screens/food_search_screen.dart
+  /// Food search row: the pill that opens the amount screen.
   ///
   /// In ar, this message translates to:
-  /// **'متابعة آمنة'**
-  String get foodSearchSafeFollowUp;
+  /// **'الكمية'**
+  String get foodSearchAmount;
 
-  /// UI text in presentation/screens/food_search_screen.dart
+  /// Amount screen title.
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل كل ما تناولته بصدق يمكّن أخصائي التغذية من المتابعة الدقيقة وضبط خطتك بسلاسة دون حرمان.'**
-  String get foodSearchHonestLogging;
+  /// **'كم أكلت؟'**
+  String get quantityTitle;
+
+  /// Amount screen: the log button with the calories it adds.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل · {kcal} سعرة'**
+  String quantityLogKcal(String kcal);
 
   /// UI text in presentation/screens/food_search_screen.dart
   ///
@@ -1427,8 +1433,14 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/log_meal_intro_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل وجبة'**
+  /// **'ماذا أكلت؟'**
   String get logMealTitle;
+
+  /// The + sheet: the row that opens the food search for something not in the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيء آخر خارج الخطة'**
+  String get logSheetSomethingElse;
 
   /// UI text in presentation/screens/log_meal_intro_screen.dart
   ///
@@ -1517,80 +1529,14 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/meal_log_success_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'وجبة خارج الخطة'**
-  String get mealLoggedOffPlan;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'وجبة من خطتك الغذائية'**
-  String get mealLoggedFromPlan;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تم تسجيل الوجبة بنجاح'**
-  String get mealLoggedTitle;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تم تحديث سجل اليوم.'**
-  String get mealLoggedBody;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'وجبتك المسجلة'**
-  String get mealLoggedYourMeal;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{plan}  •  {grams} غرام'**
-  String mealLoggedMealLine(Object plan, Object grams);
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'الانتقال فوراً لخطتي اليومية'**
-  String get mealLoggedGoToPlan;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تسجيل وجبة أخرى'**
-  String get mealLoggedLogAnother;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'تحديث فوري'**
   String get mealLoggedInstantUpdate;
 
   /// UI text in presentation/screens/meal_log_success_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'الالتزام بالوجبات اليومية'**
-  String get mealLoggedDailyAdherence;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّلت {logged} من {planned} ({percent}٪)'**
-  String mealLoggedSummary(Object logged, Object planned, Object percent);
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'كربوهيدرات'**
   String get macroCarbohydrates;
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'جارٍ نقلك تلقائياً لخطتي اليومية...'**
-  String get mealLoggedRedirecting;
 
   /// UI text in presentation/screens/measurement_guide_screen.dart
   ///
@@ -3161,50 +3107,8 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/quantity_selector_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'القيمة محسوبة وتُضاف إلى سجل اليوم.'**
-  String get quantityCalculatedNote;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'المدى المتاح: {min} غرام حتى {max} غرام'**
-  String quantityRange(Object min, Object max);
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'غرام (g)'**
   String get quantityGramsUnit;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'كميات شائعة وسريعة:'**
-  String get quantityCommonAmounts;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'اختر بلمسة واحدة'**
-  String get quantityOneTap;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'شريط الضبط الدقيق'**
-  String get quantityFineSlider;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تلميح للمساعدة في التقدير'**
-  String get quantityEstimateHint;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تفاحة متوسطة الحجم تعادل تقريباً {apple} غرام، بينما كف اليد المنبسط يعادل حوالي {palm} غرام من اللحوم أو الأرز المطبوخ، يمكنك دوماً التقدير بالتقريب دون قلق.'**
-  String quantityEstimateBody(Object apple, Object palm);
 
   /// Floating badge after tapping + on the grams stepper. The Arabic order renders as +10 in RTL.
   ///
@@ -3217,24 +3121,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{value}-'**
   String quantityStepSubtract(String value);
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'نهج مطمئن وصحي'**
-  String get quantityReassuring;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'المرونة في التسجيل هي أساس استمرارية العادات الصحية'**
-  String get quantityFlexibility;
-
-  /// UI text in presentation/screens/quantity_selector_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'تأكيد الكمية وتسجيل الطعام'**
-  String get quantityConfirm;
 
   /// UI text in presentation/screens/schedule_calls_screen.dart
   ///
@@ -6884,17 +6770,17 @@ abstract class AppLocalizations {
   /// **'تراجع'**
   String get mealUndo;
 
+  /// Confirmation card: closes the card and keeps the log.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get mealLoggedDone;
+
   /// One-tap meal logging on Home.
   ///
   /// In ar, this message translates to:
   /// **'تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.'**
   String get mealUndoFailed;
-
-  /// The log-a-meal bottom sheet.
-  ///
-  /// In ar, this message translates to:
-  /// **'من خطتي'**
-  String get logMealTabPlan;
 
   /// The log-a-meal bottom sheet.
   ///
@@ -6907,18 +6793,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تسجيل كل وجبات اليوم.'**
   String get logMealAllLogged;
-
-  /// The log-a-meal bottom sheet.
-  ///
-  /// In ar, this message translates to:
-  /// **'ابحث عن الطعام الذي تناولته وحدّد كميته بالغرام، وتُضاف سعراته إلى سجل اليوم.'**
-  String get logMealOffPlanHint;
-
-  /// The log-a-meal bottom sheet.
-  ///
-  /// In ar, this message translates to:
-  /// **'البحث عن طعام'**
-  String get logMealSearchFood;
 
   /// Accessible name of an icon-only control.
   ///
@@ -7051,30 +6925,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{eaten} من {goal} سعرة'**
   String todayPlanKcalOfGoal(String eaten, String goal);
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'تغيير الوجبة'**
-  String get logSheetChangeMeal;
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'أزل علامة ما لم تأكله، أو اختر بديلاً.'**
-  String get logSheetUncheckHint;
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'تبديل إلى: {food}'**
-  String logSheetSwapTo(String food);
-
-  /// Log sheet: a plan meal's foods.
-  ///
-  /// In ar, this message translates to:
-  /// **'تسجيل {meal} · {kcal} سعرة'**
-  String logSheetLogMeal(String meal, String kcal);
 
   /// About, internal-test builds only (CRASH_TEST).
   ///

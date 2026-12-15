@@ -75,6 +75,16 @@ class FoodSearchScreen extends StatelessWidget {
   }
 }
 
+/// Opens the amount screen for [food]. Once the food is logged there, the
+/// search closes too, so the patient is back where they started, under the
+/// confirmation card.
+Future<void> _openQuantity(BuildContext context, SearchableFood food) async {
+  final navigator = Navigator.of(context);
+  final entry = await navigator.push<MealLogEntry>(
+      AppPageRoute(builder: (_) => QuantitySelectorScreen(food: food)));
+  if (entry != null) navigator.pop();
+}
+
 class _FoodSearchView extends StatefulWidget {
   const _FoodSearchView();
 
@@ -212,9 +222,14 @@ class _FoodSearchViewState extends State<_FoodSearchView>
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
                   children: [
-                    // Reassurance card (section 1 tone): never judgmental.
-                    _reveal(.06, .32, _buildReassurance()),
-                    const SizedBox(height: 16),
+                    // What to do here, in one line: nothing is logged from
+                    // this list, the amount comes next.
+                    _reveal(
+                        .06,
+                        .32,
+                        Text(context.l10n.foodSearchPickHint,
+                            style: AppTextStyles.secondary)),
+                    const SizedBox(height: 12),
                     _reveal(.16, .4, _buildSearchField()),
                     const SizedBox(height: 14),
                     _reveal(.24, .48, _buildChips()),
@@ -310,95 +325,6 @@ class _FoodSearchViewState extends State<_FoodSearchView>
           ),
         ),
       ],
-    );
-  }
-
-  // ───────────────────────── Reassurance card ─────────────────────────
-
-  Widget _buildReassurance() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: _softMint,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.primary.withValues(alpha: .06)),
-        boxShadow: [
-          BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.06),
-              blurRadius: 14,
-              offset: const Offset(0, 8))
-        ],
-      ),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        // القلب: نبضتان في كل دورة + توهج ناعم
-        AnimatedBuilder(
-          animation: _loop,
-          builder: (_, __) {
-            final x = (_loop.value * 2) % 1.0;
-            final beat = 1 + .14 * math.pow(math.sin(math.pi * x), 14);
-            final glow = .5 + .5 * math.sin(_loop.value * 2 * math.pi);
-            return Transform.scale(
-              scale: beat.toDouble(),
-              child: Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                        color: AppColors.primary
-                            .withValues(alpha: .18 + .16 * glow),
-                        blurRadius: 10 + 8 * glow,
-                        spreadRadius: 1)
-                  ],
-                ),
-                child: const Icon(Icons.favorite_rounded,
-                    color: Colors.white, size: 21),
-              ),
-            );
-          },
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(children: [
-                Expanded(
-                  child: Text(
-                    context.l10n.foodSearchNoWorries,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryInk),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(AppRadius.pill)),
-                  child: Text(context.l10n.foodSearchSafeFollowUp,
-                      style: const TextStyle(
-                          fontSize: 10.5,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600)),
-                ),
-              ]),
-              const SizedBox(height: 6),
-              Text(
-                context.l10n.foodSearchHonestLogging,
-                style: AppTextStyles.caption,
-              ),
-            ],
-          ),
-        ),
-      ]),
     );
   }
 
@@ -599,9 +525,6 @@ class _FoodSearchViewState extends State<_FoodSearchView>
             ),
           ),
         ),
-        const Spacer(),
-        Text(context.l10n.foodSearchPer100g(context.localizeDigits(100)),
-            style: AppTextStyles.caption),
       ],
     );
   }
@@ -672,8 +595,7 @@ class _ResultRowState extends State<_ResultRow>
               onTapDown: (_) => setState(() => _down = true),
               onTapUp: (_) => setState(() => _down = false),
               onTapCancel: () => setState(() => _down = false),
-              onTap: () => Navigator.of(context).push(AppPageRoute(
-                  builder: (_) => QuantitySelectorScreen(food: f))),
+              onTap: () => _openQuantity(context, f),
               child: AnimatedScale(
                 scale: _down ? .97 : 1,
                 duration: const Duration(milliseconds: 120),
@@ -737,20 +659,33 @@ class _ResultRowState extends State<_ResultRow>
                             ),
                           ),
                           const SizedBox(height: 4),
+                          // Per 100 g, so it does not read as the portion
+                          // a tap would log: the amount is picked next.
                           Text(
-                              context.l10n.commonGramsValue(
+                              context.l10n.foodSearchPer100g(
                                   context.localizeDigits(100)),
                               style: AppTextStyles.caption),
                         ],
                       ),
-                      const SizedBox(width: 4),
-                      // السهم يتحرك باتجاه الانتقال عند الضغط
-                      AnimatedSlide(
-                        offset: _down ? const Offset(-.35, 0) : Offset.zero,
-                        duration: const Duration(milliseconds: 160),
-                        curve: Curves.easeOut,
-                        child: const Icon(Icons.chevron_right_rounded,
-                            color: AppColors.textSecondary, size: 24),
+                      const SizedBox(width: 8),
+                      // «الكمية ›»: the row opens the amount screen; nothing
+                      // is logged from the list.
+                      Container(
+                        padding:
+                            const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
+                        decoration: BoxDecoration(
+                            color: AppColors.primaryTint,
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.pill)),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(context.l10n.foodSearchAmount,
+                              style: AppTextStyles.caption.copyWith(
+                                  color: AppColors.primaryInk,
+                                  fontWeight: FontWeight.w700)),
+                          // Material mirrors the chevron in Arabic.
+                          const Icon(Icons.chevron_right_rounded,
+                              color: AppColors.primaryInk, size: 18),
+                        ]),
                       ),
                     ],
                   ),
@@ -957,14 +892,12 @@ class _CantFindItCard extends StatelessWidget {
           GradientCtaButton(
             label: context.l10n.foodSearchManualEstimate,
             outlined: true,
-            onPressed: () => Navigator.of(context).push(
-              AppPageRoute(
-                  builder: (_) => QuantitySelectorScreen(
-                      food: SearchableFood(
-                          name: context.l10n.foodSearchManualEstimateName,
-                          caloriesPer100g: 100,
-                          macro: 'default'))),
-            ),
+            onPressed: () => _openQuantity(
+                context,
+                SearchableFood(
+                    name: context.l10n.foodSearchManualEstimateName,
+                    caloriesPer100g: 100,
+                    macro: 'default')),
           ),
         ],
       ),

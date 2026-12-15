@@ -41,6 +41,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../helpers/app_font.dart';
 import '../helpers/screen_fixtures.dart';
+import '../helpers/scripted_api.dart';
 
 Future<void> _shot(
   WidgetTester tester,
@@ -105,18 +106,6 @@ void main() {
           await tester.tap(find.byIcon(Icons.add_rounded).first);
         }));
     testWidgets(
-        'log meal foods $t',
-        (tester) => _shot(tester, '05b_log_meal_foods', size,
-            (_) => const AppShell(), act: (tester) async {
-          // The sheet, then lunch: its foods with ticks and swaps.
-          await tester.tap(find.byIcon(Icons.add_rounded).first);
-          for (var i = 0; i < 6; i++) {
-            await tester.pump(const Duration(milliseconds: 150));
-          }
-          await tester.tap(find.textContaining('422 سعرة').first,
-              warnIfMissed: false);
-        }));
-    testWidgets(
         'meal detail $t',
         (tester) =>
             _shot(tester, '06_home_meals', size, (_) => const AppShell(),
@@ -125,6 +114,18 @@ void main() {
               await tester.pump(const Duration(milliseconds: 300));
               await tester.tap(find.text('الفطور').last, warnIfMissed: false);
             }));
+    testWidgets(
+        'meal logged $t',
+        (tester) =>
+            _shot(tester, '06b_meal_logged', size, (_) => const AppShell(),
+                routes: (base) => {
+                      ...base,
+                      'POST me/meal-logs': (SentRequest _) => _savedLog(),
+                    },
+                act: (tester) async {
+                  // «سجّل» on the next meal: the confirmation card over Home.
+                  await tester.tap(find.text('سجّل').first);
+                }));
     testWidgets(
         'food search $t',
         (tester) => _shot(
@@ -250,3 +251,29 @@ void _noop() {}
 Future<void> _scrollToEnd(WidgetTester tester) =>
     tester.drag(find.byType(Scrollable).first, const Offset(0, -4000),
         warnIfMissed: false);
+
+/// A planned breakfast item as the server returns it once logged.
+Map<String, Object?> _savedLog() => {
+      'id': 90,
+      'food': {
+        'id': 3,
+        'name_ar': 'بيض مسلوق',
+        'name_en': 'Boiled egg',
+        'status': 'approved',
+        'calories_per_100g': 155,
+        'protein_g_per_100g': 13,
+        'carbs_g_per_100g': 1,
+        'fat_g_per_100g': 11,
+      },
+      'quantity_grams': 100,
+      'macros': {'calories': 155, 'protein_g': 13, 'carbs_g': 1, 'fat_g': 11},
+      'meal_item_id': 55,
+      'meal_type': 'breakfast',
+      'is_on_plan': true,
+      'log_kind': 'planned',
+      'logged_at': DateTime.now().toUtc().toIso8601String(),
+      'editable_until': DateTime.now()
+          .add(const Duration(hours: 24))
+          .toUtc()
+          .toIso8601String(),
+    };
