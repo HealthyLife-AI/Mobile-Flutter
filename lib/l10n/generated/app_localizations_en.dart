@@ -796,7 +796,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you change the language, the whole app\'s layout direction updates automatically (RTL for Arabic and LTR for English) for a natural, comfortable browsing experience.';
 
   @override
-  String get logMealTitle => 'Log a meal';
+  String get logMealTitle => 'What did you eat?';
+
+  @override
+  String get logSheetSomethingElse => 'Something else, off-plan';
 
   @override
   String get logMealPrivacyNote => 'Only your nutritionist sees your meal log.';
@@ -860,48 +863,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mealLoggedOffPlan => 'Off-plan meal';
-
-  @override
-  String get mealLoggedFromPlan => 'Meal from your meal plan';
-
-  @override
-  String get mealLoggedTitle => 'Meal logged successfully';
-
-  @override
-  String get mealLoggedBody => 'Today\'s log has been updated.';
-
-  @override
-  String get mealLoggedYourMeal => 'Your logged meal';
-
-  @override
-  String mealLoggedMealLine(Object plan, Object grams) {
-    return '$plan  •  $grams g';
-  }
-
-  @override
-  String get mealLoggedGoToPlan => 'Go straight to my daily plan';
-
-  @override
-  String get mealLoggedLogAnother => 'Log another meal';
-
-  @override
   String get mealLoggedInstantUpdate => 'Instant update';
 
   @override
-  String get mealLoggedDailyAdherence => 'Daily meal adherence';
-
-  @override
-  String mealLoggedSummary(Object logged, Object planned, Object percent) {
-    return 'You logged $logged of $planned ($percent%)';
-  }
-
-  @override
   String get macroCarbohydrates => 'Carbohydrates';
-
-  @override
-  String get mealLoggedRedirecting =>
-      'Taking you to your daily plan automatically...';
 
   @override
   String get guideNeedHelp =>
@@ -4036,24 +4001,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealUndo => 'Undo';
 
   @override
-  String get mealUndoFailed =>
-      'Couldn\'t undo. You can delete the meal from today\'s record.';
+  String get mealLoggedDone => 'Done';
 
   @override
-  String get logMealTabPlan => 'From my plan';
+  String get mealUndoFailed =>
+      'Couldn\'t undo. You can delete the meal from today\'s record.';
 
   @override
   String get logMealTabOffPlan => 'Off plan';
 
   @override
   String get logMealAllLogged => 'All of today\'s meals are logged.';
-
-  @override
-  String get logMealOffPlanHint =>
-      'Search for the food you ate and set how many grams. Its calories are added to today\'s record.';
-
-  @override
-  String get logMealSearchFood => 'Search for a food';
 
   @override
   String get commonIncrease => 'Increase';
@@ -4132,23 +4090,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String todayPlanKcalOfGoal(String eaten, String goal) {
     return '$eaten of $goal kcal';
-  }
-
-  @override
-  String get logSheetChangeMeal => 'Change meal';
-
-  @override
-  String get logSheetUncheckHint =>
-      'Untick what you didn\'t eat, or pick an alternative.';
-
-  @override
-  String logSheetSwapTo(String food) {
-    return 'Swap to: $food';
-  }
-
-  @override
-  String logSheetLogMeal(String meal, String kcal) {
-    return 'Log $meal · $kcal kcal';
   }
 
   @override

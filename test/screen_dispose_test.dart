@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:healthylife_ai/presentation/screens/food_search_screen.dart';
 import 'package:healthylife_ai/presentation/screens/home_dashboard_screen.dart';
-import 'package:healthylife_ai/presentation/screens/meal_log_success_screen.dart';
 import 'package:healthylife_ai/presentation/screens/new_measurement_screen.dart';
 import 'package:healthylife_ai/presentation/screens/notifications_center_screen.dart';
 import 'package:healthylife_ai/presentation/screens/plan_preparing_screen.dart';
@@ -22,7 +21,6 @@ void main() {
     'measurement entry': () => const MeasurementEntryScreen(),
     'plan preparing': () => const PlanPreparingScreen(),
     'progress': () => const ProgressScreen(),
-    'meal log success': () => const MealLogSuccessScreen(),
   };
 
   for (final entry in screens.entries) {

@@ -781,7 +781,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند تغيير اللغة، سيتم تحديث اتجاه واجهة التطبيق بالكامل تلقائياً (RTL للغة العربية و LTR للغة الإنجليزية) لضمان تجربة تصفح طبيعية ومريحة.';
 
   @override
-  String get logMealTitle => 'تسجيل وجبة';
+  String get logMealTitle => 'ماذا أكلت؟';
+
+  @override
+  String get logSheetSomethingElse => 'شيء آخر خارج الخطة';
 
   @override
   String get logMealPrivacyNote => 'سجل وجباتك يطّلع عليه أخصائيك فقط.';
@@ -847,47 +850,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mealLoggedOffPlan => 'وجبة خارج الخطة';
-
-  @override
-  String get mealLoggedFromPlan => 'وجبة من خطتك الغذائية';
-
-  @override
-  String get mealLoggedTitle => 'تم تسجيل الوجبة بنجاح';
-
-  @override
-  String get mealLoggedBody => 'تم تحديث سجل اليوم.';
-
-  @override
-  String get mealLoggedYourMeal => 'وجبتك المسجلة';
-
-  @override
-  String mealLoggedMealLine(Object plan, Object grams) {
-    return '$plan  •  $grams غرام';
-  }
-
-  @override
-  String get mealLoggedGoToPlan => 'الانتقال فوراً لخطتي اليومية';
-
-  @override
-  String get mealLoggedLogAnother => 'تسجيل وجبة أخرى';
-
-  @override
   String get mealLoggedInstantUpdate => 'تحديث فوري';
 
   @override
-  String get mealLoggedDailyAdherence => 'الالتزام بالوجبات اليومية';
-
-  @override
-  String mealLoggedSummary(Object logged, Object planned, Object percent) {
-    return 'سجّلت $logged من $planned ($percent٪)';
-  }
-
-  @override
   String get macroCarbohydrates => 'كربوهيدرات';
-
-  @override
-  String get mealLoggedRedirecting => 'جارٍ نقلك تلقائياً لخطتي اليومية...';
 
   @override
   String get guideNeedHelp =>
@@ -4028,23 +3994,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealUndo => 'تراجع';
 
   @override
-  String get mealUndoFailed => 'تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.';
+  String get mealLoggedDone => 'تم';
 
   @override
-  String get logMealTabPlan => 'من خطتي';
+  String get mealUndoFailed => 'تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.';
 
   @override
   String get logMealTabOffPlan => 'خارج الخطة';
 
   @override
   String get logMealAllLogged => 'تم تسجيل كل وجبات اليوم.';
-
-  @override
-  String get logMealOffPlanHint =>
-      'ابحث عن الطعام الذي تناولته وحدّد كميته بالغرام، وتُضاف سعراته إلى سجل اليوم.';
-
-  @override
-  String get logMealSearchFood => 'البحث عن طعام';
 
   @override
   String get commonIncrease => 'زيادة';
@@ -4123,22 +4082,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String todayPlanKcalOfGoal(String eaten, String goal) {
     return '$eaten من $goal سعرة';
-  }
-
-  @override
-  String get logSheetChangeMeal => 'تغيير الوجبة';
-
-  @override
-  String get logSheetUncheckHint => 'أزل علامة ما لم تأكله، أو اختر بديلاً.';
-
-  @override
-  String logSheetSwapTo(String food) {
-    return 'تبديل إلى: $food';
-  }
-
-  @override
-  String logSheetLogMeal(String meal, String kcal) {
-    return 'تسجيل $meal · $kcal سعرة';
   }
 
   @override
