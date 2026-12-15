@@ -240,6 +240,7 @@
   "commonGramsShortValue": "{value} g",
   "mealDetailNoAlternative": "Core item, no alternative",
   "mealDetailLogMeal": "Log {meal}",
+  "mealDetailApprovedBy": "{gender, select, unknown{A meal in your nutritionist's plan} other{A meal in {name}'s plan}}",
   "mealDetailMoreOf": "{macro} +{grams} g",
   "mealDetailLessOf": "{macro} −{grams} g",
   "mealDetailChooseOne": "Choose one item",

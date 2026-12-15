@@ -88,4 +88,15 @@ void main() {
         findsOneWidget);
     await unmount(tester);
   });
+
+  testWidgets('one line names the nutritionist whose plan this is',
+      (tester) async {
+    await open(tester);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(
+        find.text(
+            ar.mealDetailApprovedBy('female', 'د. فاطمة الزهراء عبد الرحمن')),
+        findsOneWidget);
+    await unmount(tester);
+  });
 }

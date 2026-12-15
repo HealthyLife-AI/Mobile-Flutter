@@ -985,6 +985,18 @@
       }
     }
   },
+  "mealDetailApprovedBy": "{gender, select, male{وجبة ضمن خطة أخصائي التغذية {name}} female{وجبة ضمن خطة أخصائية التغذية {name}} unknown{وجبة ضمن خطة أخصائي التغذية} other{وجبة ضمن خطة {name}}}",
+  "@mealDetailApprovedBy": {
+    "description": "Meal detail: who approved the meal. gender: male | female | other | unknown.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mealDetailMoreOf": "{macro} أكثر بـ {grams} غ",
   "@mealDetailMoreOf": {
     "description": "How an alternative differs from the planned food: more of a macro.",
