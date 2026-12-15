@@ -67,7 +67,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutConfirmMessage =>
-      'Your session on this device will end securely once your latest measurements and logs have synced.';
+      'We\'ll sign you out of this device once your latest logs and measurements have synced.';
 
   @override
   String get commonLogout => 'Log out';
@@ -115,7 +115,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutCertifiedRegulations => 'Policies and terms';
 
   @override
-  String get aboutSessionAccountTitle => 'Session & account';
+  String get aboutSessionAccountTitle => 'Your account';
 
   @override
   String aboutCopyright(String year) {
@@ -176,7 +176,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutLogoutNote =>
-      'Your session will end securely. Your logs and measurements stay saved in your account.';
+      'Your logs and measurements stay saved in your account.';
 
   @override
   String get achievementsTitle => 'Your achievements';
@@ -306,7 +306,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyLogFlexibilityNote =>
-      'Flexibility is a core part of lasting success. Logging honestly every day is the most important step in caring for yourself.';
+      'Log what you ate as it was. That\'s what helps your nutritionist.';
 
   @override
   String get dailyLogNoMealsYet => 'No meals logged yet';
@@ -332,7 +332,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorStateDataSafeBody =>
-      'Your meal logs, calorie tracking and vital history are unaffected and safely saved in the cloud.';
+      'Your logs and measurements are saved. Nothing was lost.';
 
   @override
   String get errorStateTipsTitle => 'Quick troubleshooting tips';
@@ -376,8 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get firstMeasurementBaselineSaved =>
-      'Your starting point has been saved to your health record.';
+  String get firstMeasurementBaselineSaved => 'Your starting point is saved.';
 
   @override
   String get firstMeasurementJourneyNote =>
@@ -478,13 +477,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Terms of service & privacy policy for health data';
 
   @override
-  String get foodSearchFilterFruitVeg => 'Fruits & vegetables';
+  String get foodSearchFilterFruitVeg => 'Fruit';
 
   @override
-  String get foodSearchFilterCarbsGrains => 'Starches & grains';
+  String get foodSearchFilterCarbsGrains => 'Grains';
 
   @override
-  String get foodSearchFilterProteins => 'Proteins';
+  String get foodSearchFilterProteins => 'Protein';
 
   @override
   String get foodSearchAteOffPlan => 'Add something else';
@@ -504,7 +503,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get foodSearchHint => 'Search by Arabic or English name';
+  String get foodSearchHint => 'Search foods';
 
   @override
   String get foodSearchClear => 'Clear search';
@@ -530,33 +529,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try another word, or request the item to be added below';
 
   @override
-  String get foodSearchNotFound => 'Can\'t find what you\'re looking for?';
+  String get foodSearchNotFound => 'Can\'t find it? Request it';
 
   @override
   String get foodAllergyCheckUnavailable =>
       'Allergy warnings are off right now: your health profile could not be read.';
 
   @override
-  String foodSearchSpecialistWaiting(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'unknown': 'Your nutritionist is here for you',
-        'other': 'Your nutritionist, $name, is here for you',
-      },
-    );
-    return '$_temp0';
-  }
+  String get foodSearchSendItemNote => 'Send the food\'s name or photo.';
 
   @override
-  String get foodSearchSendItemNote =>
-      'You can send the item\'s name or photo to your specialist so it\'s added to your database right away, or estimate its main ingredients without losing track of your goals.';
+  String get foodSearchRequestViaWhatsApp => 'Send on WhatsApp';
 
   @override
-  String get foodSearchRequestViaWhatsApp => 'Request a new item via WhatsApp';
-
-  @override
-  String get foodSearchManualEstimate => 'Estimate calories manually (quick)';
+  String get foodSearchManualEstimate => 'Enter calories yourself';
 
   @override
   String get foodSearchManualEstimateName => 'Manual estimate';
@@ -665,7 +651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthRecordAllergies => 'Allergies & restrictions';
 
   @override
-  String get healthRecordCurrentGoal => 'Current strategic health goal';
+  String get healthRecordCurrentGoal => 'Your goal';
 
   @override
   String get healthRecordMedications =>
@@ -697,7 +683,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeSyncedItems(Object count) {
-    return '$count items synced successfully';
+    return '$count items synced';
   }
 
   @override
@@ -722,32 +708,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeDailyMealPath => 'Daily meal path';
-
-  @override
   String homeMealsLogged(Object logged, Object total) {
     return '$logged of $total meals logged';
-  }
-
-  @override
-  String get homeMealSchedule => 'Meal schedule';
-
-  @override
-  String homeTargetKcal(Object value) {
-    return '$value kcal target';
   }
 
   @override
   String get homeAwaitingSync => 'Awaiting sync';
 
   @override
-  String get homeAwaitingLog => 'Awaiting log';
-
-  @override
   String get homeLogged => 'Logged';
-
-  @override
-  String get homeAlternativeAvailable => 'Alternative available';
 
   @override
   String commonCaloriesValue(Object value) {
@@ -755,11 +724,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeCompletedOnTime => 'Completed on time';
-
-  @override
-  String get homeHydrationTip =>
-      'Drinking two glasses of water before a meal may help you feel full. Keep following your plan, one step at a time.';
+  String get homeHydrationTip => 'Drink two glasses of water before a meal.';
 
   @override
   String get languageTitle => 'Language';
@@ -786,11 +751,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageCurrentBadge => 'Current language';
 
   @override
-  String get languageEffectTitle => 'How the change affects your experience';
+  String get languageEffectTitle => 'What changes?';
 
   @override
-  String get languageEffectBody =>
-      'When you change the language, the whole app\'s layout direction updates automatically (RTL for Arabic and LTR for English) for a natural, comfortable browsing experience.';
+  String get languageEffectBody => 'The app\'s language and direction change.';
 
   @override
   String get logMealTitle => 'What did you eat?';
@@ -817,9 +781,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String commonGramsShortValue(Object value) {
     return '$value g';
   }
-
-  @override
-  String get mealDetailNoAlternative => 'Core item, no alternative';
 
   @override
   String mealDetailLogMeal(String meal) {
@@ -849,10 +810,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mealDetailChooseOne => 'Choose one item';
-
-  @override
-  String get mealDetailOriginalItem => 'Original scheduled item';
+  String get mealDetailOriginalItem => 'Your plan';
 
   @override
   String mealDetailReplaces(Object item) {
@@ -874,7 +832,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideIntro =>
-      'The following illustrations show exactly where to place the measuring tape, so you get accurate, consistent readings that help your specialist.';
+      'The pictures show where to place the tape, so your readings are accurate.';
 
   @override
   String get guideGeneralTips =>
@@ -1163,7 +1121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationSettingsPermissionOff =>
-      'Notification permission for HealthyLife has been turned off in your device settings. To receive reminders and follow your meal plan, please turn them on in system settings.';
+      'Notifications are off in your phone\'s settings. Turn them on there to get reminders.';
 
   @override
   String get notificationSettingsOpenPhoneSettings => 'Open phone settings';
@@ -1395,7 +1353,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingNotificationsIntro =>
-      'Turn on notifications to receive personalized meal reminders and specialist alerts that follow your commitment step by step, smoothly.';
+      'Turn on notifications to get meal reminders and notes from your nutritionist.';
 
   @override
   String get onboardingNotificationsMealReminders =>
@@ -1487,11 +1445,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordErrorDigit => 'Add at least one number';
 
   @override
-  String get passwordErrorMismatch =>
-      'Confirm your new password so that it matches exactly';
+  String get passwordErrorMismatch => 'The passwords don\'t match';
 
   @override
-  String get passwordSaved => 'Password saved successfully';
+  String get passwordSaved => 'Password saved';
 
   @override
   String get passwordTitle => 'Password';
@@ -1519,7 +1476,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordLogoutOthersNote =>
-      'After you change your password, you\'ll be logged out of your other devices automatically to protect your account.';
+      'After you change your password, we\'ll sign you out of your other devices.';
 
   @override
   String get passwordProtectionTitle => 'Account & health data protection';
@@ -1565,7 +1522,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planPreparingTeamAvailable =>
-      'Our team and your specialist are available to help right away';
+      'Our team and your nutritionist are here to help';
 
   @override
   String get planPreparingContactWhatsApp =>
@@ -1585,9 +1542,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planPreparingAdvanced => 'Advanced personalization';
-
-  @override
-  String get commonEnabled => 'Enabled';
 
   @override
   String get profileMeasurementsSubtitle =>
@@ -1800,7 +1754,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String quantityKcalPerGrams(Object kcal, Object grams) {
-    return '$kcal kcal per $grams g';
+    return '$kcal kcal / $grams g';
   }
 
   @override
@@ -1809,7 +1763,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get quantityGramsUnit => 'grams (g)';
+  String get quantityGramsUnit => 'g';
 
   @override
   String quantityStepAdd(String value) {
@@ -1998,16 +1952,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockedContactSpecialist => 'Contact your specialist';
 
   @override
-  String get mealCardLogged => 'Meal logged';
+  String get mealCardLogged => 'Logged';
 
   @override
-  String get mealCardNextCurrent => 'Next / current meal';
+  String get mealCardNextCurrent => 'Up next';
 
   @override
-  String get mealCardScheduledLater => 'Scheduled for later';
+  String get mealCardScheduledLater => 'Later';
 
   @override
-  String get mealCardLogNow => 'Log this meal now';
+  String get mealCardLogNow => 'Log';
 
   @override
   String get offlineBannerSyncing => 'Syncing your data...';
@@ -2016,8 +1970,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBannerOffline => 'You\'re offline right now';
 
   @override
-  String get offlineBannerUpdating =>
-      'Your records are being updated with the server now';
+  String get offlineBannerUpdating => 'Updating your records';
 
   @override
   String get offlineBannerSavedLocally =>
@@ -2047,7 +2000,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlinePanelNotes => 'Jot down notes and quick meals';
 
   @override
-  String get offlinePanelNotesDesc => 'Queued for instant sync later';
+  String get offlinePanelNotesDesc => 'Sent when you\'re back online';
 
   @override
   String get offlinePanelPrivacy => 'Privacy protection and local encryption';
@@ -2102,45 +2055,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get substitutionCoreNoAlternative => 'Core item, no alternative';
 
   @override
-  String dailyLogMealsCount(num count, String countText) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countText meals',
-      one: '1 meal',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String foodSearchFoodsCount(num count, String countText) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$countText foods',
       one: '1 food',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mealLoggedCountdown(num count, String countText) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countText seconds',
-      one: '1 second',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mealLoggedMealsCount(num count, String countText) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countText meals',
-      one: '1 meal',
     );
     return '$_temp0';
   }
@@ -2242,8 +2162,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ask your specialist to reset your password. They will send you a new username and password on WhatsApp.';
 
   @override
-  String get sessionEndedMessage =>
-      'Your session has ended. Please sign in again.';
+  String get sessionEndedMessage => 'Your session has ended. Sign in again.';
 
   @override
   String get passwordRuleLowercase => 'At least one lowercase letter (a–z)';
@@ -3234,9 +3153,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todayTitle => 'Your day today';
-
-  @override
   String get reminderActionMeasure => 'Log now';
 
   @override
@@ -4064,7 +3980,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayPlanTitle => 'Today\'s plan';
 
   @override
-  String get todayPlanKcalToday => 'kcal today';
+  String get todayPlanKcalToday => 'kcal';
 
   @override
   String todayPlanLoggedAt(String time) {
@@ -4072,7 +3988,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todayPlanDeleteLog => 'Delete this log';
+  String get todayPlanDeleteLog => 'Delete';
 
   @override
   String get todayPlanViewOnly =>

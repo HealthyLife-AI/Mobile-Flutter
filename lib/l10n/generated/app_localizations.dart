@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// UI text in core/navigation/logout_flow.dart
   ///
   /// In ar, this message translates to:
-  /// **'سيتم إنهاء الجلسة بأمان من هذا الجهاز بعد التأكد من مزامنة قياساتك وسجلاتك الأخيرة.'**
+  /// **'سنُخرجك من هذا الجهاز بعد مزامنة آخر سجلاتك وقياساتك.'**
   String get logoutConfirmMessage;
 
   /// UI text in core/navigation/logout_flow.dart
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/about_app_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'منطقة الجلسة والحساب'**
+  /// **'حسابك'**
   String get aboutSessionAccountTitle;
 
   /// Copyright line on the about screen, the same as the dashboard; {year} is the current year.
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/about_app_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'سيتم إنهاء جلستك بأمان، وتبقى سجلاتك وقياساتك محفوظة في حسابك.'**
+  /// **'تبقى سجلاتك وقياساتك محفوظة في حسابك.'**
   String get aboutLogoutNote;
 
   /// UI text in presentation/screens/achievements_screen.dart
@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/daily_log_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'المرونة جزء أساسي من النجاح المستدام. تدوينك اليومي بصدق هو الخطوة الأهم لدعم رعايتك الذاتية.'**
+  /// **'سجّل ما أكلته كما هو؛ هذا ما يساعد أخصائيك.'**
   String get dailyLogFlexibilityNote;
 
   /// UI text in presentation/screens/daily_log_screen.dart
@@ -665,7 +665,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/error_state_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'سجلات الوجبات، تتبع السعرات، وتاريخك الحيوي لم تتأثر إطلاقاً ومحفوظة سحابياً بنجاح.'**
+  /// **'سجلاتك وقياساتك محفوظة، ولم يتأثر شيء منها.'**
   String get errorStateDataSafeBody;
 
   /// UI text in presentation/screens/error_state_screen.dart
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/first_measurement_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تم توثيق نقطة البداية بنجاح في ملفك الصحي.'**
+  /// **'حُفظت نقطة البداية في ملفك.'**
   String get firstMeasurementBaselineSaved;
 
   /// UI text in presentation/screens/first_measurement_screen.dart
@@ -917,19 +917,19 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'فواكه وخضار'**
+  /// **'فواكه'**
   String get foodSearchFilterFruitVeg;
 
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'نشويات وحبوب'**
+  /// **'نشويات'**
   String get foodSearchFilterCarbsGrains;
 
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'بروتينات'**
+  /// **'بروتين'**
   String get foodSearchFilterProteins;
 
   /// UI text in presentation/screens/food_search_screen.dart
@@ -965,7 +965,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'ابحث بالاسم العربي أو الإنجليزي'**
+  /// **'ابحث عن طعام'**
   String get foodSearchHint;
 
   /// UI text in presentation/screens/food_search_screen.dart
@@ -1007,7 +1007,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'لم تجد ما تبحث عنه؟'**
+  /// **'لم تجد الطعام؟ اطلب إضافته'**
   String get foodSearchNotFound;
 
   /// UI text in presentation/screens/food_search_screen.dart
@@ -1016,28 +1016,22 @@ abstract class AppLocalizations {
   /// **'تنبيهات الحساسية متوقفة الآن: تعذّرت قراءة ملفك الصحي.'**
   String get foodAllergyCheckUnavailable;
 
-  /// Food search help card. gender: male | female | other | unknown (profile not loaded).
-  ///
-  /// In ar, this message translates to:
-  /// **'{gender, select, male{أخصائي التغذية {name} بانتظارك} female{أخصائية التغذية {name} بانتظارك} unknown{أخصائي التغذية بانتظارك} other{{name} بانتظارك}}'**
-  String foodSearchSpecialistWaiting(String gender, String name);
-
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'يمكنك إرسال اسم الصنف أو صورته لأخصائي التغذية ليضيفه إلى قاعدة بياناتك فوراً، أو ليقدّر مكوناته الأساسية دون انقطاع عن أهدافك.'**
+  /// **'أرسل اسم الطعام أو صورته.'**
   String get foodSearchSendItemNote;
 
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'طلب إضافة صنف جديد عبر واتساب'**
+  /// **'أرسل عبر واتساب'**
   String get foodSearchRequestViaWhatsApp;
 
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تقدير السعرات يدوياً (سريع)'**
+  /// **'أدخل السعرات يدوياً'**
   String get foodSearchManualEstimate;
 
   /// UI text in presentation/screens/food_search_screen.dart
@@ -1229,7 +1223,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/health_record_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'الهدف الصحي الاستراتيجي الحالي'**
+  /// **'هدفك الآن'**
   String get healthRecordCurrentGoal;
 
   /// UI text in presentation/screens/health_record_screen.dart
@@ -1283,7 +1277,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تمت مزامنة {count} عنصر بنجاح'**
+  /// **'تمت مزامنة {count} عنصر'**
   String homeSyncedItems(Object count);
 
   /// UI text in presentation/screens/home_dashboard_screen.dart
@@ -1313,26 +1307,8 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'المسار اليومي للوجبات'**
-  String get homeDailyMealPath;
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'{logged} من {total} وجبات مسجلة'**
   String homeMealsLogged(Object logged, Object total);
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'جدول الوجبات'**
-  String get homeMealSchedule;
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{value} سعرة مستهدفة'**
-  String homeTargetKcal(Object value);
 
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
@@ -1343,20 +1319,8 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'بانتظار التسجيل'**
-  String get homeAwaitingLog;
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'تم التسجيل'**
   String get homeLogged;
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'بديل متاح'**
-  String get homeAlternativeAvailable;
 
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
@@ -1367,13 +1331,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/home_dashboard_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'مكتمل في الموعد'**
-  String get homeCompletedOnTime;
-
-  /// UI text in presentation/screens/home_dashboard_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'شرب كوبين من الماء قبل الوجبة قد يساعد على الشعور بالشبع، والاستمرار على الخطة خطوة بعد خطوة.'**
+  /// **'اشرب كوبين من الماء قبل الوجبة.'**
   String get homeHydrationTip;
 
   /// UI text in presentation/screens/language_settings_screen.dart
@@ -1421,13 +1379,13 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/language_settings_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تأثير التغيير على تجربة الاستخدام'**
+  /// **'ماذا يتغير؟'**
   String get languageEffectTitle;
 
   /// UI text in presentation/screens/language_settings_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'عند تغيير اللغة، سيتم تحديث اتجاه واجهة التطبيق بالكامل تلقائياً (RTL للغة العربية و LTR للغة الإنجليزية) لضمان تجربة تصفح طبيعية ومريحة.'**
+  /// **'تتغير لغة التطبيق واتجاهه.'**
   String get languageEffectBody;
 
   /// UI text in presentation/screens/log_meal_intro_screen.dart
@@ -1478,12 +1436,6 @@ abstract class AppLocalizations {
   /// **'{value} غ'**
   String commonGramsShortValue(Object value);
 
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'صنف أساسي بدون بديل'**
-  String get mealDetailNoAlternative;
-
   /// The log button under a meal's choices, e.g. «سجّل الغداء».
   ///
   /// In ar, this message translates to:
@@ -1511,13 +1463,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/meal_detail_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'اختر صنفاً واحداً'**
-  String get mealDetailChooseOne;
-
-  /// UI text in presentation/screens/meal_detail_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'الصنف المجدول الأصلي'**
+  /// **'من خطتك'**
   String get mealDetailOriginalItem;
 
   /// UI text in presentation/screens/meal_detail_screen.dart
@@ -1553,7 +1499,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/measurement_guide_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'الرسوم التوضيحية التالية توضح بدقة المكان الصحيح لوضع شريط القياس لضمان الحصول على قراءات دقيقة ومتسقة تساعد أخصائي التغذية.'**
+  /// **'تبيّن الرسوم أين تضع شريط القياس لتكون قراءاتك دقيقة.'**
   String get guideIntro;
 
   /// UI text in presentation/screens/measurement_guide_screen.dart
@@ -2021,7 +1967,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/notification_settings_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تم إيقاف صلاحية الإشعارات لتطبيق HealthyLife من إعدادات جهازك. لتلقي التذكيرات ومتابعة خطتك الغذائية، يرجى تفعيلها من إعدادات النظام.'**
+  /// **'الإشعارات متوقفة من إعدادات جهازك. فعّلها من الإعدادات لتصلك التذكيرات.'**
   String get notificationSettingsPermissionOff;
 
   /// UI text in presentation/screens/notification_settings_screen.dart
@@ -2423,7 +2369,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/onboarding_notifications_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'فعّل الإشعارات لتصلك تذكيرات الوجبات المخصصة، وتنبيهات الأخصائي لمتابعة التزامك أولاً بأول وبكل سلاسة.'**
+  /// **'فعّل الإشعارات لتصلك تذكيرات الوجبات وملاحظات أخصائيك.'**
   String get onboardingNotificationsIntro;
 
   /// UI text in presentation/screens/onboarding_notifications_screen.dart
@@ -2579,13 +2525,13 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/password_settings_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'أكدي كلمة المرور الجديدة بشكل مطابق'**
+  /// **'كلمتا المرور غير متطابقتين'**
   String get passwordErrorMismatch;
 
   /// UI text in presentation/screens/password_settings_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تم حفظ كلمة المرور بنجاح'**
+  /// **'حُفظت كلمة المرور'**
   String get passwordSaved;
 
   /// UI text in presentation/screens/password_settings_screen.dart
@@ -2639,7 +2585,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/password_settings_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'بعد تغيير كلمة المرور بنجاح، سيتم تسجيل خروجك من الأجهزة الأخرى تلقائياً لحماية حسابك.'**
+  /// **'بعد تغيير كلمة المرور، سنُخرجك من أجهزتك الأخرى.'**
   String get passwordLogoutOthersNote;
 
   /// UI text in presentation/screens/password_settings_screen.dart
@@ -2723,7 +2669,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/plan_preparing_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'فريقنا وأخصائي التغذية متاحون للمساعدة الفورية'**
+  /// **'فريقنا وأخصائي التغذية هنا للمساعدة'**
   String get planPreparingTeamAvailable;
 
   /// UI text in presentation/screens/plan_preparing_screen.dart
@@ -2743,12 +2689,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تخصيص متقدم'**
   String get planPreparingAdvanced;
-
-  /// UI text in presentation/screens/plan_preparing_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'مفعّل'**
-  String get commonEnabled;
 
   /// UI text in presentation/screens/profile_screen.dart
   ///
@@ -3095,7 +3035,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/quantity_selector_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'{kcal} سعرة حرارية لكل {grams} غرام'**
+  /// **'{kcal} سعرة / {grams} غ'**
   String quantityKcalPerGrams(Object kcal, Object grams);
 
   /// UI text in presentation/screens/quantity_selector_screen.dart
@@ -3107,7 +3047,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/quantity_selector_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'غرام (g)'**
+  /// **'غ'**
   String get quantityGramsUnit;
 
   /// Floating badge after tapping + on the grams stepper. The Arabic order renders as +10 in RTL.
@@ -3455,25 +3395,25 @@ abstract class AppLocalizations {
   /// UI text in presentation/widgets/meal_card.dart
   ///
   /// In ar, this message translates to:
-  /// **'تم تسجيل الوجبة'**
+  /// **'سُجّلت'**
   String get mealCardLogged;
 
   /// UI text in presentation/widgets/meal_card.dart
   ///
   /// In ar, this message translates to:
-  /// **'الوجبة القادمة / الحالية'**
+  /// **'التالي'**
   String get mealCardNextCurrent;
 
   /// UI text in presentation/widgets/meal_card.dart
   ///
   /// In ar, this message translates to:
-  /// **'مجدولة لاحقاً'**
+  /// **'لاحقاً'**
   String get mealCardScheduledLater;
 
   /// UI text in presentation/widgets/meal_card.dart
   ///
   /// In ar, this message translates to:
-  /// **'سجّل هذه الوجبة الآن'**
+  /// **'سجّل'**
   String get mealCardLogNow;
 
   /// UI text in presentation/widgets/offline_banner.dart
@@ -3491,7 +3431,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/widgets/offline_banner.dart
   ///
   /// In ar, this message translates to:
-  /// **'يتم تحديث سجلاتك مع الخادم الآن'**
+  /// **'نحدّث سجلاتك الآن'**
   String get offlineBannerUpdating;
 
   /// UI text in presentation/widgets/offline_banner.dart
@@ -3539,7 +3479,7 @@ abstract class AppLocalizations {
   /// UI text in presentation/widgets/offline_capability_panel.dart
   ///
   /// In ar, this message translates to:
-  /// **'تُدرج في قائمة الانتظار للمزامنة الفورية لاحقاً'**
+  /// **'تُرسل عند عودة الاتصال'**
   String get offlinePanelNotesDesc;
 
   /// UI text in presentation/widgets/offline_capability_panel.dart
@@ -3632,29 +3572,11 @@ abstract class AppLocalizations {
   /// **'صنف أساسي، بدون بديل'**
   String get substitutionCoreNoAlternative;
 
-  /// UI text in presentation/screens/daily_log_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{count, plural, =1{وجبة واحدة} =2{وجبتان} other{{countText} وجبات}}'**
-  String dailyLogMealsCount(num count, String countText);
-
   /// UI text in presentation/screens/food_search_screen.dart
   ///
   /// In ar, this message translates to:
   /// **'{count, plural, =1{طعام واحد} =2{طعامان} few{{countText} أطعمة} other{{countText} طعاماً}}'**
   String foodSearchFoodsCount(num count, String countText);
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{count, plural, =1{ثانية واحدة} =2{ثانيتان} other{{countText} ثوانٍ}}'**
-  String mealLoggedCountdown(num count, String countText);
-
-  /// UI text in presentation/screens/meal_log_success_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'{count, plural, =1{وجبة واحدة} =2{وجبتين} other{{countText} وجبات}}'**
-  String mealLoggedMealsCount(num count, String countText);
 
   /// UI text in presentation/screens/notifications_center_screen.dart
   ///
@@ -3773,7 +3695,7 @@ abstract class AppLocalizations {
   /// No description provided for @sessionEndedMessage.
   ///
   /// In ar, this message translates to:
-  /// **'انتهت جلستك. يرجى تسجيل الدخول مجددًا.'**
+  /// **'انتهت جلستك. سجّل الدخول مجدداً.'**
   String get sessionEndedMessage;
 
   /// No description provided for @passwordRuleLowercase.
@@ -5387,12 +5309,6 @@ abstract class AppLocalizations {
   /// Patient app design spec
   ///
   /// In ar, this message translates to:
-  /// **'يومك اليوم'**
-  String get todayTitle;
-
-  /// Patient app design spec
-  ///
-  /// In ar, this message translates to:
   /// **'سجّل الآن'**
   String get reminderActionMeasure;
 
@@ -6893,19 +6809,19 @@ abstract class AppLocalizations {
   /// Plan tab: today's plan.
   ///
   /// In ar, this message translates to:
-  /// **'سعرة حرارية اليوم'**
+  /// **'سعرة'**
   String get todayPlanKcalToday;
 
   /// Plan tab: today's plan.
   ///
   /// In ar, this message translates to:
-  /// **'تم التسجيل {time}'**
+  /// **'سُجّلت {time}'**
   String todayPlanLoggedAt(String time);
 
   /// Plan tab: today's plan.
   ///
   /// In ar, this message translates to:
-  /// **'حذف التسجيل'**
+  /// **'احذف'**
   String get todayPlanDeleteLog;
 
   /// Plan tab: today's plan.

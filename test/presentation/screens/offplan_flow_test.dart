@@ -35,6 +35,8 @@ void main() {
     expect(find.text('اختر الطعام، ثم حدّد الكمية.'), findsOneWidget);
     expect(find.text('لا داعي للقلق، نحن معك'), findsNothing);
     expect(find.text('أكلت شيئاً آخر'), findsOneWidget);
+    // The request card asks; it does not say who is waiting.
+    expect(find.textContaining('بانتظارك'), findsNothing);
     await unmount(tester);
   });
 

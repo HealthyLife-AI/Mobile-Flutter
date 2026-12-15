@@ -66,7 +66,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoutConfirmMessage =>
-      'سيتم إنهاء الجلسة بأمان من هذا الجهاز بعد التأكد من مزامنة قياساتك وسجلاتك الأخيرة.';
+      'سنُخرجك من هذا الجهاز بعد مزامنة آخر سجلاتك وقياساتك.';
 
   @override
   String get commonLogout => 'تسجيل الخروج';
@@ -114,7 +114,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutCertifiedRegulations => 'السياسات والشروط';
 
   @override
-  String get aboutSessionAccountTitle => 'منطقة الجلسة والحساب';
+  String get aboutSessionAccountTitle => 'حسابك';
 
   @override
   String aboutCopyright(String year) {
@@ -173,8 +173,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'الاتصال بين التطبيق وخوادمنا مشفّر، ونأخذ نسخة احتياطية مشفّرة يوميًا.';
 
   @override
-  String get aboutLogoutNote =>
-      'سيتم إنهاء جلستك بأمان، وتبقى سجلاتك وقياساتك محفوظة في حسابك.';
+  String get aboutLogoutNote => 'تبقى سجلاتك وقياساتك محفوظة في حسابك.';
 
   @override
   String get achievementsTitle => 'إنجازاتك';
@@ -299,7 +298,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyLogFlexibilityNote =>
-      'المرونة جزء أساسي من النجاح المستدام. تدوينك اليومي بصدق هو الخطوة الأهم لدعم رعايتك الذاتية.';
+      'سجّل ما أكلته كما هو؛ هذا ما يساعد أخصائيك.';
 
   @override
   String get dailyLogNoMealsYet => 'لم تُسجّل أي وجبة بعد';
@@ -325,7 +324,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorStateDataSafeBody =>
-      'سجلات الوجبات، تتبع السعرات، وتاريخك الحيوي لم تتأثر إطلاقاً ومحفوظة سحابياً بنجاح.';
+      'سجلاتك وقياساتك محفوظة، ولم يتأثر شيء منها.';
 
   @override
   String get errorStateTipsTitle => 'إرشادات سريعة للحل';
@@ -368,8 +367,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get firstMeasurementBaselineSaved =>
-      'تم توثيق نقطة البداية بنجاح في ملفك الصحي.';
+  String get firstMeasurementBaselineSaved => 'حُفظت نقطة البداية في ملفك.';
 
   @override
   String get firstMeasurementJourneyNote =>
@@ -465,13 +463,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get followUpTerms => 'شروط الخدمة وسياسة الخصوصية للبيانات الصحية';
 
   @override
-  String get foodSearchFilterFruitVeg => 'فواكه وخضار';
+  String get foodSearchFilterFruitVeg => 'فواكه';
 
   @override
-  String get foodSearchFilterCarbsGrains => 'نشويات وحبوب';
+  String get foodSearchFilterCarbsGrains => 'نشويات';
 
   @override
-  String get foodSearchFilterProteins => 'بروتينات';
+  String get foodSearchFilterProteins => 'بروتين';
 
   @override
   String get foodSearchAteOffPlan => 'أكلت شيئاً آخر';
@@ -491,7 +489,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodSearchHint => 'ابحث بالاسم العربي أو الإنجليزي';
+  String get foodSearchHint => 'ابحث عن طعام';
 
   @override
   String get foodSearchClear => 'مسح البحث';
@@ -517,35 +515,20 @@ class AppLocalizationsAr extends AppLocalizations {
       'جرّب كلمة أخرى أو اطلب إضافة الصنف من الأسفل';
 
   @override
-  String get foodSearchNotFound => 'لم تجد ما تبحث عنه؟';
+  String get foodSearchNotFound => 'لم تجد الطعام؟ اطلب إضافته';
 
   @override
   String get foodAllergyCheckUnavailable =>
       'تنبيهات الحساسية متوقفة الآن: تعذّرت قراءة ملفك الصحي.';
 
   @override
-  String foodSearchSpecialistWaiting(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'male': 'أخصائي التغذية $name بانتظارك',
-        'female': 'أخصائية التغذية $name بانتظارك',
-        'unknown': 'أخصائي التغذية بانتظارك',
-        'other': '$name بانتظارك',
-      },
-    );
-    return '$_temp0';
-  }
+  String get foodSearchSendItemNote => 'أرسل اسم الطعام أو صورته.';
 
   @override
-  String get foodSearchSendItemNote =>
-      'يمكنك إرسال اسم الصنف أو صورته لأخصائي التغذية ليضيفه إلى قاعدة بياناتك فوراً، أو ليقدّر مكوناته الأساسية دون انقطاع عن أهدافك.';
+  String get foodSearchRequestViaWhatsApp => 'أرسل عبر واتساب';
 
   @override
-  String get foodSearchRequestViaWhatsApp => 'طلب إضافة صنف جديد عبر واتساب';
-
-  @override
-  String get foodSearchManualEstimate => 'تقدير السعرات يدوياً (سريع)';
+  String get foodSearchManualEstimate => 'أدخل السعرات يدوياً';
 
   @override
   String get foodSearchManualEstimateName => 'تقدير يدوي';
@@ -651,7 +634,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get healthRecordAllergies => 'الحساسية والموانع';
 
   @override
-  String get healthRecordCurrentGoal => 'الهدف الصحي الاستراتيجي الحالي';
+  String get healthRecordCurrentGoal => 'هدفك الآن';
 
   @override
   String get healthRecordMedications => 'الأدوية والمكملات اليومية المسجّلة';
@@ -682,7 +665,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeSyncedItems(Object count) {
-    return 'تمت مزامنة $count عنصر بنجاح';
+    return 'تمت مزامنة $count عنصر';
   }
 
   @override
@@ -707,32 +690,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeDailyMealPath => 'المسار اليومي للوجبات';
-
-  @override
   String homeMealsLogged(Object logged, Object total) {
     return '$logged من $total وجبات مسجلة';
-  }
-
-  @override
-  String get homeMealSchedule => 'جدول الوجبات';
-
-  @override
-  String homeTargetKcal(Object value) {
-    return '$value سعرة مستهدفة';
   }
 
   @override
   String get homeAwaitingSync => 'بانتظار المزامنة';
 
   @override
-  String get homeAwaitingLog => 'بانتظار التسجيل';
-
-  @override
   String get homeLogged => 'تم التسجيل';
-
-  @override
-  String get homeAlternativeAvailable => 'بديل متاح';
 
   @override
   String commonCaloriesValue(Object value) {
@@ -740,11 +706,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeCompletedOnTime => 'مكتمل في الموعد';
-
-  @override
-  String get homeHydrationTip =>
-      'شرب كوبين من الماء قبل الوجبة قد يساعد على الشعور بالشبع، والاستمرار على الخطة خطوة بعد خطوة.';
+  String get homeHydrationTip => 'اشرب كوبين من الماء قبل الوجبة.';
 
   @override
   String get languageTitle => 'اللغة';
@@ -771,11 +733,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageCurrentBadge => 'اللغة الحالية';
 
   @override
-  String get languageEffectTitle => 'تأثير التغيير على تجربة الاستخدام';
+  String get languageEffectTitle => 'ماذا يتغير؟';
 
   @override
-  String get languageEffectBody =>
-      'عند تغيير اللغة، سيتم تحديث اتجاه واجهة التطبيق بالكامل تلقائياً (RTL للغة العربية و LTR للغة الإنجليزية) لضمان تجربة تصفح طبيعية ومريحة.';
+  String get languageEffectBody => 'تتغير لغة التطبيق واتجاهه.';
 
   @override
   String get logMealTitle => 'ماذا أكلت؟';
@@ -802,9 +763,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String commonGramsShortValue(Object value) {
     return '$value غ';
   }
-
-  @override
-  String get mealDetailNoAlternative => 'صنف أساسي بدون بديل';
 
   @override
   String mealDetailLogMeal(String meal) {
@@ -836,10 +794,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mealDetailChooseOne => 'اختر صنفاً واحداً';
-
-  @override
-  String get mealDetailOriginalItem => 'الصنف المجدول الأصلي';
+  String get mealDetailOriginalItem => 'من خطتك';
 
   @override
   String mealDetailReplaces(Object item) {
@@ -861,7 +816,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideIntro =>
-      'الرسوم التوضيحية التالية توضح بدقة المكان الصحيح لوضع شريط القياس لضمان الحصول على قراءات دقيقة ومتسقة تساعد أخصائي التغذية.';
+      'تبيّن الرسوم أين تضع شريط القياس لتكون قراءاتك دقيقة.';
 
   @override
   String get guideGeneralTips =>
@@ -1148,7 +1103,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationSettingsPermissionOff =>
-      'تم إيقاف صلاحية الإشعارات لتطبيق HealthyLife من إعدادات جهازك. لتلقي التذكيرات ومتابعة خطتك الغذائية، يرجى تفعيلها من إعدادات النظام.';
+      'الإشعارات متوقفة من إعدادات جهازك. فعّلها من الإعدادات لتصلك التذكيرات.';
 
   @override
   String get notificationSettingsOpenPhoneSettings => 'فتح إعدادات الهاتف';
@@ -1378,7 +1333,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingNotificationsIntro =>
-      'فعّل الإشعارات لتصلك تذكيرات الوجبات المخصصة، وتنبيهات الأخصائي لمتابعة التزامك أولاً بأول وبكل سلاسة.';
+      'فعّل الإشعارات لتصلك تذكيرات الوجبات وملاحظات أخصائيك.';
 
   @override
   String get onboardingNotificationsMealReminders =>
@@ -1468,10 +1423,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordErrorDigit => 'أضف رقمًا واحدًا على الأقل';
 
   @override
-  String get passwordErrorMismatch => 'أكدي كلمة المرور الجديدة بشكل مطابق';
+  String get passwordErrorMismatch => 'كلمتا المرور غير متطابقتين';
 
   @override
-  String get passwordSaved => 'تم حفظ كلمة المرور بنجاح';
+  String get passwordSaved => 'حُفظت كلمة المرور';
 
   @override
   String get passwordTitle => 'كلمة المرور';
@@ -1499,7 +1454,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passwordLogoutOthersNote =>
-      'بعد تغيير كلمة المرور بنجاح، سيتم تسجيل خروجك من الأجهزة الأخرى تلقائياً لحماية حسابك.';
+      'بعد تغيير كلمة المرور، سنُخرجك من أجهزتك الأخرى.';
 
   @override
   String get passwordProtectionTitle => 'حماية الحساب والبيانات الصحية';
@@ -1544,7 +1499,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planPreparingTeamAvailable =>
-      'فريقنا وأخصائي التغذية متاحون للمساعدة الفورية';
+      'فريقنا وأخصائي التغذية هنا للمساعدة';
 
   @override
   String get planPreparingContactWhatsApp =>
@@ -1564,9 +1519,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planPreparingAdvanced => 'تخصيص متقدم';
-
-  @override
-  String get commonEnabled => 'مفعّل';
 
   @override
   String get profileMeasurementsSubtitle => 'سجّل قياساتك وتابع مسار تغيّرك';
@@ -1781,7 +1733,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String quantityKcalPerGrams(Object kcal, Object grams) {
-    return '$kcal سعرة حرارية لكل $grams غرام';
+    return '$kcal سعرة / $grams غ';
   }
 
   @override
@@ -1790,7 +1742,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get quantityGramsUnit => 'غرام (g)';
+  String get quantityGramsUnit => 'غ';
 
   @override
   String quantityStepAdd(String value) {
@@ -1975,16 +1927,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lockedContactSpecialist => 'تواصل مع أخصائي التغذية';
 
   @override
-  String get mealCardLogged => 'تم تسجيل الوجبة';
+  String get mealCardLogged => 'سُجّلت';
 
   @override
-  String get mealCardNextCurrent => 'الوجبة القادمة / الحالية';
+  String get mealCardNextCurrent => 'التالي';
 
   @override
-  String get mealCardScheduledLater => 'مجدولة لاحقاً';
+  String get mealCardScheduledLater => 'لاحقاً';
 
   @override
-  String get mealCardLogNow => 'سجّل هذه الوجبة الآن';
+  String get mealCardLogNow => 'سجّل';
 
   @override
   String get offlineBannerSyncing => 'جاري مزامنة بياناتك...';
@@ -1993,7 +1945,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offlineBannerOffline => 'أنت غير متصل بالإنترنت الآن';
 
   @override
-  String get offlineBannerUpdating => 'يتم تحديث سجلاتك مع الخادم الآن';
+  String get offlineBannerUpdating => 'نحدّث سجلاتك الآن';
 
   @override
   String get offlineBannerSavedLocally => 'بياناتك محفوظة محلياً بأمان تام';
@@ -2021,8 +1973,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offlinePanelNotes => 'تدوين الملاحظات والوجبات السريعة';
 
   @override
-  String get offlinePanelNotesDesc =>
-      'تُدرج في قائمة الانتظار للمزامنة الفورية لاحقاً';
+  String get offlinePanelNotesDesc => 'تُرسل عند عودة الاتصال';
 
   @override
   String get offlinePanelPrivacy => 'حماية الخصوصية والتشفير المحلي';
@@ -2077,18 +2028,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get substitutionCoreNoAlternative => 'صنف أساسي، بدون بديل';
 
   @override
-  String dailyLogMealsCount(num count, String countText) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countText وجبات',
-      two: 'وجبتان',
-      one: 'وجبة واحدة',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String foodSearchFoodsCount(num count, String countText) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2097,30 +2036,6 @@ class AppLocalizationsAr extends AppLocalizations {
       few: '$countText أطعمة',
       two: 'طعامان',
       one: 'طعام واحد',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mealLoggedCountdown(num count, String countText) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countText ثوانٍ',
-      two: 'ثانيتان',
-      one: 'ثانية واحدة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mealLoggedMealsCount(num count, String countText) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countText وجبات',
-      two: 'وجبتين',
-      one: 'وجبة واحدة',
     );
     return '$_temp0';
   }
@@ -2227,7 +2142,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'اطلب من أخصائيك إعادة تعيين كلمة المرور. سيرسل لك اسم المستخدم وكلمة مرور جديدة عبر واتساب.';
 
   @override
-  String get sessionEndedMessage => 'انتهت جلستك. يرجى تسجيل الدخول مجددًا.';
+  String get sessionEndedMessage => 'انتهت جلستك. سجّل الدخول مجدداً.';
 
   @override
   String get passwordRuleLowercase => 'حرف صغير واحد على الأقل (a–z)';
@@ -3238,9 +3153,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get todayTitle => 'يومك اليوم';
-
-  @override
   String get reminderActionMeasure => 'سجّل الآن';
 
   @override
@@ -4056,15 +3968,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get todayPlanTitle => 'خطة اليوم';
 
   @override
-  String get todayPlanKcalToday => 'سعرة حرارية اليوم';
+  String get todayPlanKcalToday => 'سعرة';
 
   @override
   String todayPlanLoggedAt(String time) {
-    return 'تم التسجيل $time';
+    return 'سُجّلت $time';
   }
 
   @override
-  String get todayPlanDeleteLog => 'حذف التسجيل';
+  String get todayPlanDeleteLog => 'احذف';
 
   @override
   String get todayPlanViewOnly =>

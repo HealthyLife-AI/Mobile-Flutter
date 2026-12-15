@@ -392,39 +392,6 @@ class _CategoryGroupCard extends StatelessWidget {
                   style: AppTextStyles.cardTitle.copyWith(fontSize: 14),
                 ),
               ),
-              const SizedBox(width: 8),
-              if (locked)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(AppRadius.pill)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(context.l10n.mealDetailNoAlternative,
-                          style: const TextStyle(
-                              fontSize: 10.5,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w500)),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.check_circle_outline_rounded,
-                          size: 13, color: Colors.white),
-                    ],
-                  ),
-                )
-              else
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Text(context.l10n.mealDetailChooseOne,
-                      style: AppTextStyles.caption.copyWith(fontSize: 10.5)),
-                ),
             ],
           ),
           const SizedBox(height: 12),
