@@ -134,6 +134,7 @@ class MealLogRepositoryImpl implements MealLogRepository, PatientCache {
           loggedAt: now,
           isOffPlan: true,
           sentLogs: _sentLogsFor(bodies),
+          food: food,
         );
         await _keep(entry, bodies);
         return entry;
