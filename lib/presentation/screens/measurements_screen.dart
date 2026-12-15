@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/di/app_dependencies.dart';
 import '../../core/errors/failure.dart';
-import '../../core/navigation/app_page_route.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -17,11 +16,9 @@ import '../bloc/measurements/measurements_cubit.dart';
 import '../bloc/nutritionist/nutritionist_cubit.dart';
 import '../widgets/app_header_bar.dart';
 import '../widgets/confirm_action_sheet.dart';
-import '../widgets/gradient_cta_button.dart';
 import '../widgets/load_error_view.dart';
 import '../widgets/segmented_sliding_tabs.dart';
 import '../widgets/weight_trend_chart.dart';
-import 'new_measurement_screen.dart';
 import '../widgets/state_views.dart';
 
 /// Weight and body measurements (API guide 7.2): the current weight and its
@@ -92,8 +89,6 @@ class _MeasurementsViewState extends State<_MeasurementsView> {
         current != null && previous != null ? current - previous : null;
     final bool clinicLatest = snapshot.weightTrend.isNotEmpty &&
         snapshot.weightTrend.last.clinicVerified;
-    // Only said when the weight has barely moved since the previous reading.
-    final bool steady = delta != null && delta.abs() <= 0.5;
     final int? days = switch (_range) { 1 => 30, 2 => 90, _ => null };
     final points = weightPointsInRange(
       snapshot.weightTrend,
@@ -200,6 +195,35 @@ class _MeasurementsViewState extends State<_MeasurementsView> {
             ],
           ),
         ),
+        if (snapshot.circumference.isNotEmpty) ...[
+          const SizedBox(height: 18),
+          Row(children: [
+            Expanded(
+              child: Text(l10n.measurementsBodyCircumference,
+                  style: AppTextStyles.sectionHeading),
+            ),
+            if (_circumferenceDay(snapshot) case final day?)
+              Text(
+                  l10n.progressUpdatedOn(context.localizeDigits(
+                      MaterialLocalizations.of(context).formatMediumDate(day))),
+                  style: AppTextStyles.caption),
+          ]),
+          const SizedBox(height: 12),
+          // Two per row at their natural height, so a large font grows the
+          // cards instead of overflowing them.
+          LayoutBuilder(
+            builder: (context, box) => Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final s in snapshot.circumference)
+                  SizedBox(
+                      width: (box.maxWidth - 12) / 2,
+                      child: _CircumferenceCard(stat: s)),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 18),
         SegmentedSlidingTabs(tabs: [
           l10n.notificationCategoryAll,
@@ -215,20 +239,7 @@ class _MeasurementsViewState extends State<_MeasurementsView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(children: [
-                if (steady)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                        color: AppColors.primaryTint,
-                        borderRadius: BorderRadius.circular(AppRadius.pill)),
-                    child: Text(l10n.measurementsSmoothStable,
-                        style: AppTextStyles.caption),
-                  ),
-                const Spacer(),
-                Text(l10n.measurementsTrend, style: AppTextStyles.cardTitle),
-              ]),
+              Text(l10n.measurementsTrend, style: AppTextStyles.cardTitle),
               const SizedBox(height: 12),
               WeightTrendChart(points: points),
               if (points.isEmpty && snapshot.weightTrend.isNotEmpty) ...[
@@ -248,103 +259,6 @@ class _MeasurementsViewState extends State<_MeasurementsView> {
                   _Legend(ring: false, label: l10n.measurementsHomeReading),
                 ],
               ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                    color: AppColors.background,
-                    borderRadius: BorderRadius.circular(AppRadius.cardSmall)),
-                child: Row(children: [
-                  const Icon(Icons.sync_alt_rounded,
-                      size: 16, color: AppColors.textSecondary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(l10n.measurementsSyncNote,
-                        textAlign: TextAlign.start,
-                        style: AppTextStyles.caption),
-                  ),
-                ]),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 22),
-        Row(children: [
-          const Spacer(),
-          Text(l10n.measurementsBodyCircumference,
-              style: AppTextStyles.sectionHeading),
-        ]),
-        const SizedBox(height: 12),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.5,
-          children: [
-            for (final s in snapshot.circumference) _CircumferenceCard(stat: s)
-          ],
-        ),
-        const SizedBox(height: 18),
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(AppRadius.card)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                      color: AppColors.primaryTint,
-                      borderRadius: BorderRadius.circular(AppRadius.pill)),
-                  child: Text(l10n.measurementsOngoingStep,
-                      style: AppTextStyles.caption),
-                ),
-                const Spacer(),
-                Text(l10n.measurementsLoggingCommitment,
-                    style: AppTextStyles.cardTitle),
-              ]),
-              const SizedBox(height: 12),
-              Row(children: [
-                const Icon(Icons.check_circle_rounded,
-                    color: AppColors.primary, size: 18),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                          l10n.measurementsDaysThisWeek(context.localizeDigits(
-                              '${snapshot.daysLoggedThisWeek}')),
-                          textAlign: TextAlign.start,
-                          style: AppTextStyles.body),
-                      Text(
-                          l10n.measurementsDaysThisMonth(context.localizeDigits(
-                              '${snapshot.daysLoggedThisMonth}')),
-                          textAlign: TextAlign.start,
-                          style: AppTextStyles.caption),
-                    ],
-                  ),
-                ),
-              ]),
-              const SizedBox(height: 10),
-              Row(children: [
-                const Icon(Icons.eco_rounded,
-                    size: 16, color: AppColors.accentGreen),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l10n.measurementsRegularNote,
-                    textAlign: TextAlign.start,
-                    style: AppTextStyles.caption,
-                  ),
-                ),
-              ]),
             ],
           ),
         ),
@@ -352,18 +266,6 @@ class _MeasurementsViewState extends State<_MeasurementsView> {
           const SizedBox(height: 18),
           _ReadingsHistory(readings: snapshot.savedEntries),
         ],
-        const SizedBox(height: 20),
-        GradientCtaButton(
-          label: l10n.measurementsLogDaily,
-          icon: Icons.add_rounded,
-          onPressed: () => Navigator.of(context).push(
-            AppPageRoute(
-              builder: (_) => MeasurementEntryScreen(
-                onSaved: () => context.read<MeasurementsCubit>().load(),
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -496,6 +398,21 @@ class _Legend extends StatelessWidget {
 }
 
 /// A centimetre value in the active digits, without a trailing `.0`.
+/// The day of the newest reading with a circumference, or null with none.
+DateTime? _circumferenceDay(MeasurementSnapshot snapshot) {
+  DateTime? day;
+  for (final entry in snapshot.savedEntries) {
+    final measured = entry.waistCm != null ||
+        entry.hipCm != null ||
+        entry.thighCm != null ||
+        entry.armCm != null;
+    if (measured && (day == null || entry.recordedAt.isAfter(day))) {
+      day = entry.recordedAt;
+    }
+  }
+  return day;
+}
+
 String _cmText(BuildContext context, double cm) => context.localizeDigits(
     cm == cm.roundToDouble() ? cm.round().toString() : cm.toStringAsFixed(1));
 
@@ -524,11 +441,12 @@ class _CircumferenceCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            const Spacer(),
-            Text(_label(context.l10n), style: AppTextStyles.caption),
-            const SizedBox(width: 6),
             const Icon(Icons.straighten_rounded,
                 size: 14, color: AppColors.textSecondary),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(_label(context.l10n), style: AppTextStyles.caption),
+            ),
           ]),
           const SizedBox(height: 6),
           Text(context.l10n.commonCmValue(_cmText(context, stat.valueCm)),
@@ -538,7 +456,8 @@ class _CircumferenceCard extends StatelessWidget {
           if (delta == null)
             const SizedBox(height: 16)
           else if (delta == 0)
-            Text(context.l10n.measurementsSteady, style: AppTextStyles.caption)
+            Text(context.l10n.commonCmValue(_cmText(context, 0)),
+                style: AppTextStyles.caption)
           else
             Row(mainAxisSize: MainAxisSize.min, children: [
               Text(context.l10n.commonCmValue(_cmText(context, delta.abs())),

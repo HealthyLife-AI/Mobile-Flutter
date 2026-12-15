@@ -1124,11 +1124,7 @@
   "@measurementsNoReadingsInRange": {
     "description": "UI text in presentation/screens/measurements_screen.dart"
   },
-  "measurementsSmoothStable": "انسيابي ومستقر",
-  "@measurementsSmoothStable": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsTrend": "مسار التغيير",
+  "measurementsTrend": "التغيّر",
   "@measurementsTrend": {
     "description": "UI text in presentation/screens/measurements_screen.dart"
   },
@@ -1172,46 +1168,8 @@
   "@measurementsDeleteFailed": {
     "description": "A reading delete that failed for any other reason."
   },
-  "measurementsSyncNote": "بياناتك متزامنة مع قياسات العيادة وسجلك الشخصي.",
-  "@measurementsSyncNote": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsBodyCircumference": "محيط الجسم",
+  "measurementsBodyCircumference": "قياسات الجسم",
   "@measurementsBodyCircumference": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsOngoingStep": "خطوة مستمرة",
-  "@measurementsOngoingStep": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsLoggingCommitment": "الالتزام بالتسجيل",
-  "@measurementsLoggingCommitment": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsDaysThisWeek": "قياسات هذا الأسبوع: {days} من 7 أيام",
-  "@measurementsDaysThisWeek": {
-    "description": "UI text in presentation/screens/measurements_screen.dart",
-    "placeholders": {
-      "days": {
-        "type": "Object"
-      }
-    }
-  },
-  "measurementsDaysThisMonth": "(أيام مسجّلة هذا الشهر: {days})",
-  "@measurementsDaysThisMonth": {
-    "description": "UI text in presentation/screens/measurements_screen.dart",
-    "placeholders": {
-      "days": {
-        "type": "Object"
-      }
-    }
-  },
-  "measurementsRegularNote": "التسجيل المنتظم يساعد أخصائي التغذية على متابعة نمطك واقتراح الخيارات الأنسب لك.",
-  "@measurementsRegularNote": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsLogDaily": "سجّل قياساتك اليومية",
-  "@measurementsLogDaily": {
     "description": "UI text in presentation/screens/measurements_screen.dart"
   },
   "commonCmValue": "{value} سم",
@@ -1222,10 +1180,6 @@
         "type": "Object"
       }
     }
-  },
-  "measurementsSteady": "ثابت ومستقر",
-  "@measurementsSteady": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
   },
   "measurementEntryTitle": "تفاصيل القياس",
   "@measurementEntryTitle": {

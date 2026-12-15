@@ -13,13 +13,16 @@ void main() {
     expect(await loadAppFont(), isTrue);
   });
 
-  testWidgets('only the patient\'s own reading can be deleted (7.3)',
-      (tester) async {
+  testWidgets('only the patient\'s own reading can be deleted (7.3)', (
+    tester,
+  ) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(420, 3200);
     addTearDown(tester.view.reset);
-    final until =
-        DateTime.now().toUtc().add(const Duration(days: 5)).toIso8601String();
+    final until = DateTime.now()
+        .toUtc()
+        .add(const Duration(days: 5))
+        .toIso8601String();
     final api = ScriptedApi({
       'GET me/measurements': [
         {
@@ -39,11 +42,13 @@ void main() {
       ],
       'DELETE me/measurements/9': null,
     });
-    await tester.pumpWidget(appProviders(
-      const MeasurementsScreen(),
-      dependencies: AppDependencies.inMemory(api: api),
-      theme: AppTheme.light,
-    ));
+    await tester.pumpWidget(
+      appProviders(
+        const MeasurementsScreen(),
+        dependencies: AppDependencies.inMemory(api: api),
+        theme: AppTheme.light,
+      ),
+    );
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
@@ -60,5 +65,75 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(api.to('DELETE', 'me/measurements/9'), hasLength(1));
+  });
+
+  Future<void> open(WidgetTester tester, List<Object> readings) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(420, 3200);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      appProviders(
+        const MeasurementsScreen(),
+        dependencies: AppDependencies.inMemory(
+          api: ScriptedApi({'GET me/measurements': readings}),
+        ),
+        theme: AppTheme.light,
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  Map<String, Object?> reading(
+    int id,
+    String day,
+    double weight, {
+    double? waist,
+  }) => {
+    'id': id,
+    'recorded_at': day,
+    'source': 'self-reported',
+    'weight_kg': weight,
+    'waist_cm': waist,
+  };
+
+  testWidgets('the circumferences come first, with the day of the last one', (
+    tester,
+  ) async {
+    await open(tester, [
+      reading(1, '2026-10-01', 84, waist: 92),
+      reading(2, '2026-10-08', 83, waist: 90),
+    ]);
+    final heading = find.text('قياسات الجسم');
+    expect(heading, findsOneWidget);
+    expect(find.textContaining('آخر تحديث'), findsOneWidget);
+    expect(
+      tester.getTopLeft(heading).dy,
+      lessThan(tester.getTopLeft(find.text('التغيّر')).dy),
+      reason: 'circumferences above the weight history',
+    );
+  });
+
+  testWidgets('no entry button of its own, and no decorative lines', (
+    tester,
+  ) async {
+    await open(tester, [reading(1, '2026-10-01', 84, waist: 92)]);
+    expect(find.text('سجّل قياساتك اليومية'), findsNothing);
+    expect(find.text('الالتزام بالتسجيل'), findsNothing);
+    expect(find.text('خطوة مستمرة'), findsNothing);
+    expect(find.textContaining('متزامنة'), findsNothing);
+    expect(find.textContaining('التسجيل المنتظم'), findsNothing);
+  });
+
+  testWidgets('an unchanged circumference says 0 cm, not "steady"', (
+    tester,
+  ) async {
+    await open(tester, [
+      reading(1, '2026-10-01', 84, waist: 90),
+      reading(2, '2026-10-08', 83.6, waist: 90),
+    ]);
+    expect(find.text('ثابت ومستقر'), findsNothing);
+    expect(find.text('انسيابي ومستقر'), findsNothing);
+    expect(find.text('0 سم'), findsOneWidget);
   });
 }
