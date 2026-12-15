@@ -474,17 +474,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodSearchFilterProteins => 'بروتينات';
 
   @override
-  String get foodSearchAteOffPlan => 'أكلت شيئاً خارج الخطة';
+  String get foodSearchAteOffPlan => 'أكلت شيئاً آخر';
 
   @override
-  String get foodSearchNoWorries => 'لا داعي للقلق، نحن معك';
+  String get foodSearchPickHint => 'اختر الطعام، ثم حدّد الكمية.';
 
   @override
-  String get foodSearchSafeFollowUp => 'متابعة آمنة';
+  String get foodSearchAmount => 'الكمية';
 
   @override
-  String get foodSearchHonestLogging =>
-      'تسجيل كل ما تناولته بصدق يمكّن أخصائي التغذية من المتابعة الدقيقة وضبط خطتك بسلاسة دون حرمان.';
+  String get quantityTitle => 'كم أكلت؟';
+
+  @override
+  String quantityLogKcal(String kcal) {
+    return 'سجّل · $kcal سعرة';
+  }
 
   @override
   String get foodSearchHint => 'ابحث بالاسم العربي أو الإنجليزي';
@@ -1823,32 +1827,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get quantityCalculatedNote => 'القيمة محسوبة وتُضاف إلى سجل اليوم.';
-
-  @override
-  String quantityRange(Object min, Object max) {
-    return 'المدى المتاح: $min غرام حتى $max غرام';
-  }
-
-  @override
   String get quantityGramsUnit => 'غرام (g)';
-
-  @override
-  String get quantityCommonAmounts => 'كميات شائعة وسريعة:';
-
-  @override
-  String get quantityOneTap => 'اختر بلمسة واحدة';
-
-  @override
-  String get quantityFineSlider => 'شريط الضبط الدقيق';
-
-  @override
-  String get quantityEstimateHint => 'تلميح للمساعدة في التقدير';
-
-  @override
-  String quantityEstimateBody(Object apple, Object palm) {
-    return 'تفاحة متوسطة الحجم تعادل تقريباً $apple غرام، بينما كف اليد المنبسط يعادل حوالي $palm غرام من اللحوم أو الأرز المطبوخ، يمكنك دوماً التقدير بالتقريب دون قلق.';
-  }
 
   @override
   String quantityStepAdd(String value) {
@@ -1859,16 +1838,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String quantityStepSubtract(String value) {
     return '$value-';
   }
-
-  @override
-  String get quantityReassuring => 'نهج مطمئن وصحي';
-
-  @override
-  String get quantityFlexibility =>
-      'المرونة في التسجيل هي أساس استمرارية العادات الصحية';
-
-  @override
-  String get quantityConfirm => 'تأكيد الكمية وتسجيل الطعام';
 
   @override
   String get weekdayShortSunday => 'الأحد';

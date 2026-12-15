@@ -487,17 +487,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodSearchFilterProteins => 'Proteins';
 
   @override
-  String get foodSearchAteOffPlan => 'I ate off-plan';
+  String get foodSearchAteOffPlan => 'Add something else';
 
   @override
-  String get foodSearchNoWorries => 'Don\'t worry, we\'re here';
+  String get foodSearchPickHint => 'Pick a food, then set the amount.';
 
   @override
-  String get foodSearchSafeFollowUp => 'Safe follow-up';
+  String get foodSearchAmount => 'Amount';
 
   @override
-  String get foodSearchHonestLogging =>
-      'Logging everything you eat honestly helps your specialist follow up accurately and adjust your plan smoothly, without deprivation.';
+  String get quantityTitle => 'How much?';
+
+  @override
+  String quantityLogKcal(String kcal) {
+    return 'Log · $kcal kcal';
+  }
 
   @override
   String get foodSearchHint => 'Search by Arabic or English name';
@@ -1843,33 +1847,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get quantityCalculatedNote =>
-      'The value is calculated and added to today\'s record.';
-
-  @override
-  String quantityRange(Object min, Object max) {
-    return 'Available range: $min g to $max g';
-  }
-
-  @override
   String get quantityGramsUnit => 'grams (g)';
-
-  @override
-  String get quantityCommonAmounts => 'Common quick amounts:';
-
-  @override
-  String get quantityOneTap => 'Pick with one tap';
-
-  @override
-  String get quantityFineSlider => 'Fine-adjustment slider';
-
-  @override
-  String get quantityEstimateHint => 'A hint to help you estimate';
-
-  @override
-  String quantityEstimateBody(Object apple, Object palm) {
-    return 'A medium apple is about $apple g, while a flat palm is about $palm g of meat or cooked rice — you can always estimate roughly without worry.';
-  }
 
   @override
   String quantityStepAdd(String value) {
@@ -1880,16 +1858,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String quantityStepSubtract(String value) {
     return '-$value';
   }
-
-  @override
-  String get quantityReassuring => 'A reassuring, healthy approach';
-
-  @override
-  String get quantityFlexibility =>
-      'Flexibility in logging is the foundation of lasting healthy habits';
-
-  @override
-  String get quantityConfirm => 'Confirm amount & log food';
 
   @override
   String get weekdayShortSunday => 'Sun';

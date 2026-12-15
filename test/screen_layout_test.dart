@@ -335,12 +335,8 @@ void main() {
         _tablet);
     expectNoLayoutErrors('quantity selector', errors);
 
-    await tester.scrollUntilVisible(
-      find.text('تأكيد الكمية وتسجيل الطعام'),
-      240,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('تأكيد الكمية وتسجيل الطعام'));
+    // The log button stays on screen, with the calories it adds.
+    await tester.tap(find.textContaining('سجّل ·'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 

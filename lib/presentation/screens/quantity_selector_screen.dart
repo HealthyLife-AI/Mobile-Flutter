@@ -104,7 +104,7 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppHeaderBar(title: context.l10n.foodSearchAteOffPlan),
+      appBar: AppHeaderBar(title: context.l10n.quantityTitle),
       body: AnimatedBuilder(
         animation: _intro,
         builder: (context, _) => ListView(
@@ -113,20 +113,19 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
             _reveal(0, .3, _buildFoodCard()),
             const SizedBox(height: 18),
             _reveal(.1, .46, _buildMainCard(), dy: 40),
+            const SizedBox(height: 14),
+            // One control (the stepper above) and the quick amounts.
+            _reveal(.3, .6, _buildQuickAmounts()),
             const SizedBox(height: 18),
-            _reveal(.3, .5, _buildQuickHeader()),
-            const SizedBox(height: 10),
-            _reveal(.36, .62, _buildQuickAmounts()),
-            const SizedBox(height: 18),
-            _reveal(.46, .72, _buildFineTune()),
-            const SizedBox(height: 16),
-            _reveal(.56, .8, _buildTip()),
-            const SizedBox(height: 12),
-            _reveal(.63, .87, _buildHealthyApproach()),
-            const SizedBox(height: 22),
-            _reveal(.72, 1, _buildCta(), dy: 34),
-            _reveal(.82, 1, const ClinicalTrustFooter(), dy: 14),
+            _reveal(.5, 1, const ClinicalTrustFooter(), dy: 14),
           ],
+        ),
+      ),
+      // «سجّل · 89 سعرة» stays on screen, with what the log adds.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+          child: _buildCta(),
         ),
       ),
     );
@@ -291,22 +290,8 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
                             child: Text(context.l10n.commonCaloriesUnit,
                                 style: AppTextStyles.secondary)),
                       ]),
-                  const SizedBox(height: 6),
-                  Text(context.l10n.quantityCalculatedNote,
-                      style: AppTextStyles.caption,
-                      textAlign: TextAlign.center),
                   const SizedBox(height: 18),
                   _buildStepper(),
-                  const SizedBox(height: 12),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text(
-                        context.l10n.quantityRange(context.localizeDigits(1),
-                            context.localizeDigits(1000)),
-                        style: AppTextStyles.caption),
-                    const SizedBox(width: 6),
-                    const Icon(Icons.info_outline_rounded,
-                        size: 15, color: AppColors.primary),
-                  ]),
                 ],
               ),
             ),
@@ -431,14 +416,6 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
 
   // ───────────────────────── Quick amounts ─────────────────────────
 
-  Widget _buildQuickHeader() {
-    return Row(children: [
-      Text(context.l10n.quantityCommonAmounts, style: AppTextStyles.cardTitle),
-      const Spacer(),
-      Text(context.l10n.quantityOneTap, style: AppTextStyles.caption),
-    ]);
-  }
-
   Widget _buildQuickAmounts() {
     final idx = _quickAmounts.indexOf(_grams);
     final x = idx == -1 ? -1.0 : -1 + 2 * idx / (_quickAmounts.length - 1);
@@ -509,175 +486,9 @@ class _QuantitySelectorScreenState extends State<QuantitySelectorScreen>
     );
   }
 
-  // ───────────────────────── Fine tune slider ─────────────────────────
-
-  Widget _buildFineTune() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: _cardDeco(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(children: [
-            const Icon(Icons.tune_rounded, size: 18, color: AppColors.primary),
-            const SizedBox(width: 6),
-            Text(context.l10n.quantityFineSlider,
-                style: AppTextStyles.cardTitle),
-            const Spacer(),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                  color: AppColors.chipInactiveBg,
-                  borderRadius: BorderRadius.circular(AppRadius.pill)),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                transitionBuilder: (c, a) => FadeTransition(
-                    opacity: a, child: ScaleTransition(scale: a, child: c)),
-                child: Text(
-                    context.l10n
-                        .commonGramsValue(context.localizeDigits(_grams)),
-                    key: ValueKey(_grams),
-                    style: AppTextStyles.caption.copyWith(
-                        color: AppColors.primaryInk, fontWeight: FontWeight.w600)),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 8),
-          SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              trackHeight: 10,
-              activeTrackColor: AppColors.primary,
-              inactiveTrackColor: AppColors.chipInactiveBg,
-              thumbColor: AppColors.primary,
-              thumbShape: const RoundSliderThumbShape(
-                  enabledThumbRadius: 11, elevation: 3),
-              overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
-              overlayColor: AppColors.primary.withValues(alpha: 0.15),
-              trackShape: const RoundedRectSliderTrackShape(),
-            ),
-            child: Slider(
-              value: _grams.toDouble().clamp(1.0, 500.0).toDouble(),
-              min: 1,
-              max: 500,
-              onChanged: (v) => setState(() => _grams = v.round()),
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [1, 125, 250, 375, 500]
-                .map((v) => Text(
-                    context.l10n
-                        .commonGramsShortValue(context.localizeDigits(v)),
-                    style: AppTextStyles.caption))
-                .toList(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ───────────────────────── Tip + healthy approach ─────────────────────────
-
-  Widget _buildTip() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-          color: AppColors.primaryTint.withValues(alpha: .55),
-          borderRadius: BorderRadius.circular(AppRadius.card)),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        // المصباح: توهج أصفر ناعم يتنفّس
-        AnimatedBuilder(
-          animation: _loop,
-          builder: (_, __) {
-            final s = .5 + .5 * math.sin(_loop.value * 2 * math.pi);
-            return Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: .28),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                      color: const Color(0xFFFFC15A)
-                          .withValues(alpha: .12 + .28 * s),
-                      blurRadius: 10 + 8 * s,
-                      spreadRadius: 1)
-                ],
-              ),
-              child: const Icon(Icons.lightbulb_outline_rounded,
-                  color: AppColors.textPrimary, size: 20),
-            );
-          },
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(context.l10n.quantityEstimateHint,
-                style: AppTextStyles.cardTitle),
-            const SizedBox(height: 4),
-            Text(
-              context.l10n.quantityEstimateBody(
-                  context.localizeDigits(150), context.localizeDigits(100)),
-              style: AppTextStyles.caption,
-            ),
-          ]),
-        ),
-      ]),
-    );
-  }
-
-  Widget _buildHealthyApproach() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: _cardDeco(),
-      child: AnimatedBuilder(
-        animation: _loop,
-        builder: (_, __) {
-          // نبضتان للقلب في كل دورة + ورقة تتمايل
-          final x = (_loop.value * 2) % 1.0;
-          final beat = 1 + .16 * math.pow(math.sin(math.pi * x), 14);
-          final sway = .14 * math.sin(_loop.value * 2 * math.pi);
-          return Row(children: [
-            Transform.scale(
-              scale: beat.toDouble(),
-              child: Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                    color: AppColors.primaryTint,
-                    borderRadius: BorderRadius.circular(14)),
-                child: const Icon(Icons.favorite_border_rounded,
-                    color: AppColors.primary, size: 21),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(context.l10n.quantityReassuring,
-                        style: AppTextStyles.cardTitle),
-                    const SizedBox(height: 3),
-                    Text(context.l10n.quantityFlexibility,
-                        style: AppTextStyles.caption),
-                  ]),
-            ),
-            const SizedBox(width: 8),
-            Transform.rotate(
-                angle: sway,
-                alignment: Alignment.bottomCenter,
-                child: const Icon(Icons.eco_outlined,
-                    color: AppColors.primary, size: 26)),
-          ]);
-        },
-      ),
-    );
-  }
-
   Widget _buildCta() {
     return GradientCtaButton(
-      label: context.l10n.quantityConfirm,
+      label: context.l10n.quantityLogKcal(context.localizeDigits(_calories)),
       icon: Icons.check_circle_outline_rounded,
       loading: _saving,
       onPressed: _saving ? null : _confirm,
