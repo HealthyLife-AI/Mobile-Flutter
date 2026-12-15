@@ -59,6 +59,9 @@ class FoodDto {
         allergens: allergens,
         fiberGPer100g: fiberGPer100g,
         shoppingSection: shoppingSection,
+        proteinPer100g: proteinPer100g,
+        carbsPer100g: carbsPer100g,
+        fatPer100g: fatPer100g,
       );
 
   /// The macro badge is the macro with the most grams per 100 g. The server

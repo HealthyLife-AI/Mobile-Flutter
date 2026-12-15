@@ -812,20 +812,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String mealDetailApprovedBy(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'male': 'وجبة ضمن خطة أخصائي التغذية $name',
-        'female': 'وجبة ضمن خطة أخصائية التغذية $name',
-        'unknown': 'وجبة ضمن خطة أخصائي التغذية',
-        'other': 'وجبة ضمن خطة $name',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
   String mealDetailMoreOf(String macro, String grams) {
     return '$macro أكثر بـ $grams غ';
   }

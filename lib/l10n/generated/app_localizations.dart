@@ -1490,12 +1490,6 @@ abstract class AppLocalizations {
   /// **'سجّل {meal}'**
   String mealDetailLogMeal(String meal);
 
-  /// Meal detail: who approved the meal. gender: male | female | other | unknown.
-  ///
-  /// In ar, this message translates to:
-  /// **'{gender, select, male{وجبة ضمن خطة أخصائي التغذية {name}} female{وجبة ضمن خطة أخصائية التغذية {name}} unknown{وجبة ضمن خطة أخصائي التغذية} other{وجبة ضمن خطة {name}}}'**
-  String mealDetailApprovedBy(String gender, String name);
-
   /// How an alternative differs from the planned food: more of a macro.
   ///
   /// In ar, this message translates to:
