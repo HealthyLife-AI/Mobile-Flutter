@@ -3,6 +3,7 @@ import '../../core/errors/result.dart';
 import '../entities/meal_entities.dart';
 import '../entities/meal_plan_entities.dart';
 import '../repositories/meal_log_repository.dart';
+import 'package:clock/clock.dart';
 
 /// Logs a meal — planned or off-plan — with validation and a short-window
 /// duplicate guard so a double tap can never create two entries.
@@ -56,11 +57,11 @@ class LogMealUseCase {
     final last = _lastLoggedAt;
     return last != null &&
         _lastLoggedKey == key &&
-        DateTime.now().difference(last) <= duplicateWindow;
+        clock.now().difference(last) <= duplicateWindow;
   }
 
   void _markLogged(String key) {
-    _lastLoggedAt = DateTime.now();
+    _lastLoggedAt = clock.now();
     _lastLoggedKey = key;
   }
 }

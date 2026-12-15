@@ -9,11 +9,10 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../domain/entities/meal_entities.dart';
 import '../../domain/entities/meal_plan_entities.dart';
-import '../../core/di/app_dependencies.dart';
 import '../bloc/meal_log/meal_log_cubit.dart';
-import '../bloc/nutritionist/nutritionist_cubit.dart';
 import '../meal_plan_view.dart';
 import '../widgets/load_error_view.dart';
+import '../widgets/macro_pill.dart';
 import '../widgets/meal_logged_snack.dart';
 import '../widgets/app_header_bar.dart';
 import '../widgets/food_tag_icon.dart';
@@ -135,74 +134,35 @@ class _MealDetailScreenState extends State<MealDetailScreen>
         ? const <FoodCategoryGroup>[]
         : planSwapGroups(context, source);
 
-    return BlocProvider<NutritionistCubit>(
-      create: (context) =>
-          NutritionistCubit(context.read<AppDependencies>().nutritionist)
-            ..load(),
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppHeaderBar(title: meal.name),
-        // The choice first; the totals and «سجّل» stay on screen below it.
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
-          children: [
-            // Whose plan this is, until the home row names the nutritionist.
-            const _PlanOwnerLine(),
-            for (var gi = 0; gi < groups.length; gi++)
-              _Reveal(
-                anim: _intro,
-                index: gi,
-                child: _CategoryGroupCard(
-                  group: groups[gi],
-                  selectedIndex: _selectedIndex(gi, groups[gi]),
-                  onSelect: (idx) {
-                    if (idx == _selectedIndex(gi, groups[gi])) return;
-                    HapticFeedback.selectionClick();
-                    setState(() => _selected[gi] = idx);
-                  },
-                ),
-              ),
-          ],
-        ),
-        bottomNavigationBar: _TotalsBar(
-          calories: _totalCalories(groups),
-          macros: _totalMacros(groups),
-          mealName: meal.name,
-          busy: _logging,
-          onLog: () => _logPlanned(meal, groups),
-        ),
-      ),
-    );
-  }
-}
-
-/// One caption line naming the nutritionist whose plan the meal is from.
-/// Shows nothing until their name is known.
-class _PlanOwnerLine extends StatelessWidget {
-  const _PlanOwnerLine();
-
-  @override
-  Widget build(BuildContext context) {
-    final nutritionist = context.watch<NutritionistCubit>().state.dataOrNull;
-    final name = nutritionist?.name.trim() ?? '';
-    if (name.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppHeaderBar(title: meal.name),
+      // The choice first; the totals and «سجّل» stay on screen below it.
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
         children: [
-          const Icon(Icons.verified_rounded,
-              size: 16, color: AppColors.primary),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              context.l10n.mealDetailApprovedBy(
-                  nutritionist!.gender ?? 'unknown', name),
-              style: AppTextStyles.caption,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+          for (var gi = 0; gi < groups.length; gi++)
+            _Reveal(
+              anim: _intro,
+              index: gi,
+              child: _CategoryGroupCard(
+                group: groups[gi],
+                selectedIndex: _selectedIndex(gi, groups[gi]),
+                onSelect: (idx) {
+                  if (idx == _selectedIndex(gi, groups[gi])) return;
+                  HapticFeedback.selectionClick();
+                  setState(() => _selected[gi] = idx);
+                },
+              ),
             ),
-          ),
         ],
+      ),
+      bottomNavigationBar: _TotalsBar(
+        calories: _totalCalories(groups),
+        macros: _totalMacros(groups),
+        mealName: meal.name,
+        busy: _logging,
+        onLog: () => _logPlanned(meal, groups),
       ),
     );
   }
@@ -262,10 +222,10 @@ class _TotalsBar extends StatelessWidget {
                         runSpacing: 6,
                         alignment: WrapAlignment.end,
                         children: [
-                          _MacroPill(
+                          MacroPill(
                               '${l10n.macroProtein} ${grams(m.proteinG)}'),
-                          _MacroPill('${l10n.macroCarbs} ${grams(m.carbsG)}'),
-                          _MacroPill(
+                          MacroPill('${l10n.macroCarbs} ${grams(m.carbsG)}'),
+                          MacroPill(
                               '${l10n.macroHealthyFats} ${grams(m.fatG)}'),
                         ],
                       ),
@@ -291,27 +251,6 @@ class _TotalsBar extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// A macro value with its label in one pill ("البروتين 50 غ"), never a bare
-/// number in a box labelled elsewhere.
-class _MacroPill extends StatelessWidget {
-  const _MacroPill(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.panel,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Text(text,
-          style:
-              AppTextStyles.pillLabel.copyWith(color: AppColors.textSecondary)),
     );
   }
 }

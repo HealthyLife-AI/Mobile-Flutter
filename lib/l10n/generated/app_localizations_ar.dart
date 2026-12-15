@@ -770,20 +770,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String mealDetailApprovedBy(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'male': 'وجبة ضمن خطة أخصائي التغذية $name',
-        'female': 'وجبة ضمن خطة أخصائية التغذية $name',
-        'unknown': 'وجبة ضمن خطة أخصائي التغذية',
-        'other': 'وجبة ضمن خطة $name',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
   String mealDetailMoreOf(String macro, String grams) {
     return '$macro أكثر بـ $grams غ';
   }
@@ -877,10 +863,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get measurementsNoReadingsInRange => 'لا توجد قياسات في هذه الفترة.';
 
   @override
-  String get measurementsSmoothStable => 'انسيابي ومستقر';
-
-  @override
-  String get measurementsTrend => 'مسار التغيير';
+  String get measurementsTrend => 'التغيّر';
 
   @override
   String get measurementsClinicReading => 'قياس العيادة';
@@ -916,42 +899,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get measurementsDeleteFailed => 'تعذّر حذف القراءة. حاول مرة أخرى.';
 
   @override
-  String get measurementsSyncNote =>
-      'بياناتك متزامنة مع قياسات العيادة وسجلك الشخصي.';
-
-  @override
-  String get measurementsBodyCircumference => 'محيط الجسم';
-
-  @override
-  String get measurementsOngoingStep => 'خطوة مستمرة';
-
-  @override
-  String get measurementsLoggingCommitment => 'الالتزام بالتسجيل';
-
-  @override
-  String measurementsDaysThisWeek(Object days) {
-    return 'قياسات هذا الأسبوع: $days من 7 أيام';
-  }
-
-  @override
-  String measurementsDaysThisMonth(Object days) {
-    return '(أيام مسجّلة هذا الشهر: $days)';
-  }
-
-  @override
-  String get measurementsRegularNote =>
-      'التسجيل المنتظم يساعد أخصائي التغذية على متابعة نمطك واقتراح الخيارات الأنسب لك.';
-
-  @override
-  String get measurementsLogDaily => 'سجّل قياساتك اليومية';
+  String get measurementsBodyCircumference => 'قياسات الجسم';
 
   @override
   String commonCmValue(Object value) {
     return '$value سم';
   }
-
-  @override
-  String get measurementsSteady => 'ثابت ومستقر';
 
   @override
   String get measurementEntryTitle => 'تفاصيل القياس';
@@ -1620,34 +1573,22 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get progressTitle => 'متابعة التقدم والتقييم';
+  String get progressTitle => 'التقدم';
 
   @override
-  String get progressActiveFile => 'ملف نشط';
+  String get progressSpecialistNotes => 'ملاحظات أخصائيك';
 
   @override
-  String get progressLiveSync => 'متزامن مع العيادة';
+  String get progressCurrentWeight => 'وزنك الآن';
 
   @override
-  String get progressAndMeasurements => 'التقدّم والقياسات';
+  String get progressLogWeightToday => 'سجّل وزنك';
 
   @override
-  String get progressSpecialistNotes => 'ملاحظات الأخصائي';
+  String get progressWeightTrend => 'الوزن';
 
   @override
-  String get commonNew => 'جديد';
-
-  @override
-  String get progressCurrentWeight => 'الوزن الحالي المسجل';
-
-  @override
-  String get progressLogWeightToday => 'تسجيل وزن جديد اليوم';
-
-  @override
-  String get progressWeightTrend => 'مسار الوزن';
-
-  @override
-  String get progressClinicVsHome => 'مقارنة بين قياس العيادة والمنزل';
+  String get progressClinicVsHome => 'العيادة والمنزل';
 
   @override
   String get progressRange30 => '30 يوماً';
@@ -1706,6 +1647,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get progressNoReadings => 'لا توجد قراءات وزن في هذه الفترة بعد.';
+
+  @override
+  String progressChartHighLow(String high, String low) {
+    return 'الأعلى $high كغ، الأدنى $low كغ';
+  }
 
   @override
   String progressReviewedBy(String name) {

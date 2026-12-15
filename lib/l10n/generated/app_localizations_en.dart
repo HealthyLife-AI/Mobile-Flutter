@@ -788,18 +788,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String mealDetailApprovedBy(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'unknown': 'A meal in your nutritionist\'s plan',
-        'other': 'A meal in $name\'s plan',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
   String mealDetailMoreOf(String macro, String grams) {
     return '$macro +$grams g';
   }
@@ -852,7 +840,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideZoom => 'Enlarge illustration';
 
   @override
-  String get measurementsTitle => 'Weight & body measurements';
+  String get measurementsTitle => 'Weight & body';
 
   @override
   String get measurementsCurrentWeight => 'Current weight';
@@ -891,10 +879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get measurementsNoReadingsInRange => 'No readings in this range.';
 
   @override
-  String get measurementsSmoothStable => 'Smooth and stable';
-
-  @override
-  String get measurementsTrend => 'Change over time';
+  String get measurementsTrend => 'Change';
 
   @override
   String get measurementsClinicReading => 'Clinic measurement';
@@ -931,42 +916,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The reading couldn\'t be deleted. Please try again.';
 
   @override
-  String get measurementsSyncNote =>
-      'Your data is synced with the clinic measurements and your personal record.';
-
-  @override
-  String get measurementsBodyCircumference => 'Body circumference';
-
-  @override
-  String get measurementsOngoingStep => 'Steady progress';
-
-  @override
-  String get measurementsLoggingCommitment => 'Logging consistency';
-
-  @override
-  String measurementsDaysThisWeek(Object days) {
-    return 'This week: $days of 7 days logged';
-  }
-
-  @override
-  String measurementsDaysThisMonth(Object days) {
-    return '(Days logged this month: $days)';
-  }
-
-  @override
-  String get measurementsRegularNote =>
-      'Logging regularly helps your nutritionist follow your pattern and suggest the options that suit you best.';
-
-  @override
-  String get measurementsLogDaily => 'Log your daily measurements';
+  String get measurementsBodyCircumference => 'Body measurements';
 
   @override
   String commonCmValue(Object value) {
     return '$value cm';
   }
-
-  @override
-  String get measurementsSteady => 'Steady and stable';
 
   @override
   String get measurementEntryTitle => 'Measurement details';
@@ -1643,34 +1598,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get progressTitle => 'Progress tracking & evaluation';
+  String get progressTitle => 'Progress';
 
   @override
-  String get progressActiveFile => 'Active file';
+  String get progressSpecialistNotes => 'Notes from your nutritionist';
 
   @override
-  String get progressLiveSync => 'Synced with the clinic';
+  String get progressCurrentWeight => 'Your weight';
 
   @override
-  String get progressAndMeasurements => 'Progress';
+  String get progressLogWeightToday => 'Log your weight';
 
   @override
-  String get progressSpecialistNotes => 'Notes';
+  String get progressWeightTrend => 'Weight';
 
   @override
-  String get commonNew => 'New';
-
-  @override
-  String get progressCurrentWeight => 'Current recorded weight';
-
-  @override
-  String get progressLogWeightToday => 'Log a new weight today';
-
-  @override
-  String get progressWeightTrend => 'Weight trend';
-
-  @override
-  String get progressClinicVsHome => 'Clinic vs. home measurements';
+  String get progressClinicVsHome => 'Clinic vs home';
 
   @override
   String get progressRange30 => '30 days';
@@ -1729,6 +1672,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressNoReadings => 'No weight readings in this period yet.';
+
+  @override
+  String progressChartHighLow(String high, String low) {
+    return 'Highest $high kg, lowest $low kg';
+  }
 
   @override
   String progressReviewedBy(String name) {

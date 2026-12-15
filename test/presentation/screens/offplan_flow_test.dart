@@ -77,4 +77,34 @@ void main() {
     expect(find.text('سجّل · 118 سعرة'), findsOneWidget);
     await unmount(tester);
   });
+
+  testWidgets('protein, carbs and fat follow the amount', (tester) async {
+    const yoghurt = SearchableFood(
+        name: 'زبادي مضاف',
+        caloriesPer100g: 59,
+        macro: 'protein',
+        proteinPer100g: 10,
+        carbsPer100g: 3.6,
+        fatPer100g: 0.4);
+    await pumpScreen(tester, const Size(360, 800),
+        (_) => const QuantitySelectorScreen(food: yoghurt));
+    // 150 g: 15 g protein, 5.4 g carbs, 0.6 g fat, each with its label.
+    expect(find.text('البروتين 15 غ'), findsOneWidget);
+    expect(find.text('الكربوهيدرات 5 غ'), findsOneWidget);
+    expect(find.text('الدهون 1 غ'), findsOneWidget);
+
+    await tester.tap(find.text('200 غ'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('البروتين 20 غ'), findsOneWidget);
+    expect(find.text('الكربوهيدرات 7 غ'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('a food without macros, like a manual estimate, shows none',
+      (tester) async {
+    await pumpScreen(tester, const Size(360, 800),
+        (_) => const QuantitySelectorScreen(food: food));
+    expect(find.textContaining('البروتين'), findsNothing);
+    await unmount(tester);
+  });
 }

@@ -223,7 +223,7 @@ void main() {
     for (final label in [
       'الوزن الحالي',
       'كيف آخذ قياساتي بشكل دقيق؟',
-      'محيط الجسم'
+      'قياسات الجسم'
     ]) {
       final heading = find.text(label);
       await tester.scrollUntilVisible(heading, 180, scrollable: scrollable);

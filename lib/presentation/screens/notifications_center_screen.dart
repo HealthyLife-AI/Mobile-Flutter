@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/theme/app_colors.dart';
@@ -93,7 +94,7 @@ class _NotificationsCenterScreenState extends State<NotificationsCenterScreen> {
 
 /// "Today", "Yesterday", or the date, for a group of inbox rows.
 String _dayLabel(BuildContext context, DateTime day) {
-  final now = DateTime.now();
+  final now = clock.now();
   final days = DateTime(now.year, now.month, now.day)
       .difference(DateTime(day.year, day.month, day.day))
       .inDays;
@@ -108,7 +109,7 @@ String _dayLabel(BuildContext context, DateTime day) {
 String _timeLabel(BuildContext context, NotificationEntry entry) {
   final at = entry.createdAt;
   if (at == null) return entry.time;
-  final now = DateTime.now();
+  final now = clock.now();
   final age = now.difference(at);
   final l10n = context.l10n;
   if (age.inMinutes < 1) return l10n.notificationsJustNow;

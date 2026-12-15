@@ -3,6 +3,8 @@
 /// the data does not show. Pure Dart.
 library;
 
+import 'package:clock/clock.dart';
+
 enum AchievementKind {
   firstMeal,
   streak3,
@@ -76,7 +78,7 @@ int bestStreak(Iterable<DateTime> days) {
 /// today has no log yet (the streak is not lost until the day is over).
 int currentStreak(Iterable<DateTime> days, {DateTime? today}) {
   final set = days.map(_day).toSet();
-  var cursor = _day(today ?? DateTime.now());
+  var cursor = _day(today ?? clock.now());
   if (!set.contains(cursor)) cursor = cursor.subtract(const Duration(days: 1));
   var run = 0;
   while (set.contains(cursor)) {

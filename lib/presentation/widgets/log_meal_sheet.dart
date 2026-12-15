@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -120,7 +121,7 @@ class _PlanMeals extends StatelessWidget {
     final log = context.watch<MealLogCubit>().state;
     final meals = plan == null
         ? const <Meal>[]
-        : planMealsFor(context, plan, DateTime.now(),
+        : planMealsFor(context, plan, clock.now(),
             isLogged: log.isPlannedLogged);
 
     if (meals.isEmpty) {

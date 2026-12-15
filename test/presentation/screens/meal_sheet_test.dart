@@ -89,14 +89,11 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('one line names the nutritionist whose plan this is',
+  testWidgets('the meal screen leaves the nutritionist to the Home card',
       (tester) async {
     await open(tester);
     await tester.pump(const Duration(milliseconds: 50));
-    expect(
-        find.text(
-            ar.mealDetailApprovedBy('female', 'د. فاطمة الزهراء عبد الرحمن')),
-        findsOneWidget);
+    expect(find.textContaining('د. فاطمة الزهراء عبد الرحمن'), findsNothing);
     await unmount(tester);
   });
 

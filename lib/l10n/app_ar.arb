@@ -949,18 +949,6 @@
       }
     }
   },
-  "mealDetailApprovedBy": "{gender, select, male{وجبة ضمن خطة أخصائي التغذية {name}} female{وجبة ضمن خطة أخصائية التغذية {name}} unknown{وجبة ضمن خطة أخصائي التغذية} other{وجبة ضمن خطة {name}}}",
-  "@mealDetailApprovedBy": {
-    "description": "Meal detail: who approved the meal. gender: male | female | other | unknown.",
-    "placeholders": {
-      "gender": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "mealDetailMoreOf": "{macro} أكثر بـ {grams} غ",
   "@mealDetailMoreOf": {
     "description": "How an alternative differs from the planned food: more of a macro.",
@@ -1087,11 +1075,7 @@
   "@measurementsNoReadingsInRange": {
     "description": "UI text in presentation/screens/measurements_screen.dart"
   },
-  "measurementsSmoothStable": "انسيابي ومستقر",
-  "@measurementsSmoothStable": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsTrend": "مسار التغيير",
+  "measurementsTrend": "التغيّر",
   "@measurementsTrend": {
     "description": "UI text in presentation/screens/measurements_screen.dart"
   },
@@ -1135,46 +1119,8 @@
   "@measurementsDeleteFailed": {
     "description": "A reading delete that failed for any other reason."
   },
-  "measurementsSyncNote": "بياناتك متزامنة مع قياسات العيادة وسجلك الشخصي.",
-  "@measurementsSyncNote": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsBodyCircumference": "محيط الجسم",
+  "measurementsBodyCircumference": "قياسات الجسم",
   "@measurementsBodyCircumference": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsOngoingStep": "خطوة مستمرة",
-  "@measurementsOngoingStep": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsLoggingCommitment": "الالتزام بالتسجيل",
-  "@measurementsLoggingCommitment": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsDaysThisWeek": "قياسات هذا الأسبوع: {days} من 7 أيام",
-  "@measurementsDaysThisWeek": {
-    "description": "UI text in presentation/screens/measurements_screen.dart",
-    "placeholders": {
-      "days": {
-        "type": "Object"
-      }
-    }
-  },
-  "measurementsDaysThisMonth": "(أيام مسجّلة هذا الشهر: {days})",
-  "@measurementsDaysThisMonth": {
-    "description": "UI text in presentation/screens/measurements_screen.dart",
-    "placeholders": {
-      "days": {
-        "type": "Object"
-      }
-    }
-  },
-  "measurementsRegularNote": "التسجيل المنتظم يساعد أخصائي التغذية على متابعة نمطك واقتراح الخيارات الأنسب لك.",
-  "@measurementsRegularNote": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
-  },
-  "measurementsLogDaily": "سجّل قياساتك اليومية",
-  "@measurementsLogDaily": {
     "description": "UI text in presentation/screens/measurements_screen.dart"
   },
   "commonCmValue": "{value} سم",
@@ -1185,10 +1131,6 @@
         "type": "Object"
       }
     }
-  },
-  "measurementsSteady": "ثابت ومستقر",
-  "@measurementsSteady": {
-    "description": "UI text in presentation/screens/measurements_screen.dart"
   },
   "measurementEntryTitle": "تفاصيل القياس",
   "@measurementEntryTitle": {
@@ -2035,43 +1977,27 @@
       }
     }
   },
-  "progressTitle": "متابعة التقدم والتقييم",
+  "progressTitle": "التقدم",
   "@progressTitle": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressActiveFile": "ملف نشط",
-  "@progressActiveFile": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressLiveSync": "متزامن مع العيادة",
-  "@progressLiveSync": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressAndMeasurements": "التقدّم والقياسات",
-  "@progressAndMeasurements": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressSpecialistNotes": "ملاحظات الأخصائي",
+  "progressSpecialistNotes": "ملاحظات أخصائيك",
   "@progressSpecialistNotes": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "commonNew": "جديد",
-  "@commonNew": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressCurrentWeight": "الوزن الحالي المسجل",
+  "progressCurrentWeight": "وزنك الآن",
   "@progressCurrentWeight": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressLogWeightToday": "تسجيل وزن جديد اليوم",
+  "progressLogWeightToday": "سجّل وزنك",
   "@progressLogWeightToday": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressWeightTrend": "مسار الوزن",
+  "progressWeightTrend": "الوزن",
   "@progressWeightTrend": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressClinicVsHome": "مقارنة بين قياس العيادة والمنزل",
+  "progressClinicVsHome": "العيادة والمنزل",
   "@progressClinicVsHome": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
@@ -2154,6 +2080,18 @@
     }
   },
   "progressNoReadings": "لا توجد قراءات وزن في هذه الفترة بعد.",
+  "progressChartHighLow": "الأعلى {high} كغ، الأدنى {low} كغ",
+  "@progressChartHighLow": {
+    "description": "Screen-reader label of the weight chart: its highest and lowest reading.",
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
   "progressReviewedBy": "تمت المراجعة من {name}",
   "@progressReviewedBy": {
     "description": "UI text in presentation/screens/progress_screen.dart",
