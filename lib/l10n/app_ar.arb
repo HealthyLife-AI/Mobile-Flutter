@@ -1038,75 +1038,12 @@
       }
     }
   },
-  "mealLoggedOffPlan": "وجبة خارج الخطة",
-  "@mealLoggedOffPlan": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedFromPlan": "وجبة من خطتك الغذائية",
-  "@mealLoggedFromPlan": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedTitle": "تم تسجيل الوجبة بنجاح",
-  "@mealLoggedTitle": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedBody": "تم تحديث سجل اليوم.",
-  "@mealLoggedBody": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedYourMeal": "وجبتك المسجلة",
-  "@mealLoggedYourMeal": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedMealLine": "{plan}  •  {grams} غرام",
-  "@mealLoggedMealLine": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart",
-    "placeholders": {
-      "plan": {
-        "type": "Object"
-      },
-      "grams": {
-        "type": "Object"
-      }
-    }
-  },
-  "mealLoggedGoToPlan": "الانتقال فوراً لخطتي اليومية",
-  "@mealLoggedGoToPlan": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedLogAnother": "تسجيل وجبة أخرى",
-  "@mealLoggedLogAnother": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
   "mealLoggedInstantUpdate": "تحديث فوري",
   "@mealLoggedInstantUpdate": {
     "description": "UI text in presentation/screens/meal_log_success_screen.dart"
   },
-  "mealLoggedDailyAdherence": "الالتزام بالوجبات اليومية",
-  "@mealLoggedDailyAdherence": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedSummary": "سجّلت {logged} من {planned} ({percent}٪)",
-  "@mealLoggedSummary": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart",
-    "placeholders": {
-      "logged": {
-        "type": "Object"
-      },
-      "planned": {
-        "type": "Object"
-      },
-      "percent": {
-        "type": "Object"
-      }
-    }
-  },
   "macroCarbohydrates": "كربوهيدرات",
   "@macroCarbohydrates": {
-    "description": "UI text in presentation/screens/meal_log_success_screen.dart"
-  },
-  "mealLoggedRedirecting": "جارٍ نقلك تلقائياً لخطتي اليومية...",
-  "@mealLoggedRedirecting": {
     "description": "UI text in presentation/screens/meal_log_success_screen.dart"
   },
   "guideNeedHelp": "هل تحتاج مساعدة إضافية؟ تواصل مع أخصائي التغذية عبر المحادثة",
@@ -4789,12 +4726,20 @@
   "mealLogSemantics": "سجّل {meal}",
   "@mealLogSemantics": {
     "description": "Screen-reader label of a meal's one-tap log button.",
-    "placeholders": {"meal": {"type": "String"}}
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
   },
   "mealSwapSemantics": "بدّل أصناف {meal}",
   "@mealSwapSemantics": {
     "description": "Screen-reader label of a meal's swap button.",
-    "placeholders": {"meal": {"type": "String"}}
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
   },
   "mealLoggedSnack": "تم تسجيل {meal}",
   "@mealLoggedSnack": {
@@ -4808,6 +4753,10 @@
   "mealUndo": "تراجع",
   "@mealUndo": {
     "description": "One-tap meal logging on Home."
+  },
+  "mealLoggedDone": "تم",
+  "@mealLoggedDone": {
+    "description": "Confirmation card: closes the card and keeps the log."
   },
   "mealUndoFailed": "تعذّر التراجع. يمكنك حذف الوجبة من سجل اليوم.",
   "@mealUndoFailed": {

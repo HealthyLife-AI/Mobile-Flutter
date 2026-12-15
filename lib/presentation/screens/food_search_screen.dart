@@ -75,6 +75,16 @@ class FoodSearchScreen extends StatelessWidget {
   }
 }
 
+/// Opens the amount screen for [food]. Once the food is logged there, the
+/// search closes too, so the patient is back where they started, under the
+/// confirmation card.
+Future<void> _openQuantity(BuildContext context, SearchableFood food) async {
+  final navigator = Navigator.of(context);
+  final entry = await navigator.push<MealLogEntry>(
+      AppPageRoute(builder: (_) => QuantitySelectorScreen(food: food)));
+  if (entry != null) navigator.pop();
+}
+
 class _FoodSearchView extends StatefulWidget {
   const _FoodSearchView();
 
@@ -672,8 +682,7 @@ class _ResultRowState extends State<_ResultRow>
               onTapDown: (_) => setState(() => _down = true),
               onTapUp: (_) => setState(() => _down = false),
               onTapCancel: () => setState(() => _down = false),
-              onTap: () => Navigator.of(context).push(AppPageRoute(
-                  builder: (_) => QuantitySelectorScreen(food: f))),
+              onTap: () => _openQuantity(context, f),
               child: AnimatedScale(
                 scale: _down ? .97 : 1,
                 duration: const Duration(milliseconds: 120),
@@ -957,14 +966,12 @@ class _CantFindItCard extends StatelessWidget {
           GradientCtaButton(
             label: context.l10n.foodSearchManualEstimate,
             outlined: true,
-            onPressed: () => Navigator.of(context).push(
-              AppPageRoute(
-                  builder: (_) => QuantitySelectorScreen(
-                      food: SearchableFood(
-                          name: context.l10n.foodSearchManualEstimateName,
-                          caloriesPer100g: 100,
-                          macro: 'default'))),
-            ),
+            onPressed: () => _openQuantity(
+                context,
+                SearchableFood(
+                    name: context.l10n.foodSearchManualEstimateName,
+                    caloriesPer100g: 100,
+                    macro: 'default')),
           ),
         ],
       ),
