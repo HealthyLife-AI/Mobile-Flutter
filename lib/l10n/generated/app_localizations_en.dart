@@ -827,18 +827,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String mealDetailApprovedBy(String gender, String name) {
-    String _temp0 = intl.Intl.selectLogic(
-      gender,
-      {
-        'unknown': 'A meal in your nutritionist\'s plan',
-        'other': 'A meal in $name\'s plan',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
   String mealDetailMoreOf(String macro, String grams) {
     return '$macro +$grams g';
   }
@@ -1656,34 +1644,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get progressTitle => 'Progress tracking & evaluation';
+  String get progressTitle => 'Progress';
 
   @override
-  String get progressActiveFile => 'Active file';
-
-  @override
-  String get progressLiveSync => 'Synced with the clinic';
-
-  @override
-  String get progressAndMeasurements => 'Progress';
-
-  @override
-  String get progressSpecialistNotes => 'Notes';
+  String get progressSpecialistNotes => 'Notes from your nutritionist';
 
   @override
   String get commonNew => 'New';
 
   @override
-  String get progressCurrentWeight => 'Current recorded weight';
+  String get progressCurrentWeight => 'Your weight';
 
   @override
-  String get progressLogWeightToday => 'Log a new weight today';
+  String get progressLogWeightToday => 'Log your weight';
 
   @override
-  String get progressWeightTrend => 'Weight trend';
+  String get progressWeightTrend => 'Weight';
 
   @override
-  String get progressClinicVsHome => 'Clinic vs. home measurements';
+  String get progressClinicVsHome => 'Clinic vs home';
 
   @override
   String get progressRange30 => '30 days';
@@ -1742,6 +1721,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressNoReadings => 'No weight readings in this period yet.';
+
+  @override
+  String progressChartHighLow(String high, String low) {
+    return 'Highest $high kg, lowest $low kg';
+  }
 
   @override
   String progressReviewedBy(String name) {

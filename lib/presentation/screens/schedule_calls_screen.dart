@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -102,7 +103,7 @@ class _ScheduleCallsView extends StatelessWidget {
     final upcoming = cubit.scope == AppointmentScope.upcoming
         ? context.watch<AppointmentsCubit>().state
         : null;
-    final now = DateTime.now();
+    final now = clock.now();
     final canBook = upcoming is AsyncSuccess<List<Appointment>> &&
         !upcoming.data.any((item) => item.isOpenAt(now));
     return Scaffold(
@@ -206,10 +207,9 @@ class _NextAppointmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final start = item.startsAt.toLocal();
-    final open = item.isOpenAt(DateTime.now());
-    final link = item.meetingLink == null
-        ? null
-        : Uri.tryParse(item.meetingLink!);
+    final open = item.isOpenAt(clock.now());
+    final link =
+        item.meetingLink == null ? null : Uri.tryParse(item.meetingLink!);
     final buttonStyle = OutlinedButton.styleFrom(
       foregroundColor: Colors.white,
       side: BorderSide(color: Colors.white.withValues(alpha: 0.6)),
@@ -217,7 +217,7 @@ class _NextAppointmentCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.pill)),
       visualDensity: VisualDensity.compact,
     );
-    final days = calendarDaysBetween(DateTime.now(), start);
+    final days = calendarDaysBetween(clock.now(), start);
     final when = days <= 0
         ? l10n.commonToday
         : l10n.scheduleInDays(days, context.localizeDigits(days));
@@ -433,8 +433,8 @@ class _AppointmentCard extends StatelessWidget {
                         .format(start),
                     maxLines: 1,
                     overflow: TextOverflow.clip,
-                    style:
-                        AppTextStyles.tiny.copyWith(color: AppColors.primaryInk)),
+                    style: AppTextStyles.tiny
+                        .copyWith(color: AppColors.primaryInk)),
               ],
             ),
           ),

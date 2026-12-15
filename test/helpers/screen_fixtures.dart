@@ -3,6 +3,7 @@
 // layout checks in test/presentation/flow_layout_test.dart.
 import 'dart:io';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,7 +26,7 @@ String dateOnly(DateTime d) =>
     '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 Map<String, Object?> screenRoutes() {
-  final now = DateTime.now();
+  final now = clock.now();
   DateTime ago(int days) => DateTime(now.year, now.month, now.day - days);
   return {
     'GET me/today': {

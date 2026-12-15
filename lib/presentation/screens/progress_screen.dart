@@ -21,12 +21,11 @@ import '../bloc/nutritionist/nutritionist_cubit.dart';
 import '../bloc/progress/progress_cubit.dart';
 import '../bloc/measurements/measurements_cubit.dart';
 import '../bloc/reviews/reviews_cubit.dart';
-import '../people_view.dart';
 import '../widgets/gradient_cta_button.dart';
 import '../widgets/load_error_view.dart';
+import 'measurements_screen.dart';
 import 'reviews_screen.dart';
 
-import '../widgets/person_avatar.dart';
 import '../../l10n/l10n.dart';
 import '../widgets/state_views.dart';
 
@@ -74,20 +73,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
   static const Color _lavender = AppColors.panel;
   static const Color _mint = AppColors.turquoise;
 
-  int _tab = 0;
   int _chartRange = 0; // 0 = 30 يوماً، 1 = 90 يوماً
-  final GlobalKey _progressKey = GlobalKey();
-  final GlobalKey _notesKey = GlobalKey();
-
-  void _selectTab(int i) {
-    setState(() => _tab = i);
-    final ctx = (i == 0 ? _progressKey : _notesKey).currentContext;
-    if (ctx != null) {
-      Scrollable.ensureVisible(ctx,
-          duration: const Duration(milliseconds: 350),
-          curve: Curves.easeOutCubic);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,22 +85,23 @@ class _ProgressBodyState extends State<_ProgressBody> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _headerCard(),
-              const SizedBox(height: 16),
-              _tabs(),
-              const SizedBox(height: 16),
-              KeyedSubtree(key: _progressKey, child: _weightCard()),
+              Text(context.l10n.progressTitle,
+                  style: AppTextStyles.sectionHeading.copyWith(fontSize: 18)),
+              const SizedBox(height: 14),
+              _weightCard(),
               const SizedBox(height: 16),
               _chartCard(),
               // Under the weight chart; each hides itself while null.
               const WeightInsightCard(padding: EdgeInsets.only(top: 16)),
               const GoalProjectionCard(padding: EdgeInsets.only(top: 16)),
+              const SizedBox(height: 16),
+              _entryRows(),
               const SizedBox(height: 20),
               _vitalsSection(),
               const SizedBox(height: 12),
               _guideLink(),
               const SizedBox(height: 16),
-              KeyedSubtree(key: _notesKey, child: _evaluationCard()),
+              _evaluationCard(),
               ..._keyPointsCard(),
               ..._tasksCard(),
               // Replaces the WhatsApp discussion button (spec, phase 1).
@@ -150,14 +137,14 @@ class _ProgressBodyState extends State<_ProgressBody> {
           ? Icons.arrow_upward_rounded
           : Icons.arrow_downward_rounded;
 
-  /// Dates under the chart. Today is the first label, on the left as in the
-  /// design; the others are a third, two thirds and the whole window back.
-  List<String> _axisLabels(BuildContext context, int days) {
-    final now = DateTime.now();
+  /// The first and last readings' dates, under the two ends of the line.
+  List<String> _axisLabels(BuildContext context, ProgressSnapshot? snapshot) {
+    final trend = snapshot?.weightTrend ?? const <ProgressWeightPoint>[];
+    if (trend.isEmpty) return const [];
+    final dates = [for (final p in trend) p.recordedAt]..sort();
     return [
-      for (final ago in [days, days * 2 ~/ 3, days ~/ 3])
-        context.localizeDigits(
-            numericDate(DateTime(now.year, now.month, now.day - ago))),
+      context.localizeDigits(numericDate(dates.first)),
+      if (dates.length > 1) context.localizeDigits(numericDate(dates.last)),
     ];
   }
 
@@ -192,175 +179,96 @@ class _ProgressBodyState extends State<_ProgressBody> {
       );
     }
 
-    final days = context.read<ProgressCubit>().days;
-    final today = DateTime.now();
+    // The x axis runs from the first reading (left) to the last (right).
+    final newest = snapshot.weightTrend
+        .map((p) => p.recordedAt)
+        .reduce((a, b) => a.isAfter(b) ? a : b);
     final points = [
       for (final p in snapshot.weightTrend)
         _ChartPoint(
-          daysAgo: _daysBetween(today, p.recordedAt).toDouble(),
+          daysAgo: _daysBetween(newest, p.recordedAt).toDouble(),
           weightKg: p.weightKg,
           clinic: p.isClinic,
         ),
     ]..sort((a, b) => a.daysAgo.compareTo(b.daysAgo));
+    final days = points.last.daysAgo < 1 ? 1 : points.last.daysAgo.round();
 
     final weights = [for (final p in points) p.weightKg];
     final low = weights.reduce((a, b) => a < b ? a : b);
     final high = weights.reduce((a, b) => a > b ? a : b);
-    final spread = high - low;
-    final pad = spread * 0.15 < 0.5 ? 0.5 : spread * 0.15;
-    final top = high + pad;
-    final bottom = low - pad;
+    // The grid lines are the highest and the lowest reading.
+    final flat = high - low < 0.1;
+    final top = flat ? high + 0.5 : high;
+    final bottom = flat ? low - 0.5 : low;
     String axis(double kg) => context.localizeDigits(kg.toStringAsFixed(1));
 
-    return CustomPaint(
-      size: Size.infinite,
-      painter: _WeightChartPainter(
-        points: points,
-        days: days,
-        top: top,
-        bottom: bottom,
-        yLabels: [axis(top), axis((top + bottom) / 2), axis(bottom)],
-        tooltip:
-            '${axis(points.first.weightKg)} ${context.l10n.commonKilogramsUnit}',
-        textDirection: Directionality.of(context),
+    return Semantics(
+      label: context.l10n.progressChartHighLow(axis(high), axis(low)),
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: _WeightChartPainter(
+          points: points,
+          days: days,
+          top: top,
+          bottom: bottom,
+          yLabels: [axis(top), axis(bottom)],
+          tooltip:
+              '${axis(points.first.weightKg)} ${context.l10n.commonKilogramsUnit}',
+          textDirection: Directionality.of(context),
+        ),
       ),
     );
   }
 
-  // ── 1) بطاقة العنوان والأخصائية ────────────────────────────────────────
-  Widget _headerCard() {
-    final nutritionist = context.watch<NutritionistCubit>().state.dataOrNull;
-    return _Card(
-      padding: const EdgeInsets.all(16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Expanded(
-            child: Text(context.l10n.progressTitle,
-                style: AppTextStyles.sectionHeading.copyWith(fontSize: 16)),
-          ),
-          _Pill(
-            color: _lavender,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.verified_outlined, size: 15, color: _teal),
-              const SizedBox(width: 4),
-              Text(context.l10n.progressActiveFile,
-                  style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary)),
-            ]),
-          ),
-        ]),
-        const SizedBox(height: 6),
-        Row(children: [
-          Container(
-              width: 6,
-              height: 6,
-              decoration: const BoxDecoration(
-                  color: AppColors.accentGreen, shape: BoxShape.circle)),
-          const SizedBox(width: 6),
-          Text(context.l10n.progressLiveSync,
-              style: AppTextStyles.caption
-                  .copyWith(color: AppColors.primaryInk, fontSize: 11)),
-        ]),
-        const SizedBox(height: 14),
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-              color: _lavender, borderRadius: BorderRadius.circular(14)),
-          child: Row(children: [
-            const _SpecialistAvatar(),
-            const SizedBox(width: 10),
-            // No "online now" claim: the app does not know when the
-            // nutritionist is available.
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (nutritionist != null) ...[
-                      Text(nutritionist.name,
-                          style:
-                              AppTextStyles.cardTitle.copyWith(fontSize: 13)),
-                      if (nutritionist.specialty != null) ...[
-                        const SizedBox(height: 2),
-                        Text(nutritionist.specialty!,
-                            style: AppTextStyles.caption),
-                      ],
-                    ],
-                  ]),
-            ),
-          ]),
-        ),
-      ]),
-    );
-  }
+  // ── Entry rows: the nutritionist's notes and the measurements ─────────
+  Widget _entryRows() {
+    final l10n = context.l10n;
+    final reviews = context.watch<ReviewsCubit>().state.dataOrNull;
+    final unread = reviews?.where((r) => !r.isAcknowledged).length ?? 0;
 
-  // ── 2) التبويبات ──────────────────────────────────────────────────────
-  Widget _tabs() {
-    Widget item(int i, IconData icon, String label, {String? badge}) {
-      final selected = _tab == i;
-      return Expanded(
-        child: GestureDetector(
-          onTap: () => _selectTab(i),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            height: 44,
-            decoration: BoxDecoration(
-              color: selected ? _teal : Colors.transparent,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(icon,
-                  size: 17,
-                  color: selected ? Colors.white : AppColors.textSecondary),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color:
-                            selected ? Colors.white : AppColors.textSecondary)),
-              ),
-              if (badge != null) ...[
-                const SizedBox(width: 8),
+    Widget row(IconData icon, String label, Widget Function() screen,
+        {int count = 0}) {
+      return Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          onTap: () => Navigator.of(context)
+              .push(AppPageRoute(builder: (_) => screen())),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            child: Row(children: [
+              Icon(icon, size: 20, color: _teal),
+              const SizedBox(width: 10),
+              Expanded(child: Text(label, style: AppTextStyles.cardTitle)),
+              if (count > 0)
                 _Pill(
                   color: _mint,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                  child: Text(badge,
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  child: Text(context.localizeDigits(count),
                       style: const TextStyle(
-                          fontSize: 10,
+                          fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: AppColors.success)),
                 ),
-              ],
+              const SizedBox(width: 6),
+              const Icon(Icons.chevron_right_rounded,
+                  size: 20, color: AppColors.textSecondary),
             ]),
           ),
         ),
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: _lavender,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.hairline),
-      ),
-      child: Row(children: [
-        item(0, Icons.trending_down_rounded,
-            context.l10n.progressAndMeasurements),
-        // "New" only while the latest note waits for «فهمت».
-        item(1, Icons.assignment_ind_outlined,
-            context.l10n.progressSpecialistNotes,
-            badge: _latestReview()?.isAcknowledged == false
-                ? context.l10n.commonNew
-                : null),
-      ]),
-    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      row(Icons.assignment_ind_outlined, l10n.progressSpecialistNotes,
+          () => const ReviewsScreen(),
+          count: unread),
+      const SizedBox(height: 10),
+      row(Icons.straighten_rounded, l10n.measurementsTitle,
+          () => const MeasurementsScreen()),
+    ]);
   }
 
   // ── 3) بطاقة الوزن ────────────────────────────────────────────────────
@@ -519,7 +427,8 @@ class _ProgressBodyState extends State<_ProgressBody> {
                 children: [
                   // Flexible, so a narrow phone shortens a label instead of
                   // overflowing the row.
-                  for (final label in _axisLabels(context, cubit.days))
+                  for (final label
+                      in _axisLabels(context, cubit.state.dataOrNull))
                     Flexible(
                       child: Text(label,
                           maxLines: 1,
@@ -528,16 +437,6 @@ class _ProgressBodyState extends State<_ProgressBody> {
                           style: const TextStyle(
                               fontSize: 10.5, color: AppColors.textSecondary)),
                     ),
-                  Flexible(
-                    child: Text(context.l10n.commonToday,
-                        maxLines: 1,
-                        softWrap: false,
-                        overflow: TextOverflow.fade,
-                        style: const TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primaryInk)),
-                  ),
                 ]),
           ),
         ),
@@ -1011,21 +910,6 @@ class _Pill extends StatelessWidget {
   }
 }
 
-/// The nutritionist's avatar, from the real profile. No "online" dot: the app
-/// does not know when the nutritionist is available.
-class _SpecialistAvatar extends StatelessWidget {
-  const _SpecialistAvatar();
-
-  @override
-  Widget build(BuildContext context) {
-    return PersonAvatar(
-      name: nutritionistName(context),
-      size: 48,
-    );
-  }
-}
-
-/// بطاقة قياس حيوي: الاسم يميناً وأيقونة يساراً، والقيمة يميناً ومؤشر التغيّر يساراً.
 class _VitalCard extends StatelessWidget {
   final String label;
   final String value;
@@ -1126,8 +1010,7 @@ class _TaskRow extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-              color: AppColors.panel,
-              borderRadius: BorderRadius.circular(12)),
+              color: AppColors.panel, borderRadius: BorderRadius.circular(12)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 180),
@@ -1196,14 +1079,15 @@ class _WeightChartPainter extends CustomPainter {
   /// Newest first: the first point is the one nearest today.
   final List<_ChartPoint> points;
 
-  /// The window length. The x axis runs from today (left) to [days] ago.
+  /// Days from the first reading (left) to the last (right).
   final int days;
 
   /// The weights at the top and bottom grid lines.
   final double top;
   final double bottom;
 
-  /// Labels for the top, middle and bottom grid lines.
+  /// Labels for the grid lines, top to bottom: the highest and the lowest
+  /// reading.
   final List<String> yLabels;
 
   /// Shown over the newest reading, already localized.
@@ -1222,8 +1106,8 @@ class _WeightChartPainter extends CustomPainter {
     final grid = Paint()
       ..color = AppColors.chipInactiveBg
       ..strokeWidth = 1;
-    for (var i = 0; i < 3; i++) {
-      final y = plot.top + plot.height * i / 2;
+    for (var i = 0; i < yLabels.length; i++) {
+      final y = plot.top + plot.height * i / (yLabels.length - 1);
       _dashed(canvas, Offset(plot.left, y), Offset(plot.right, y), grid);
       final tp = TextPainter(
         text: TextSpan(

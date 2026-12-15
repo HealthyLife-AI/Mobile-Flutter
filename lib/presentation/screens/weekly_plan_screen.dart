@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/state/async_state.dart';
@@ -35,9 +36,9 @@ class WeeklyPlanScreen extends StatefulWidget {
 
 class _WeeklyPlanScreenState extends State<WeeklyPlanScreen> {
   /// Saturday to Friday around today, as the design lays the week out.
-  late final List<DateTime> _week = _weekAround(DateTime.now());
+  late final List<DateTime> _week = _weekAround(clock.now());
   late int _selectedDay = _week
-      .indexWhere((d) => isSameLocalDay(d, DateTime.now()))
+      .indexWhere((d) => isSameLocalDay(d, clock.now()))
       .clamp(0, 6)
       .toInt();
 
@@ -125,7 +126,7 @@ class _WeeklyPlanScreenState extends State<WeeklyPlanScreen> {
           weekday: _weekdayShort(l10n, d),
           dayNumber: d.day,
           calories: plan.totalOn(d).calories.round(),
-          isToday: isSameLocalDay(d, DateTime.now()),
+          isToday: isSameLocalDay(d, clock.now()),
         ),
     ];
     final start = plan.startDate;

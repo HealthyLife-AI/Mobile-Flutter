@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/di/app_dependencies.dart';
@@ -211,7 +212,7 @@ class _OnboardingMeasurementsScreenState
       _saving = true;
       _errors.clear();
     });
-    final now = DateTime.now();
+    final now = clock.now();
     final result =
         await context.read<AppDependencies>().saveMeasurement(MeasurementEntry(
               id: now.microsecondsSinceEpoch.toString(),

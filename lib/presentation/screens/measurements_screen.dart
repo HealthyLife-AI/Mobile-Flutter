@@ -1,4 +1,5 @@
 import '../widgets/measurement_schedule_card.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -92,7 +93,7 @@ class _MeasurementsViewState extends State<_MeasurementsView> {
     final points = weightPointsInRange(
       snapshot.weightTrend,
       days: days,
-      now: DateTime.now(),
+      now: clock.now(),
     );
 
     return ListView(
@@ -316,7 +317,7 @@ class _ReadingsHistory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final now = DateTime.now();
+    final now = clock.now();
     final newest = readings.reversed.take(_shown);
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 8, 10),

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,7 +102,7 @@ void main() {
   testWidgets(
       'server rows are worded from their time, and a tap marks the row read',
       (tester) async {
-    final now = DateTime.now();
+    final now = clock.now();
     final yesterday = DateTime(now.year, now.month, now.day - 1, 12);
     NotificationEntry fromServer(String id, String title, DateTime at) =>
         NotificationEntry(

@@ -1,4 +1,5 @@
 import '../widgets/measurement_schedule_card.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -162,7 +163,7 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen>
     });
 
     final deps = context.read<AppDependencies>();
-    final now = DateTime.now();
+    final now = clock.now();
     final result = await deps.saveMeasurement(MeasurementEntry(
       id: now.microsecondsSinceEpoch.toString(),
       recordedAt: now,
@@ -430,7 +431,7 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen>
                       Text(
                           context.l10n.measurementEntryToday(context
                               .localizeDigits(MaterialLocalizations.of(context)
-                                  .formatFullDate(DateTime.now()))),
+                                  .formatFullDate(clock.now()))),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.body),

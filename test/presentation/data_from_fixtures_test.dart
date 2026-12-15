@@ -165,7 +165,9 @@ final _dateLike = RegExp(r'\d{1,2}/\d{1,2}/\d{4}|\d{1,2}:\d{2}|'
 final Map<String, List<Pattern>> _copy = {
   'home': [RegExp(r'^\d+ من \d+ وجبات مسجلة$')],
   'plan tab': [RegExp(r'^\d{1,2}$')],
-  'progress tab': [RegExp(r'^(30|90) يوماً$')],
+  // The unread-notes count is how many notes wait for «فهمت»: one in both
+  // data sets, which double values but keep the same notes.
+  'progress tab': [RegExp(r'^(30|90) يوماً$'), RegExp(r'^1$')],
   'weekly plan': [RegExp(r'^\d{1,2}$'), RegExp(r'^الأسبوع \d+ من الخطة$')],
   'meal detail': [RegExp(r'^\d+ أصناف غذائية$')],
   // The food on the quantity screen is passed in, not loaded, so it is the

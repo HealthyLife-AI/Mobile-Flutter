@@ -1490,12 +1490,6 @@ abstract class AppLocalizations {
   /// **'سجّل {meal}'**
   String mealDetailLogMeal(String meal);
 
-  /// Meal detail: who approved the meal. gender: male | female | other | unknown.
-  ///
-  /// In ar, this message translates to:
-  /// **'{gender, select, male{وجبة ضمن خطة أخصائي التغذية {name}} female{وجبة ضمن خطة أخصائية التغذية {name}} unknown{وجبة ضمن خطة أخصائي التغذية} other{وجبة ضمن خطة {name}}}'**
-  String mealDetailApprovedBy(String gender, String name);
-
   /// How an alternative differs from the planned food: more of a macro.
   ///
   /// In ar, this message translates to:
@@ -2855,31 +2849,13 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'متابعة التقدم والتقييم'**
+  /// **'التقدم'**
   String get progressTitle;
 
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'ملف نشط'**
-  String get progressActiveFile;
-
-  /// UI text in presentation/screens/progress_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'متزامن مع العيادة'**
-  String get progressLiveSync;
-
-  /// UI text in presentation/screens/progress_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'التقدّم والقياسات'**
-  String get progressAndMeasurements;
-
-  /// UI text in presentation/screens/progress_screen.dart
-  ///
-  /// In ar, this message translates to:
-  /// **'ملاحظات الأخصائي'**
+  /// **'ملاحظات أخصائيك'**
   String get progressSpecialistNotes;
 
   /// UI text in presentation/screens/progress_screen.dart
@@ -2891,25 +2867,25 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'الوزن الحالي المسجل'**
+  /// **'وزنك الآن'**
   String get progressCurrentWeight;
 
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل وزن جديد اليوم'**
+  /// **'سجّل وزنك'**
   String get progressLogWeightToday;
 
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'مسار الوزن'**
+  /// **'الوزن'**
   String get progressWeightTrend;
 
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'مقارنة بين قياس العيادة والمنزل'**
+  /// **'العيادة والمنزل'**
   String get progressClinicVsHome;
 
   /// UI text in presentation/screens/progress_screen.dart
@@ -3013,6 +2989,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد قراءات وزن في هذه الفترة بعد.'**
   String get progressNoReadings;
+
+  /// Screen-reader label of the weight chart: its highest and lowest reading.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعلى {high} كغ، الأدنى {low} كغ'**
+  String progressChartHighLow(String high, String low);
 
   /// UI text in presentation/screens/progress_screen.dart
   ///

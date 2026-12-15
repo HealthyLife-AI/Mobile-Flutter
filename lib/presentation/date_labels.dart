@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
@@ -15,7 +16,7 @@ int calendarDaysBetween(DateTime a, DateTime b) =>
 /// not this year.
 String fullDayLabel(BuildContext context, DateTime date) {
   final material = MaterialLocalizations.of(context);
-  return context.localizeDigits(date.year == DateTime.now().year
+  return context.localizeDigits(date.year == clock.now().year
       ? material.formatMediumDate(date)
       : material.formatFullDate(date));
 }
@@ -23,14 +24,14 @@ String fullDayLabel(BuildContext context, DateTime date) {
 /// "9 نوفمبر" (with the year when it is not this year).
 String shortDateLabel(BuildContext context, DateTime date) {
   final material = MaterialLocalizations.of(context);
-  return context.localizeDigits(date.year == DateTime.now().year
+  return context.localizeDigits(date.year == clock.now().year
       ? material.formatShortMonthDay(date)
       : material.formatShortDate(date));
 }
 
 /// "اليوم" / "أمس" / a short date.
 String relativeDayLabel(BuildContext context, DateTime date) {
-  final days = calendarDaysBetween(date, DateTime.now());
+  final days = calendarDaysBetween(date, clock.now());
   if (days == 0) return context.l10n.commonToday;
   if (days == 1) return context.l10n.commonYesterday;
   return shortDateLabel(context, date);
