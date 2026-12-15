@@ -449,11 +449,12 @@ void main() {
         (tester) async {
       await _layoutErrors(tester, MealDetailScreen(meal: _lunch), _sePhone);
 
-      for (final label in ['مكونات الوجبة والبدائل', 'مرونة الاستبدال الذكي']) {
-        final finder = find.text(label);
+      // Each swap group is headed by the planned food's name (the option
+      // card under it repeats the name, so take the heading: the first).
+      for (final label in ['صدر دجاج مشوي', 'أرز بني']) {
+        final finder = find.text(label).first;
         await tester.scrollUntilVisible(finder, 240,
             scrollable: find.byType(Scrollable).first);
-        expect(finder, findsOneWidget, reason: 'missing "$label"');
         final right = tester.getTopRight(finder).dx;
         expect(
           right,
