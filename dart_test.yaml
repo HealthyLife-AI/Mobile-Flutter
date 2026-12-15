@@ -1,6 +1,6 @@
-# Screenshot tests (test/goldens) show today's date, so they are regenerated on
-# purpose and never compared in a normal run:
-#   flutter test --run-skipped --tags golden --update-goldens test/goldens
+# Screenshot tests (test/goldens) run on one pinned day
+# (test/helpers/pinned_day.dart) and are compared in every run. A pull request
+# that changes a screen regenerates its pictures:
+#   flutter test --tags golden --update-goldens test/goldens
 tags:
-  golden:
-    skip: "Screenshots are regenerated on purpose; see test/goldens."
+  golden: {}

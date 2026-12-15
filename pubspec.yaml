@@ -19,6 +19,7 @@ dependencies:
   shared_preferences: ^2.3.0
   # Date/number formatting used by flutter gen-l10n and formatters.
   intl: any
+  clock: ^1.1.2 # lets tests pin "today" (test/core/time)
   firebase_core: ^3.0.0      # أو أحدث إصدار متوافق
   firebase_messaging: ^15.0.0 # لإدارة الإشعارات (Push Notifications) المطلوبة في التطبيق
   # Opens the OS app-settings page ("Open notification settings") from the

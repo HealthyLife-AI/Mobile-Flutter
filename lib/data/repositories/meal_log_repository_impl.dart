@@ -15,6 +15,7 @@ import '../models/json_read.dart';
 import '../models/meal_log_entry_dto.dart';
 import '../models/server_meal_log.dart';
 import 'meal_log_sync.dart';
+import 'package:clock/clock.dart' as wall;
 
 /// Storage-backed meal log. The in-memory cache is the source of truth for
 /// the running session; storage write-through makes logs survive restarts.
@@ -35,7 +36,7 @@ class MealLogRepositoryImpl implements MealLogRepository, PatientCache {
     this._api, {
     DateTime Function()? clock,
     String Function()? newKey,
-  })  : _clock = clock ?? DateTime.now,
+  })  : _clock = clock ?? wall.clock.now,
         _newKey = newKey ?? newUuidV4;
 
   static const String _path = 'me/meal-logs';
