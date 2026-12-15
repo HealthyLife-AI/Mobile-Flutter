@@ -2076,23 +2076,11 @@
       }
     }
   },
-  "progressTitle": "متابعة التقدم والتقييم",
+  "progressTitle": "التقدم",
   "@progressTitle": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressActiveFile": "ملف نشط",
-  "@progressActiveFile": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressLiveSync": "متزامن مع العيادة",
-  "@progressLiveSync": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressAndMeasurements": "التقدّم والقياسات",
-  "@progressAndMeasurements": {
-    "description": "UI text in presentation/screens/progress_screen.dart"
-  },
-  "progressSpecialistNotes": "ملاحظات الأخصائي",
+  "progressSpecialistNotes": "ملاحظات أخصائيك",
   "@progressSpecialistNotes": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
@@ -2100,19 +2088,19 @@
   "@commonNew": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressCurrentWeight": "الوزن الحالي المسجل",
+  "progressCurrentWeight": "وزنك الآن",
   "@progressCurrentWeight": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressLogWeightToday": "تسجيل وزن جديد اليوم",
+  "progressLogWeightToday": "سجّل وزنك",
   "@progressLogWeightToday": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressWeightTrend": "مسار الوزن",
+  "progressWeightTrend": "الوزن",
   "@progressWeightTrend": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
-  "progressClinicVsHome": "مقارنة بين قياس العيادة والمنزل",
+  "progressClinicVsHome": "العيادة والمنزل",
   "@progressClinicVsHome": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
@@ -2195,6 +2183,18 @@
     }
   },
   "progressNoReadings": "لا توجد قراءات وزن في هذه الفترة بعد.",
+  "progressChartHighLow": "الأعلى {high} كغ، الأدنى {low} كغ",
+  "@progressChartHighLow": {
+    "description": "Screen-reader label of the weight chart: its highest and lowest reading.",
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
   "progressReviewedBy": "تمت المراجعة من {name}",
   "@progressReviewedBy": {
     "description": "UI text in presentation/screens/progress_screen.dart",
