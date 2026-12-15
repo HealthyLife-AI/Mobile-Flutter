@@ -58,6 +58,11 @@ class MealLogEntry {
   /// Empty for an entry that never went to the server.
   final List<SentMealLog> sentLogs;
 
+  /// The food logged, for a food from search. Kept on the device so the
+  /// search can offer it again (recent foods). Null for a plan meal, for an
+  /// entry read from the server, and for entries from before it was kept.
+  final SearchableFood? food;
+
   const MealLogEntry({
     required this.id,
     required this.name,
@@ -67,6 +72,7 @@ class MealLogEntry {
     required this.isOffPlan,
     this.plannedMeal,
     this.sentLogs = const [],
+    this.food,
   });
 
   /// False once the server's edit window has passed for one of its logs
@@ -99,6 +105,7 @@ class MealLogEntry {
         isOffPlan: isOffPlan,
         plannedMeal: plannedMeal,
         sentLogs: sentLogs ?? this.sentLogs,
+        food: food,
       );
 }
 

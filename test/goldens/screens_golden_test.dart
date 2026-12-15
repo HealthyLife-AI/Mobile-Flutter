@@ -10,6 +10,8 @@
 @Tags(['golden'])
 library;
 
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -137,6 +139,57 @@ void main() {
               await tester.enterText(find.byType(TextField).first, 'دجاج');
               await tester.pump(const Duration(milliseconds: 600));
             }));
+    testWidgets('food search, recent foods $t', (tester) {
+      late AppDependencies deps;
+      return _shot(
+          tester,
+          '07b_food_search_recent',
+          size,
+          (d) {
+            deps = d;
+            return Builder(
+                builder: (context) => TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                            builder: (_) => const FoodSearchScreen())),
+                    child: const Text('open')));
+          },
+          routes: (base) => {
+                ...base,
+                'POST me/meal-logs': {'id': 90}
+              },
+          act: (tester) async {
+            // Two foods logged from search, the last one twice.
+            for (final food in const [
+              SearchableFood(
+                  name: 'صدر دجاج مشوي',
+                  caloriesPer100g: 165,
+                  macro: 'protein',
+                  category: 'cookedProtein',
+                  id: 1),
+              SearchableFood(
+                  name: 'شوفان',
+                  caloriesPer100g: 389,
+                  macro: 'carb',
+                  category: 'carb',
+                  id: 4),
+              SearchableFood(
+                  name: 'شوفان',
+                  caloriesPer100g: 389,
+                  macro: 'carb',
+                  category: 'carb',
+                  id: 4),
+            ]) {
+              unawaited(deps.mealLog.logFood(food, grams: 100));
+              for (var i = 0; i < 3; i++) {
+                await tester.runAsync(() =>
+                    Future<void>.delayed(const Duration(milliseconds: 5)));
+                await tester.pump(const Duration(minutes: 1));
+              }
+            }
+            await tester.tap(find.text('open'));
+          });
+    });
     testWidgets(
         'quantity $t',
         (tester) => _shot(

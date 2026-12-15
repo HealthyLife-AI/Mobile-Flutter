@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:healthylife_ai/core/di/app_dependencies.dart';
 import 'package:healthylife_ai/domain/entities/meal_entities.dart';
 import 'package:healthylife_ai/presentation/screens/food_search_screen.dart';
 import 'package:healthylife_ai/presentation/screens/quantity_selector_screen.dart';
@@ -10,6 +13,8 @@ import '../../helpers/screen_fixtures.dart';
 /// Off-plan food: search → amount → log. Nothing is logged from the list;
 /// the amount screen has one control, quick amounts, and a log button that
 /// is always on screen with the calories it adds.
+const _typeToSearch = 'اكتب حرفين على الأقل للبحث.';
+
 void main() {
   setUpAll(() async {
     expect(await loadAppFont(), isTrue);
@@ -105,6 +110,60 @@ void main() {
     await pumpScreen(tester, const Size(360, 800),
         (_) => const QuantitySelectorScreen(food: food));
     expect(find.textContaining('البروتين'), findsNothing);
+    await unmount(tester);
+  });
+  testWidgets(
+      'before typing, the foods eaten recently, each leading to the '
+      'amount', (tester) async {
+    late AppDependencies deps;
+    await pumpScreen(
+        tester,
+        const Size(360, 800),
+        (d) {
+          deps = d;
+          return Builder(
+              builder: (context) => TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                          builder: (_) => const FoodSearchScreen())),
+                  child: const Text('open')));
+        },
+        routes: (base) => {
+              ...base,
+              'POST me/meal-logs': {'id': 90}
+            },
+        act: (tester) async {
+          // Logged the way the amount screen logs it, on the test's clock.
+          unawaited(deps.mealLog.logFood(
+              const SearchableFood(
+                  name: 'شوفان', caloriesPer100g: 389, macro: 'carb', id: 4),
+              grams: 40));
+          for (var i = 0; i < 6; i++) {
+            await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 5)));
+            await tester.pump(const Duration(milliseconds: 200));
+          }
+          await tester.tap(find.text('open'));
+        });
+
+    expect(find.text('أكلتها مؤخرًا'), findsOneWidget);
+    expect(find.text('شوفان'), findsOneWidget);
+    expect(find.text(_typeToSearch), findsNothing);
+
+    await tester.tap(find.text('الكمية').first);
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(QuantitySelectorScreen), findsOneWidget);
+    expect(find.text('شوفان'), findsWidgets);
+    await unmount(tester);
+  });
+
+  testWidgets('with nothing eaten yet, it asks to type', (tester) async {
+    await pumpScreen(
+        tester, const Size(360, 800), (_) => const FoodSearchScreen());
+    expect(find.text('أكلتها مؤخرًا'), findsNothing);
+    expect(find.text(_typeToSearch), findsOneWidget);
     await unmount(tester);
   });
 }

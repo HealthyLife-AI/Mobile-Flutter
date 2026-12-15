@@ -131,6 +131,33 @@ void main() {
     expect(body.containsKey('meal_item_id'), isFalse);
   });
 
+  test('an off-plan food is kept with its entry, through a restart', () async {
+    const eggs = SearchableFood(
+      name: 'Eggs',
+      caloriesPer100g: 155,
+      macro: 'protein',
+      category: 'dairy',
+      id: 9,
+      allergens: ['eggs'],
+      proteinPer100g: 13,
+      carbsPer100g: 1.1,
+      fatPer100g: 11,
+    );
+    await repository.logFood(eggs, grams: 120);
+
+    final restarted = MealLogRepositoryImpl(storage, queue, api);
+    final food = (await restarted.getEntries()).valueOrNull!.single.food!;
+
+    expect(food.id, 9);
+    expect(food.name, 'Eggs');
+    expect(food.caloriesPer100g, 155);
+    expect(food.macro, 'protein');
+    expect(food.category, 'dairy');
+    expect(food.allergens, ['eggs']);
+    expect([food.proteinPer100g, food.carbsPer100g, food.fatPer100g],
+        [13, 1.1, 11]);
+  });
+
   test('each log gets its own key', () async {
     await repository.logFood(_rice, grams: 100);
     await repository.logFood(_rice, grams: 100);
