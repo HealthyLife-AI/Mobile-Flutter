@@ -1244,11 +1244,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingMeasurementsPickWeight => 'Choose your weight';
 
   @override
-  String commonKilogramsValue(Object value) {
-    return '$value kg';
-  }
-
-  @override
   String get onboardingMeasurementsTitle => 'Initial measurements';
 
   @override
@@ -1260,9 +1255,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingMeasurementsMandatory => 'Mandatory';
-
-  @override
-  String get commonKilogramsUnit => 'kg';
 
   @override
   String get onboardingMeasurementsTapToChoose => 'Tap to choose';

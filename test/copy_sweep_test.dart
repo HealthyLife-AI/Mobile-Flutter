@@ -305,4 +305,21 @@ void main() {
     ];
     expect(unused, isEmpty);
   });
+
+  /// One spelling of the weight unit: «كغ» in Arabic, "kg" in English. The
+  /// card used to show «كجم» beside a «كغ» line.
+  test('the weight unit is «كغ» and "kg" everywhere', () {
+    Map<String, dynamic> read(String locale) =>
+        jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    List<String> offenders(String locale, RegExp other) => [
+      for (final entry in read(locale).entries)
+        if (entry.value is String && other.hasMatch(entry.value as String))
+          entry.key,
+    ];
+
+    expect(offenders('ar', RegExp('كجم|كلغ|كيلوجرام|كيلوغرام')), isEmpty);
+    expect(offenders('en', RegExp(r'\b(Kg|KG|kgs|kilograms?)\b')), isEmpty);
+  });
 }
+

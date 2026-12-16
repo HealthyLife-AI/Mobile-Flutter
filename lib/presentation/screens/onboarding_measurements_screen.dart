@@ -147,7 +147,7 @@ class _OnboardingMeasurementsScreenState
                               .map(
                                 (value) => Center(
                                   child: Text(
-                                    context.l10n.commonKilogramsValue(
+                                    context.l10n.commonKgValue(
                                         value.toStringAsFixed(1)),
                                     style: AppTextStyles.body.copyWith(
                                       fontWeight: FontWeight.w700,
@@ -386,7 +386,7 @@ class _OnboardingMeasurementsScreenState
                                                   bottom: 8),
                                               child: Text(
                                                   context
-                                                      .l10n.commonKilogramsUnit,
+                                                      .l10n.commonKgUnit,
                                                   style:
                                                       AppTextStyles.secondary),
                                             ),

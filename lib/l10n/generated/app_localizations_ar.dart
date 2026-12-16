@@ -1222,11 +1222,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingMeasurementsPickWeight => 'اختر وزنك';
 
   @override
-  String commonKilogramsValue(Object value) {
-    return '$value كجم';
-  }
-
-  @override
   String get onboardingMeasurementsTitle => 'القياسات الأولية';
 
   @override
@@ -1240,16 +1235,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingMeasurementsMandatory => 'إلزامي';
 
   @override
-  String get commonKilogramsUnit => 'كجم';
-
-  @override
   String get onboardingMeasurementsTapToChoose => 'اضغط للاختيار';
 
   @override
-  String get onboardingMeasurementsMaxWeight => '160 كجم';
+  String get onboardingMeasurementsMaxWeight => '160 كغ';
 
   @override
-  String get onboardingMeasurementsMinWeight => '40 كجم';
+  String get onboardingMeasurementsMinWeight => '40 كغ';
 
   @override
   String get onboardingMeasurementsTip =>

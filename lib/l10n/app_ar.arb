@@ -1540,15 +1540,6 @@
   "@onboardingMeasurementsPickWeight": {
     "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
   },
-  "commonKilogramsValue": "{value} كجم",
-  "@commonKilogramsValue": {
-    "description": "UI text in presentation/screens/onboarding_measurements_screen.dart",
-    "placeholders": {
-      "value": {
-        "type": "Object"
-      }
-    }
-  },
   "onboardingMeasurementsTitle": "القياسات الأولية",
   "@onboardingMeasurementsTitle": {
     "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
@@ -1565,19 +1556,15 @@
   "@onboardingMeasurementsMandatory": {
     "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
   },
-  "commonKilogramsUnit": "كجم",
-  "@commonKilogramsUnit": {
-    "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
-  },
   "onboardingMeasurementsTapToChoose": "اضغط للاختيار",
   "@onboardingMeasurementsTapToChoose": {
     "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
   },
-  "onboardingMeasurementsMaxWeight": "160 كجم",
+  "onboardingMeasurementsMaxWeight": "160 كغ",
   "@onboardingMeasurementsMaxWeight": {
     "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
   },
-  "onboardingMeasurementsMinWeight": "40 كجم",
+  "onboardingMeasurementsMinWeight": "40 كغ",
   "@onboardingMeasurementsMinWeight": {
     "description": "UI text in presentation/screens/onboarding_measurements_screen.dart"
   },
