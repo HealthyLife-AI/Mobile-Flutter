@@ -129,7 +129,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
     final change = snapshot?.weightChangeKg ?? 0;
     final sign = change > 0 ? '+' : (change < 0 ? '−' : '');
     final digits = context.localizeDigits(change.abs().toStringAsFixed(1));
-    return '$sign$digits ${context.l10n.commonKilogramsUnit}';
+    return '$sign$digits ${context.l10n.commonKgUnit}';
   }
 
   /// «نزل وزنك 1.4 كغ منذ أول قياس» or «زاد وزنك …»: the same plain words and
@@ -224,7 +224,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
           bottom: bottom,
           yLabels: [axis(top), axis(bottom)],
           tooltip:
-              '${axis(points.first.weightKg)} ${context.l10n.commonKilogramsUnit}',
+              '${axis(points.first.weightKg)} ${context.l10n.commonKgUnit}',
           textDirection: Directionality.of(context),
         ),
       ),
@@ -304,7 +304,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
                           fontSize: 26,
                           fontWeight: FontWeight.w800)),
                   const SizedBox(width: 4),
-                  Text(context.l10n.commonKilogramsUnit,
+                  Text(context.l10n.commonKgUnit,
                       style: AppTextStyles.body
                           .copyWith(fontWeight: FontWeight.w700)),
                 ]),

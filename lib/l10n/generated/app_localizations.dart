@@ -2195,12 +2195,6 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/onboarding_measurements_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'{value} كجم'**
-  String commonKilogramsValue(Object value);
-
-  /// UI text in presentation/screens/onboarding_measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'القياسات الأولية'**
   String get onboardingMeasurementsTitle;
 
@@ -2225,25 +2219,19 @@ abstract class AppLocalizations {
   /// UI text in presentation/screens/onboarding_measurements_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'كجم'**
-  String get commonKilogramsUnit;
-
-  /// UI text in presentation/screens/onboarding_measurements_screen.dart
-  ///
-  /// In ar, this message translates to:
   /// **'اضغط للاختيار'**
   String get onboardingMeasurementsTapToChoose;
 
   /// UI text in presentation/screens/onboarding_measurements_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'160 كجم'**
+  /// **'160 كغ'**
   String get onboardingMeasurementsMaxWeight;
 
   /// UI text in presentation/screens/onboarding_measurements_screen.dart
   ///
   /// In ar, this message translates to:
-  /// **'40 كجم'**
+  /// **'40 كغ'**
   String get onboardingMeasurementsMinWeight;
 
   /// UI text in presentation/screens/onboarding_measurements_screen.dart

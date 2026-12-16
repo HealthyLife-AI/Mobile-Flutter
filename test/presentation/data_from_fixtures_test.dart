@@ -190,7 +190,7 @@ final Map<String, List<Pattern>> _copy = {
   'onboarding health': [RegExp(r'أوميغا 3'), RegExp(r'^خطوة 2 من 3')],
   'onboarding measurements': [
     RegExp(r'^[1-3]$'),
-    RegExp(r'^(40|160) كجم$'),
+    RegExp(r'^(40|160) كغ$'),
     '70.5',
     RegExp(r'^خطوة 1 من 3'),
   ],
