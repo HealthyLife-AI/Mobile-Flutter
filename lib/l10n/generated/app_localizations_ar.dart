@@ -1582,6 +1582,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get progressCurrentWeight => 'وزنك الآن';
 
   @override
+  String progressWeightDownSinceFirst(String kg) {
+    return 'نزل وزنك $kg كغ منذ أول قياس';
+  }
+
+  @override
+  String progressWeightUpSinceFirst(String kg) {
+    return 'زاد وزنك $kg كغ منذ أول قياس';
+  }
+
+  @override
   String get progressLogWeightToday => 'سجّل وزنك';
 
   @override

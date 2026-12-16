@@ -25,6 +25,8 @@ class ProgressDto {
         percent: _number(adherence?['adherence_percent'])?.round(),
         changePp: _number(adherence?['change_pp'])?.round(),
       ),
+      startWeightKg:
+          _number(_map(json['weight_start'])?['weight_kg'])?.toDouble(),
     );
   }
 

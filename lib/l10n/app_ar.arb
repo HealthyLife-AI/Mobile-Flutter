@@ -1989,6 +1989,24 @@
   "@progressCurrentWeight": {
     "description": "UI text in presentation/screens/progress_screen.dart"
   },
+  "progressWeightDownSinceFirst": "نزل وزنك {kg} كغ منذ أول قياس",
+  "@progressWeightDownSinceFirst": {
+    "description": "Under the current weight: how much it went down since the first reading ever. Neutral wording.",
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "progressWeightUpSinceFirst": "زاد وزنك {kg} كغ منذ أول قياس",
+  "@progressWeightUpSinceFirst": {
+    "description": "Under the current weight: how much it went up since the first reading ever. Same neutral wording as the down line.",
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
   "progressLogWeightToday": "سجّل وزنك",
   "@progressLogWeightToday": {
     "description": "UI text in presentation/screens/progress_screen.dart"

@@ -460,6 +460,8 @@
   "progressTitle": "Progress",
   "progressSpecialistNotes": "Notes from your nutritionist",
   "progressCurrentWeight": "Your weight",
+  "progressWeightDownSinceFirst": "Your weight is down {kg} kg since your first measurement",
+  "progressWeightUpSinceFirst": "Your weight is up {kg} kg since your first measurement",
   "progressLogWeightToday": "Log your weight",
   "progressWeightTrend": "Weight",
   "progressClinicVsHome": "Clinic vs home",

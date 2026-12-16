@@ -43,6 +43,7 @@ class ProgressSnapshot {
     required this.latestWeightKg,
     required this.weightChangeKg,
     required this.adherence,
+    this.startWeightKg,
   });
 
   /// Oldest first, ready to plot.
@@ -55,4 +56,18 @@ class ProgressSnapshot {
   final double? weightChangeKg;
 
   final AdherenceSummary adherence;
+
+  /// The first weight ever recorded, whatever the window (`weight_start`).
+  /// Null when there is none, or the server does not send it yet.
+  final double? startWeightKg;
+
+  /// The weight now minus the first weight ever, to one decimal. Null when
+  /// either is missing or the weight has not moved, so nothing is shown.
+  double? get weightSinceStartKg {
+    final start = startWeightKg;
+    final latest = latestWeightKg;
+    if (start == null || latest == null) return null;
+    final change = ((latest - start) * 10).round() / 10;
+    return change == 0 ? null : change;
+  }
 }

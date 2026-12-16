@@ -103,4 +103,21 @@ void main() {
     expect(snapshot.weightChangeKg, isNull);
     expect(snapshot.adherence.percent, isNull);
   });
+
+  test('weight_start gives the first weight ever; missing or malformed, none',
+      () {
+    final first = ProgressDto.fromJson({
+      ..._answer(),
+      'weight_start': {'recorded_at': '2025-06-01', 'weight_kg': 91.4},
+    });
+    final oldServer = ProgressDto.fromJson(_answer());
+    final malformed = ProgressDto.fromJson({
+      ..._answer(),
+      'weight_start': {'recorded_at': '2025-06-01', 'weight_kg': '91.4'},
+    });
+
+    expect(first.startWeightKg, 91.4);
+    expect(oldServer.startWeightKg, isNull);
+    expect(malformed.startWeightKg, isNull);
+  });
 }

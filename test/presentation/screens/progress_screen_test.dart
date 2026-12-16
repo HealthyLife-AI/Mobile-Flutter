@@ -53,10 +53,12 @@ Map<String, Object?> _answers({
   List<Object> reviews = const [],
   String? whatsapp,
   List<Object> appointments = const [],
+  Object? weightStart,
 }) => {
   'me/progress': {
     'weight_trend': trend,
     'adherence': {'adherence_percent': 80},
+    if (weightStart != null) 'weight_start': weightStart,
   },
   'me/nutritionist': {
     'name': 'د. سامر',
@@ -261,6 +263,41 @@ void main() {
     await open(tester, _answers());
     expect(find.text('وزنك الآن'), findsOneWidget);
     expect(find.text('سجّل وزنك'), findsOneWidget);
+  });
+
+  group('the weight since the first measurement', () {
+    Map<String, Object?> point(num kg) => {
+      'recorded_at': '2026-10-08',
+      'weight_kg': kg,
+      'source': 'self-reported',
+    };
+    Map<String, Object?> start(num kg) => {
+      'recorded_at': '2025-06-01',
+      'weight_kg': kg,
+    };
+
+    testWidgets('down, in plain words', (tester) async {
+      await open(tester, _answers(trend: [point(84.6)], weightStart: start(86)));
+      expect(find.text('نزل وزنك 1.4 كغ منذ أول قياس'), findsOneWidget);
+    });
+
+    testWidgets('up, in the same plain words', (tester) async {
+      await open(tester, _answers(trend: [point(81)], weightStart: start(80)));
+      expect(find.text('زاد وزنك 1.0 كغ منذ أول قياس'), findsOneWidget);
+    });
+
+    for (final (name, answers) in [
+      ('an older server sends no start', _answers(trend: [point(81)])),
+      (
+        'the weight has not moved',
+        _answers(trend: [point(81)], weightStart: start(81.02)),
+      ),
+    ]) {
+      testWidgets('no line when $name', (tester) async {
+        await open(tester, answers);
+        expect(find.textContaining('منذ أول قياس'), findsNothing);
+      });
+    }
   });
 
   testWidgets('the notes row counts the unread notes and opens them', (

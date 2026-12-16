@@ -130,6 +130,8 @@ Map<String, Object?> screenRoutes() {
           },
       ],
       'adherence': {'adherence_percent': 78},
+      // The first reading ever, before the six weeks on the chart.
+      'weight_start': {'recorded_at': dateOnly(ago(120)), 'weight_kg': 89.5},
     },
     'GET me/nutritionist': {
       'name': 'د. فاطمة الزهراء عبد الرحمن',
