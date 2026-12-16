@@ -132,6 +132,17 @@ class _ProgressBodyState extends State<_ProgressBody> {
     return '$sign$digits ${context.l10n.commonKilogramsUnit}';
   }
 
+  /// «نزل وزنك 1.4 كغ منذ أول قياس» or «زاد وزنك …»: the same plain words and
+  /// colour either way, since some patients aim to gain.
+  String? _sinceStartText(BuildContext context, ProgressSnapshot? snapshot) {
+    final change = snapshot?.weightSinceStartKg;
+    if (change == null) return null;
+    final kg = context.localizeDigits(change.abs().toStringAsFixed(1));
+    return change < 0
+        ? context.l10n.progressWeightDownSinceFirst(kg)
+        : context.l10n.progressWeightUpSinceFirst(kg);
+  }
+
   IconData _changeIcon(ProgressSnapshot? snapshot) =>
       (snapshot?.weightChangeKg ?? 0) > 0
           ? Icons.arrow_upward_rounded
@@ -274,6 +285,7 @@ class _ProgressBodyState extends State<_ProgressBody> {
   // ── 3) بطاقة الوزن ────────────────────────────────────────────────────
   Widget _weightCard() {
     final snapshot = context.watch<ProgressCubit>().state.dataOrNull;
+    final sinceStart = _sinceStartText(context, snapshot);
     return _Card(
       padding: const EdgeInsets.all(18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -312,6 +324,10 @@ class _ProgressBodyState extends State<_ProgressBody> {
               ]),
             ),
         ]),
+        if (sinceStart != null) ...[
+          const SizedBox(height: 8),
+          Text(sinceStart, style: AppTextStyles.secondary),
+        ],
         const SizedBox(height: 16),
         SizedBox(
           height: 48,

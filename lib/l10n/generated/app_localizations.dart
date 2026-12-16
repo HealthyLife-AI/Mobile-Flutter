@@ -2804,6 +2804,18 @@ abstract class AppLocalizations {
   /// **'وزنك الآن'**
   String get progressCurrentWeight;
 
+  /// Under the current weight: how much it went down since the first reading ever. Neutral wording.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزل وزنك {kg} كغ منذ أول قياس'**
+  String progressWeightDownSinceFirst(String kg);
+
+  /// Under the current weight: how much it went up since the first reading ever. Same neutral wording as the down line.
+  ///
+  /// In ar, this message translates to:
+  /// **'زاد وزنك {kg} كغ منذ أول قياس'**
+  String progressWeightUpSinceFirst(String kg);
+
   /// UI text in presentation/screens/progress_screen.dart
   ///
   /// In ar, this message translates to:
