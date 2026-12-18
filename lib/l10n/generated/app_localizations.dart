@@ -6799,6 +6799,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أوقات الرد المعتادة: {hours}'**
   String planPreparingReplyHours(String hours);
+
+  /// No description provided for @recipeSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصفة: {name}'**
+  String recipeSectionTitle(String name);
+
+  /// No description provided for @recipeIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكوّنات'**
+  String get recipeIngredients;
+
+  /// No description provided for @recipeSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوات'**
+  String get recipeSteps;
+
+  /// No description provided for @recipeServings.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{حصة واحدة} =2{حصتان} few{{count} حصص} other{{count} حصة}}'**
+  String recipeServings(int count);
+
+  /// No description provided for @recipeServingsOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُسجَّل بالحصص فقط'**
+  String get recipeServingsOnly;
 }
 
 class _AppLocalizationsDelegate

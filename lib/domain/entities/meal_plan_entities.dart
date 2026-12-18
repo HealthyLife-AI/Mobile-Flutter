@@ -43,6 +43,42 @@ enum FoodPrepLevel { noCook, easy, normal, unknown }
 /// One planned food, or one of its alternatives. Its [id] is the
 /// `meal_item_id` a log of it carries (6.1). The nutritionist swapping a food
 /// gives the item a new id, so ids are never kept across plan reads.
+/// A recipe on a plan item (API: `items[].recipe`): the steps and ingredients,
+/// shown on the meal screen. It travels with the plan, so it is cached offline
+/// with it. Null on an item that is an ordinary food.
+class PlanRecipe {
+  const PlanRecipe({
+    required this.name,
+    required this.servings,
+    required this.gramsLoggable,
+    this.instructions = const [],
+    this.ingredients = const [],
+  });
+
+  final String name;
+  final int servings;
+
+  /// False when the recipe has no cooked weight: it is logged in servings
+  /// only and never offered the grams screen.
+  final bool gramsLoggable;
+  final List<String> instructions;
+  final List<PlanRecipeIngredient> ingredients;
+}
+
+class PlanRecipeIngredient {
+  const PlanRecipeIngredient(
+      {this.nameAr, this.nameEn, required this.grams, this.note});
+
+  final String? nameAr;
+  final String? nameEn;
+  final double grams;
+  final String? note;
+
+  /// The name in the app's language, falling back to the other one.
+  String nameFor({required bool arabic}) =>
+      (arabic ? nameAr ?? nameEn : nameEn ?? nameAr) ?? '';
+}
+
 class PlanItem {
   const PlanItem({
     required this.id,
@@ -52,6 +88,7 @@ class PlanItem {
     this.alternatives = const [],
     this.costTier = FoodCostTier.unknown,
     this.prepLevel = FoodPrepLevel.unknown,
+    this.recipe,
   });
 
   final int id;
@@ -65,6 +102,9 @@ class PlanItem {
   final List<PlanItem> alternatives;
   final FoodCostTier costTier;
   final FoodPrepLevel prepLevel;
+
+  /// Set when the food is a recipe.
+  final PlanRecipe? recipe;
 
   /// Shows the "economical" badge (meal detail and alternatives only).
   bool get isEconomical => costTier == FoodCostTier.economical;

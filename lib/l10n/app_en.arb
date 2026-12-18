@@ -1329,5 +1329,10 @@
   },
   "planPreparingByNutritionist": "Your nutritionist prepares it for you",
   "planPreparingByNutritionistHint": "Based on your goals and initial measurements, and reviewed before it reaches you",
-  "planPreparingReplyHours": "Usual reply hours: {hours}"
+  "planPreparingReplyHours": "Usual reply hours: {hours}",
+  "recipeSectionTitle": "Recipe: {name}",
+  "recipeIngredients": "Ingredients",
+  "recipeSteps": "Steps",
+  "recipeServings": "{count, plural, =1{1 serving} other{{count} servings}}",
+  "recipeServingsOnly": "Logged in servings only"
 }
