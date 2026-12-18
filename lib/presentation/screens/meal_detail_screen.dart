@@ -155,6 +155,14 @@ class _MealDetailScreenState extends State<MealDetailScreen>
                 },
               ),
             ),
+          // The recipe of each chosen item (its ingredients and steps).
+          for (var gi = 0; gi < groups.length; gi++)
+            if (groups[gi]
+                    .options[_selectedIndex(gi, groups[gi])]
+                    .planItem
+                    ?.recipe
+                case final recipe?)
+              _RecipeCard(recipe: recipe),
         ],
       ),
       bottomNavigationBar: _TotalsBar(
@@ -173,6 +181,73 @@ class _MealDetailScreenState extends State<MealDetailScreen>
 // ═════════════════════════════════════════════════════════════════════════
 /// The meal's live total (kcal, and each macro with its label next to the
 /// number) and the log button, pinned under the choices.
+/// A recipe's ingredients and steps under the choices, for the item picked.
+class _RecipeCard extends StatelessWidget {
+  final PlanRecipe recipe;
+
+  const _RecipeCard({required this.recipe});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.all(color: AppColors.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.recipeSectionTitle(recipe.name),
+              style: AppTextStyles.cardTitle.copyWith(fontSize: 14)),
+          const SizedBox(height: 4),
+          Text(
+            recipe.gramsLoggable
+                ? l10n.recipeServings(recipe.servings)
+                : '${l10n.recipeServings(recipe.servings)} · ${l10n.recipeServingsOnly}',
+            style: AppTextStyles.cardTitle.copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                color: AppColors.textSecondary),
+          ),
+          if (recipe.ingredients.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(l10n.recipeIngredients,
+                style: AppTextStyles.cardTitle.copyWith(fontSize: 13)),
+            const SizedBox(height: 4),
+            for (final line in recipe.ingredients)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Text(
+                  '• ${line.nameFor(arabic: arabic)} · ${line.grams.round()} g'
+                  '${line.note == null ? '' : ' (${line.note})'}',
+                  style: const TextStyle(fontSize: 13),
+                ),
+              ),
+          ],
+          if (recipe.instructions.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(l10n.recipeSteps,
+                style: AppTextStyles.cardTitle.copyWith(fontSize: 13)),
+            const SizedBox(height: 4),
+            for (var i = 0; i < recipe.instructions.length; i++)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Text('${i + 1}. ${recipe.instructions[i]}',
+                    style: const TextStyle(fontSize: 13)),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 class _TotalsBar extends StatelessWidget {
   const _TotalsBar({
     required this.calories,

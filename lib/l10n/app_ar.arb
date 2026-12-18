@@ -4715,5 +4715,24 @@
         "type": "String"
       }
     }
+  },
+  "recipeSectionTitle": "وصفة: {name}",
+  "recipeIngredients": "المكوّنات",
+  "recipeSteps": "الخطوات",
+  "recipeServings": "{count, plural, =1{حصة واحدة} =2{حصتان} few{{count} حصص} other{{count} حصة}}",
+  "recipeServingsOnly": "تُسجَّل بالحصص فقط",
+  "@recipeSectionTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recipeServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

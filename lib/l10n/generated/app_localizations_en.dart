@@ -3975,4 +3975,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String planPreparingReplyHours(String hours) {
     return 'Usual reply hours: $hours';
   }
+
+  @override
+  String recipeSectionTitle(String name) {
+    return 'Recipe: $name';
+  }
+
+  @override
+  String get recipeIngredients => 'Ingredients';
+
+  @override
+  String get recipeSteps => 'Steps';
+
+  @override
+  String recipeServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeServingsOnly => 'Logged in servings only';
 }

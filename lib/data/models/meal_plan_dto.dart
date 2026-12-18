@@ -107,9 +107,42 @@ abstract final class MealPlanDto {
             (foodJson is Map ? foodJson['cost_tier'] : null)),
         prepLevel: _prepLevel(json['prep_level'] ??
             (foodJson is Map ? foodJson['prep_level'] : null)),
+        recipe: _recipe(json['recipe']),
       ));
     }
     return items;
+  }
+
+  static PlanRecipe? _recipe(Object? raw) {
+    if (raw is! Map) return null;
+    final name = _text(raw['name']);
+    if (name == null) return null;
+    final steps = raw['instructions'];
+    final lines = raw['ingredients'];
+    return PlanRecipe(
+      name: name,
+      servings: _int(raw['servings']) ?? 1,
+      gramsLoggable: raw['grams_loggable'] == true,
+      instructions: [
+        if (steps is List)
+          for (final step in steps)
+            if (_text(step) != null) _text(step)!,
+      ],
+      ingredients: [
+        if (lines is List)
+          for (final line in lines.whereType<Map>())
+            if (_text(line['name_ar']) != null ||
+                _text(line['name_en']) != null)
+              PlanRecipeIngredient(
+                nameAr: _text(line['name_ar']),
+                nameEn: _text(line['name_en']),
+                grams: line['quantity_g'] is num
+                    ? (line['quantity_g'] as num).toDouble()
+                    : 0,
+                note: _text(line['note']),
+              ),
+      ],
+    );
   }
 
   static FoodCostTier _costTier(Object? raw) => switch (raw) {

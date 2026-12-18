@@ -94,6 +94,49 @@ void main() {
       expect(plan.meals.first.items.first.costTier, FoodCostTier.unknown);
     });
 
+    test('an item that is a recipe carries its steps and ingredients', () {
+      final json = samplePlanJson();
+      final item = ((((json['meals'] as List).first as Map)['items'] as List)
+          .first as Map);
+      item['recipe'] = {
+        'id': 3,
+        'name': 'مجدرة',
+        'servings': 3,
+        'cooked_weight_g': null,
+        'grams_loggable': false,
+        'instructions': ['انقع العدس.', '  ', 'اطبخ مع الأرز.'],
+        'photo_url': null,
+        'ingredients': [
+          {
+            'name_ar': 'عدس',
+            'name_en': 'Lentils',
+            'quantity_g': 120.0,
+            'note': 'منقوع'
+          },
+          {'name_ar': null, 'name_en': 'Rice', 'quantity_g': 80, 'note': null},
+          {'name_ar': null, 'name_en': null, 'quantity_g': 5},
+        ],
+      };
+
+      final recipe =
+          MealPlanDto.fromJson(json)!.meals.first.items.first.recipe!;
+      expect(recipe.name, 'مجدرة');
+      expect(recipe.servings, 3);
+      expect(recipe.gramsLoggable, isFalse);
+      expect(recipe.instructions, ['انقع العدس.', 'اطبخ مع الأرز.']);
+      expect(recipe.ingredients, hasLength(2),
+          reason: 'a nameless line is dropped');
+      expect(recipe.ingredients.first.nameFor(arabic: true), 'عدس');
+      expect(recipe.ingredients.first.nameFor(arabic: false), 'Lentils');
+      expect(recipe.ingredients.last.nameFor(arabic: true), 'Rice',
+          reason: 'falls back to the other language');
+    });
+
+    test('an ordinary food has no recipe', () {
+      final plan = MealPlanDto.fromJson(samplePlanJson())!;
+      expect(plan.meals.first.items.first.recipe, isNull);
+    });
+
     test('economical and no-cook alternatives come first', () {
       PlanItem item(int id,
               {FoodCostTier cost = FoodCostTier.unknown,
