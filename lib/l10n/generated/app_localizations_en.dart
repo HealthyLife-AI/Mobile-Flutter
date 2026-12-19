@@ -4000,4 +4000,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recipeServingsOnly => 'Logged in servings only';
+
+  @override
+  String get servingsTitle => 'Servings';
+
+  @override
+  String servingsCount(String count) {
+    return '$count servings';
+  }
+
+  @override
+  String get servingsHint => 'This recipe is logged by servings.';
 }

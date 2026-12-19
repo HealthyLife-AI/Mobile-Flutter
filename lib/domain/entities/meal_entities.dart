@@ -191,6 +191,18 @@ class SearchableFood {
   final double? carbsPer100g;
   final double? fatPer100g;
 
+  /// False for a recipe without a cooked weight: it is logged in servings and
+  /// never offered the grams screen. True for every other food.
+  final bool gramsLoggable;
+
+  /// One serving in grams (a recipe only), to turn servings into a log.
+  final double? servingGrams;
+
+  /// Whether the app logs this food on the servings screen instead of the
+  /// grams screen.
+  bool get isServingsOnly =>
+      !gramsLoggable && servingGrams != null && servingGrams! > 0;
+
   const SearchableFood(
       {required this.name,
       required this.caloriesPer100g,
@@ -202,5 +214,7 @@ class SearchableFood {
       this.shoppingSection,
       this.proteinPer100g,
       this.carbsPer100g,
-      this.fatPer100g});
+      this.fatPer100g,
+      this.gramsLoggable = true,
+      this.servingGrams});
 }
