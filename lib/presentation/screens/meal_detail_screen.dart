@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/di/app_dependencies.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -157,12 +158,9 @@ class _MealDetailScreenState extends State<MealDetailScreen>
             ),
           // The recipe of each chosen item (its ingredients and steps).
           for (var gi = 0; gi < groups.length; gi++)
-            if (groups[gi]
-                    .options[_selectedIndex(gi, groups[gi])]
-                    .planItem
-                    ?.recipe
-                case final recipe?)
-              _RecipeCard(recipe: recipe),
+            if (groups[gi].options[_selectedIndex(gi, groups[gi])].planItem
+                case final item? when item.recipe != null)
+              _RecipeCard(recipe: item.recipe!, foodId: item.food.id),
         ],
       ),
       bottomNavigationBar: _TotalsBar(
@@ -184,8 +182,9 @@ class _MealDetailScreenState extends State<MealDetailScreen>
 /// A recipe's ingredients and steps under the choices, for the item picked.
 class _RecipeCard extends StatelessWidget {
   final PlanRecipe recipe;
+  final int? foodId;
 
-  const _RecipeCard({required this.recipe});
+  const _RecipeCard({required this.recipe, this.foodId});
 
   @override
   Widget build(BuildContext context) {
@@ -203,6 +202,7 @@ class _RecipeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (recipe.hasPhoto && foodId != null) _RecipePhoto(foodId: foodId!),
           Text(l10n.recipeSectionTitle(recipe.name),
               style: AppTextStyles.cardTitle.copyWith(fontSize: 14)),
           const SizedBox(height: 4),
@@ -244,6 +244,53 @@ class _RecipeCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// The recipe's photo: fetched with the session, shrunk and kept on the device
+/// (so it shows offline). Nothing is drawn while it loads or when there is none.
+class _RecipePhoto extends StatefulWidget {
+  const _RecipePhoto({required this.foodId});
+
+  final int foodId;
+
+  @override
+  State<_RecipePhoto> createState() => _RecipePhotoState();
+}
+
+class _RecipePhotoState extends State<_RecipePhoto> {
+  Future<Uint8List?>? _photo;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _photo ??=
+        context.read<AppDependencies>().recipePhotos.photoFor(widget.foodId);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Uint8List?>(
+      future: _photo,
+      builder: (context, snapshot) {
+        final bytes = snapshot.data;
+        if (bytes == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            child: Image.memory(
+              bytes,
+              height: 180,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+              excludeFromSemantics: true,
+            ),
+          ),
+        );
+      },
     );
   }
 }

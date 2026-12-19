@@ -42,6 +42,8 @@ dependencies:
   pdfx: ^2.11.0
   package_info_plus: ^10.2.2
   firebase_crashlytics: ^4.3.10
+  # Shrinks a recipe photo once before it is kept for offline use.
+  image: ^4.12.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

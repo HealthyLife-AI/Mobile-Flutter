@@ -123,6 +123,7 @@ abstract final class MealPlanDto {
       name: name,
       servings: _int(raw['servings']) ?? 1,
       gramsLoggable: raw['grams_loggable'] == true,
+      hasPhoto: _text(raw['photo_url']) != null,
       instructions: [
         if (steps is List)
           for (final step in steps)
