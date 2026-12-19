@@ -96,6 +96,20 @@ void main() {
       expect(plan.meals.first.items.first.costTier, FoodCostTier.unknown);
     });
 
+    test('a recipe with a photo says so, whatever its address', () {
+      final json = samplePlanJson();
+      final item = ((((json['meals'] as List).first as Map)['items'] as List)
+          .first as Map);
+      item['recipe'] = {
+        'name': 'مجدرة',
+        'servings': 2,
+        'photo_url': 'https://example.test/api/v1/foods/9/recipe-photo',
+      };
+      expect(
+          MealPlanDto.fromJson(json)!.meals.first.items.first.recipe!.hasPhoto,
+          isTrue);
+    });
+
     test('an item that is a recipe carries its steps and ingredients', () {
       final json = samplePlanJson();
       final item = ((((json['meals'] as List).first as Map)['items'] as List)
@@ -125,6 +139,7 @@ void main() {
       expect(recipe.name, 'مجدرة');
       expect(recipe.servings, 3);
       expect(recipe.gramsLoggable, isFalse);
+      expect(recipe.hasPhoto, isFalse);
       expect(recipe.instructions, ['انقع العدس.', 'اطبخ مع الأرز.']);
       expect(recipe.ingredients, hasLength(2),
           reason: 'a nameless line is dropped');

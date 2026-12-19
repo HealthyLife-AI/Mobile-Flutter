@@ -51,6 +51,7 @@ class PlanRecipe {
     required this.name,
     required this.servings,
     required this.gramsLoggable,
+    this.hasPhoto = false,
     this.instructions = const [],
     this.ingredients = const [],
   });
@@ -61,6 +62,10 @@ class PlanRecipe {
   /// False when the recipe has no cooked weight: it is logged in servings
   /// only and never offered the grams screen.
   final bool gramsLoggable;
+
+  /// The recipe has a photo; fetched by the food's id, never by the URL the
+  /// server sends (the app only talks to its own API base).
+  final bool hasPhoto;
   final List<String> instructions;
   final List<PlanRecipeIngredient> ingredients;
 }

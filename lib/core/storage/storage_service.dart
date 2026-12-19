@@ -34,6 +34,10 @@ abstract final class StorageKeys {
   static const mealPlan = 'meal_plan.v1';
   static const nutritionist = 'nutritionist.v1';
 
+  /// Recipe photos shown on the meal screen, shrunk, keyed by food id. Cleared
+  /// at sign-out by `RecipePhotoStore`.
+  static const recipePhotos = 'recipe_photos.v1';
+
   /// The nutritionist's WhatsApp number for the forgot-password message
   /// (3.6). Kept after the session ends; removed when the account is deleted
   /// by `PasswordHelpContact`.

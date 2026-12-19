@@ -12,6 +12,7 @@ import '../../data/datasources/nutritionist_remote_data_source.dart';
 import '../../data/datasources/notification_data_source.dart';
 import '../../data/datasources/session_local_data_source.dart';
 import '../../data/models/auth_dto.dart';
+import '../../data/repositories/recipe_photo_store.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../data/repositories/food_repository_impl.dart';
 import '../../data/repositories/health_profile_repository_impl.dart';
@@ -386,6 +387,10 @@ class AppDependencies {
       MedicalReportsRepositoryImpl(
           api, api is FileTransferClient ? api as FileTransferClient : null);
 
+  /// Recipe photos, fetched with the session and kept with the plan.
+  late final RecipePhotoStore recipePhotos = RecipePhotoStore(storage,
+      api is FileTransferClient ? (api as FileTransferClient).getBytes : null);
+
   late final WellbeingRepositoryImpl _wellbeing =
       WellbeingRepositoryImpl(api, _kept(StorageKeys.wellbeing));
   late final WellbeingRepository wellbeing = _wellbeing;
@@ -414,6 +419,7 @@ class AppDependencies {
     _today,
     _posts,
     _wellbeing,
+    recipePhotos,
     StoredPatientData(
       storage,
       const [StorageKeys.session],
