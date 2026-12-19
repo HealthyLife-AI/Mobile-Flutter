@@ -3986,4 +3986,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeServingsOnly => 'تُسجَّل بالحصص فقط';
+
+  @override
+  String get servingsTitle => 'الحصص';
+
+  @override
+  String servingsCount(String count) {
+    return '$count حصة';
+  }
+
+  @override
+  String get servingsHint => 'تُسجَّل هذه الوصفة بالحصص.';
 }

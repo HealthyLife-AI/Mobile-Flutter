@@ -1334,5 +1334,8 @@
   "recipeIngredients": "Ingredients",
   "recipeSteps": "Steps",
   "recipeServings": "{count, plural, =1{1 serving} other{{count} servings}}",
-  "recipeServingsOnly": "Logged in servings only"
+  "recipeServingsOnly": "Logged in servings only",
+  "servingsTitle": "Servings",
+  "servingsCount": "{count} servings",
+  "servingsHint": "This recipe is logged by servings."
 }

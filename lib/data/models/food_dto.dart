@@ -14,6 +14,8 @@ class FoodDto {
     required this.allergens,
     required this.shoppingSection,
     this.fiberGPer100g,
+    this.gramsLoggable = true,
+    this.servingGrams,
   });
 
   final int id;
@@ -29,6 +31,11 @@ class FoodDto {
 
   /// Fibre per 100 g (guide 5.2). Null when the server sends none.
   final double? fiberGPer100g;
+
+  /// `grams_loggable` (false: a recipe without a cooked weight, logged in
+  /// servings) and `serving_g` (one serving in grams). Absent means grams.
+  final bool gramsLoggable;
+  final double? servingGrams;
 
   /// Null when the object has no id or no name.
   static FoodDto? fromJson(Map<String, dynamic> json) {
@@ -47,6 +54,8 @@ class FoodDto {
           allergens is List ? allergens.whereType<String>().toList() : const [],
       shoppingSection: _text(json['shopping_section']),
       fiberGPer100g: _optionalNumber(json['fiber_g_per_100g']),
+      gramsLoggable: json['grams_loggable'] != false,
+      servingGrams: _optionalNumber(json['serving_g']),
     );
   }
 
@@ -62,6 +71,8 @@ class FoodDto {
         proteinPer100g: proteinPer100g,
         carbsPer100g: carbsPer100g,
         fatPer100g: fatPer100g,
+        gramsLoggable: gramsLoggable,
+        servingGrams: servingGrams,
       );
 
   /// The macro badge is the macro with the most grams per 100 g. The server

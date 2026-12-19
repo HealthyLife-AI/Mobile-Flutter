@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthylife_ai/core/errors/failure.dart';
 import 'package:healthylife_ai/core/navigation/push_destination.dart';
+import 'package:healthylife_ai/data/models/food_dto.dart';
 import 'package:healthylife_ai/data/models/meal_plan_dto.dart';
+import 'package:healthylife_ai/presentation/screens/servings_selector_screen.dart';
 import 'package:healthylife_ai/data/models/notification_preferences_dto.dart';
 import 'package:healthylife_ai/data/repositories/engagement_repository_impl.dart';
 import 'package:healthylife_ai/data/repositories/health_records_repository_impl.dart';
@@ -130,6 +132,31 @@ void main() {
       expect(recipe.ingredients.first.nameFor(arabic: false), 'Lentils');
       expect(recipe.ingredients.last.nameFor(arabic: true), 'Rice',
           reason: 'falls back to the other language');
+    });
+
+    test('a recipe without a cooked weight is servings-only', () {
+      final food = FoodDto.fromJson({
+        'id': 9,
+        'name_ar': 'مجدرة',
+        'calories_per_100g': 120,
+        'grams_loggable': false,
+        'serving_g': 100.0,
+      })!
+          .toEntity();
+      expect(food.gramsLoggable, isFalse);
+      expect(food.isServingsOnly, isTrue);
+      expect(ServingsSelectorScreen.gramsFor(1.5, food.servingGrams!), 150);
+    });
+
+    test('an ordinary food, and an older server, stay on the grams screen', () {
+      for (final json in <Map<String, dynamic>>[
+        {'id': 1, 'name_ar': 'رز', 'grams_loggable': true},
+        {'id': 2, 'name_ar': 'خبز'},
+        {'id': 3, 'name_ar': 'وصفة', 'grams_loggable': false},
+      ]) {
+        expect(FoodDto.fromJson(json)!.toEntity().isServingsOnly, isFalse,
+            reason: '$json (no serving size means no servings screen)');
+      }
     });
 
     test('an ordinary food has no recipe', () {

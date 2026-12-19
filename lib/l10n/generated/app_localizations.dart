@@ -6829,6 +6829,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تُسجَّل بالحصص فقط'**
   String get recipeServingsOnly;
+
+  /// No description provided for @servingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحصص'**
+  String get servingsTitle;
+
+  /// No description provided for @servingsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} حصة'**
+  String servingsCount(String count);
+
+  /// No description provided for @servingsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُسجَّل هذه الوصفة بالحصص.'**
+  String get servingsHint;
 }
 
 class _AppLocalizationsDelegate

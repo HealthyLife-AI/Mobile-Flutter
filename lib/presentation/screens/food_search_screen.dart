@@ -18,6 +18,7 @@ import '../widgets/load_error_view.dart';
 import '../widgets/clinical_trust_footer.dart';
 import '../widgets/gradient_cta_button.dart';
 import 'quantity_selector_screen.dart';
+import 'servings_selector_screen.dart';
 import '../../core/config/feature_flags.dart';
 import 'barcode_scanner_screen.dart';
 import 'notifications_center_screen.dart';
@@ -79,8 +80,10 @@ class FoodSearchScreen extends StatelessWidget {
 /// confirmation card.
 Future<void> _openQuantity(BuildContext context, SearchableFood food) async {
   final navigator = Navigator.of(context);
-  final entry = await navigator.push<MealLogEntry>(
-      AppPageRoute(builder: (_) => QuantitySelectorScreen(food: food)));
+  final entry = await navigator.push<MealLogEntry>(AppPageRoute(
+      builder: (_) => food.isServingsOnly
+          ? ServingsSelectorScreen(food: food)
+          : QuantitySelectorScreen(food: food)));
   if (entry != null) navigator.pop();
 }
 

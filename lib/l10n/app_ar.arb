@@ -4734,5 +4734,15 @@
         "type": "int"
       }
     }
+  },
+  "servingsTitle": "الحصص",
+  "servingsCount": "{count} حصة",
+  "servingsHint": "تُسجَّل هذه الوصفة بالحصص.",
+  "@servingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }
